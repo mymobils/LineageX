@@ -123,10 +123,10 @@ __export(main_exports, {
   default: () => Lineage
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian41 = require("obsidian");
+var import_obsidian45 = require("obsidian");
 
 // src/view/view.ts
-var import_obsidian34 = require("obsidian");
+var import_obsidian38 = require("obsidian");
 
 // node_modules/svelte/src/runtime/internal/utils.js
 function noop() {
@@ -842,7 +842,7 @@ function make_dirty(component, i) {
   }
   component.$$.dirty[i / 31 | 0] |= 1 << i % 31;
 }
-function init(component, options, instance123, create_fragment125, not_equal, props, append_styles2 = null, dirty = [-1]) {
+function init(component, options, instance124, create_fragment126, not_equal, props, append_styles2 = null, dirty = [-1]) {
   const parent_component = current_component;
   set_current_component(component);
   const $$ = component.$$ = {
@@ -868,7 +868,7 @@ function init(component, options, instance123, create_fragment125, not_equal, pr
   };
   append_styles2 && append_styles2($$.root);
   let ready = false;
-  $$.ctx = instance123 ? instance123(component, options.props || {}, (i, ret, ...rest) => {
+  $$.ctx = instance124 ? instance124(component, options.props || {}, (i, ret, ...rest) => {
     const value = rest.length ? rest[0] : ret;
     if ($$.ctx && not_equal($$.ctx[i], $$.ctx[i] = value)) {
       if (!$$.skip_bound && $$.bound[i])
@@ -881,7 +881,7 @@ function init(component, options, instance123, create_fragment125, not_equal, pr
   $$.update();
   ready = true;
   run_all($$.before_update);
-  $$.fragment = create_fragment125 ? create_fragment125($$.ctx) : false;
+  $$.fragment = create_fragment126 ? create_fragment126($$.ctx) : false;
   if (options.target) {
     if (options.hydrate) {
       start_hydrating();
@@ -1437,7 +1437,7 @@ var lang = {
   modals_hk_reset_hotkeys: "Reset all hotkeys",
   modals_hk_load_alt_hotkeys_preset: "Apply preset: use 'Alt' as the primary modifier",
   modals_hk_load_nav_while_editing_preset: "Apply preset: navigate while editing using 'Alt+Shift+Arrow keys'",
-  // extra features
+  // lineagex additions
   cmd_toggle_focus_mode: "Toggle focus mode",
   controls_toggle_focus_mode: "Focus mode",
   cmd_edit_in_large_editor: "Edit section in large editor",
@@ -1451,7 +1451,23 @@ var lang = {
   cmd_toggle_single_click_edit: "Toggle single-click editing",
   cmd_toggle_document_outline: "Toggle document structure",
   controls_document_outline: "Document structure",
-  sidebar_tab_structure: "Структура",
+  sidebar_tab_structure: "\u0421\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430",
+  cmd_open_branch_switcher: "Open branch switcher",
+  hk_go_to_branch_root: "\u041A \u043A\u043E\u0440\u043D\u044E \u0432\u0435\u0442\u043A\u0438",
+  hk_select_previous_branch: "\u041F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0430\u044F \u0432\u0435\u0442\u043A\u0430",
+  hk_select_next_branch: "\u0421\u043B\u0435\u0434\u0443\u044E\u0449\u0430\u044F \u0432\u0435\u0442\u043A\u0430",
+  hk_open_branch_switcher: "\u0411\u044B\u0441\u0442\u0440\u044B\u0439 \u043F\u0435\u0440\u0435\u0445\u043E\u0434 \u043F\u043E \u0432\u0435\u0442\u043A\u0430\u043C",
+  hk_toggle_focus_mode: "\u041F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0440\u0435\u0436\u0438\u043C \u0444\u043E\u043A\u0443\u0441\u0430",
+  hk_edit_in_large_editor: "\u0411\u043E\u043B\u044C\u0448\u043E\u0439 \u0440\u0435\u0434\u0430\u043A\u0442\u043E\u0440 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438",
+  hk_split_section: "\u0420\u0430\u0437\u0431\u0438\u0442\u044C \u0441\u0435\u043A\u0446\u0438\u044E",
+  hk_toggle_task_done: "\u041F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0437\u0430\u0434\u0430\u0447\u0443 \u0432 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0435",
+  hk_choose_theme: "\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u0442\u0435\u043C\u0443 Lineage",
+  branch_nav_switcher: "\u0412\u0435\u0442\u043A\u0438",
+  branch_nav_switcher_hint: "\u0411\u044B\u0441\u0442\u0440\u044B\u0439 \u043F\u0435\u0440\u0435\u0445\u043E\u0434 \u043F\u043E \u0432\u0435\u0442\u043A\u0430\u043C (Alt+B)",
+  branch_nav_empty_current: "\u0410\u043A\u0442\u0438\u0432\u043D\u0430\u044F \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430",
+  branch_nav_empty_node: "\u041F\u0443\u0441\u0442\u0430\u044F \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430",
+  branch_switcher_placeholder: "\u041F\u0435\u0440\u0435\u0439\u0442\u0438 \u043A \u0432\u0435\u0442\u043A\u0435 \u0438\u043B\u0438 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0435\u2026",
+  branch_switcher_empty: "\u041A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u043E",
   error_generic: "Something went wrong\nYou might find additional details in the developer console"
 };
 
@@ -9720,11 +9736,9 @@ var showMinimapStore = (view) => derived2(view.plugin.settings, (state2) => stat
 // src/stores/settings/derived/view-settings-store.ts
 var ShowLeftSidebarStore = (view) => derived2(view.plugin.settings, (state2) => state2.view.showLeftSidebar);
 var LeftSidebarActiveTabStore = (view) => derived2(view.plugin.settings, (state2) => state2.view.leftSidebarActiveTab);
-var ApplyGapBetweenCardsStore = (view) => derived2(view.plugin.settings, (state2) => state2.view.applyGapBetweenCards);
 var OutlineModeStore = (view) => derived2(view.plugin.settings, (state2) => state2.view.outlineMode);
 var FocusModeStore = (view) => derived2(view.plugin.settings, (state2) => state2.view.focusMode);
 var SingleClickToEditStore = (view) => derived2(view.plugin.settings, (state2) => state2.view.singleClickToEdit);
-var DocumentOutlineStore = (view) => derived2(view.plugin.settings, (state2) => state2.view.showLeftSidebar && state2.view.leftSidebarActiveTab === "structure");
 var MaintainEditMode = (view) => derived2(view.plugin.settings, (state2) => state2.view.maintainEditMode);
 var AlwaysShowCardButtons = (view) => derived2(view.plugin.settings, (state2) => state2.view.alwaysShowCardButtons);
 var HiddenVerticalToolbarButtons = (plugin) => derived2(
@@ -9825,6 +9839,996 @@ var loadCustomIcons = () => {
   }
 };
 
+// src/lineagex/editor/card-page-view.ts
+var import_obsidian2 = require("obsidian");
+
+// src/view/components/container/column/components/group/components/card/components/content/event-handlers/handle-links/helpers/get-existing-right-tab-group.ts
+var getExistingRightTabGroup = (view) => {
+  const rootSplit = view.plugin.app.workspace.rootSplit;
+  if (!("children" in rootSplit))
+    return;
+  const viewTabGroup = "parent" in view.leaf ? view.leaf.parent : null;
+  if (!viewTabGroup || !(typeof viewTabGroup === "object"))
+    return;
+  if (!("type" in viewTabGroup && viewTabGroup.type === "tabs"))
+    return;
+  const children2 = rootSplit["children"];
+  if (children2 && Array.isArray(children2)) {
+    const viewTabGroupIndex = children2.findIndex(
+      (group) => viewTabGroup === group
+    );
+    if (viewTabGroupIndex !== -1) {
+      return children2[viewTabGroupIndex + 1];
+    }
+  }
+};
+
+// src/view/actions/keyboard-shortcuts/helpers/commands/commands/helpers/save-node-content.ts
+var saveNodeContent = (view, modKey2 = false) => {
+  if (view.inlineEditor.nodeId) {
+    view.inlineEditor.unloadNode();
+    const isInSidebar = view.viewStore.getValue().document.editing.isInSidebar;
+    if (isInSidebar) {
+      view.viewStore.dispatch({
+        type: "view/editor/disable-sidebar-editor",
+        context: {
+          modKey: modKey2
+        }
+      });
+    } else {
+      view.viewStore.dispatch({
+        type: "view/editor/disable-main-editor",
+        context: {
+          modKey: modKey2
+        }
+      });
+    }
+  }
+};
+
+// src/lineagex/editor/card-page-view.ts
+var LINEAGE_CARD_PAGE_VIEW_TYPE = "lineagex-card-page";
+var getLeafId = (leaf) => leaf?.id ?? null;
+var LineageCardPageView = class extends import_obsidian2.ItemView {
+  constructor(leaf, plugin) {
+    super(leaf);
+    this.lineageView = null;
+    this.lineageLeafId = null;
+    this.lineageFilePath = null;
+    this.nodeId = null;
+    this.pendingNodeId = null;
+    this.section = "";
+    this.markdownView = null;
+    this.markdownViewFile = null;
+    this.editorHost = null;
+    this.opened = false;
+    this.closing = false;
+    this.settingContent = false;
+    this.lastSyncedContent = "";
+    this.pendingSyncTimer = null;
+    this.pendingSwitchTimer = null;
+    this.unsubViewStore = null;
+    this.unsubDocumentStore = null;
+    this.editorChangeCleanup = null;
+    this.restoreTimer = null;
+    this.windowKeyHandler = null;
+    this.plugin = plugin;
+  }
+  getViewType() {
+    return LINEAGE_CARD_PAGE_VIEW_TYPE;
+  }
+  getDisplayText() {
+    const file = this.lineageView?.file;
+    const name = file?.basename || (this.lineageFilePath ? this.lineageFilePath.split("/").pop().replace(/\.md$/i, "") : lang.modal_large_editor_title);
+    return this.section ? this.section + " \xB7 " + name : name;
+  }
+  getIcon() {
+    return "file-text";
+  }
+  getState() {
+    const state2 = super.getState();
+    state2.lineageLeafId = this.lineageLeafId;
+    state2.lineageFilePath = this.lineageFilePath;
+    state2.nodeId = this.nodeId || this.pendingNodeId;
+    return state2;
+  }
+  async setState(state2, result) {
+    if (state2) {
+      if (state2.lineageLeafId)
+        this.lineageLeafId = state2.lineageLeafId;
+      if (state2.lineageFilePath)
+        this.lineageFilePath = state2.lineageFilePath;
+      if (state2.nodeId)
+        this.pendingNodeId = state2.nodeId;
+    }
+    await super.setState(state2, result);
+    if (this.opened)
+      await this.restoreOrAttach();
+  }
+  findLineageView() {
+    const ws = this.app.workspace;
+    if (this.lineageLeafId) {
+      let found = null;
+      ws.iterateAllLeaves((leaf) => {
+        if (!found && leaf.id === this.lineageLeafId && leaf.view instanceof LineageView)
+          found = leaf.view;
+      });
+      if (found)
+        return found;
+    }
+    if (this.lineageFilePath) {
+      const leaves = this.app.workspace.getLeavesOfType(
+        LINEAGE_VIEW_TYPE
+      );
+      for (const leaf of leaves) {
+        if (leaf.view instanceof LineageView && leaf.view.file?.path === this.lineageFilePath) {
+          this.lineageLeafId = getLeafId(leaf);
+          return leaf.view;
+        }
+      }
+    }
+    return null;
+  }
+  async onOpen() {
+    this.opened = true;
+    this.containerEl.addClass("lineage-card-page-leaf");
+    this.contentEl.addClass("lineage-card-page-content");
+    this.contentEl.empty();
+    this.editorHost = this.contentEl.createDiv({
+      cls: "lineage-card-page-markdown"
+    });
+    this.windowKeyHandler = (e) => {
+      if (!this.containerEl)
+        return;
+      const target = e.target;
+      if (target instanceof Node && target !== this.containerEl && !this.containerEl.contains(target))
+        return;
+      this.handleKeydown(e);
+    };
+    window.addEventListener("keydown", this.windowKeyHandler, true);
+    this.registerDomEvent(
+      this.editorHost,
+      "input",
+      () => {
+        if (!this.settingContent)
+          this.scheduleSync();
+      },
+      true
+    );
+    this.restoreTimer = setTimeout(() => {
+      this.restoreTimer = null;
+      this.restoreOrAttach();
+    }, 0);
+  }
+  async restoreOrAttach() {
+    if (!this.opened || !this.editorHost || this.closing)
+      return;
+    if (this.lineageView && this.nodeId && this.markdownView) {
+      if (!this.pendingNodeId || this.pendingNodeId === this.nodeId)
+        return;
+      const nextId = this.pendingNodeId;
+      this.pendingNodeId = null;
+      if (this.lineageView.documentStore.getValue().document.content[nextId]) {
+        await this.setTarget(this.lineageView, nextId, {
+          focus: false
+        });
+        return;
+      }
+    }
+    const lv = this.findLineageView();
+    if (!lv) {
+      this.showMessage("\u0418\u0441\u0445\u043E\u0434\u043D\u0430\u044F \u0437\u0430\u043C\u0435\u0442\u043A\u0430 Lineage \u043D\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u0430");
+      return;
+    }
+    const docState = lv.documentStore.getValue();
+    const activeNode = lv.viewStore.getValue().document.activeNode;
+    let nodeId = this.pendingNodeId || activeNode;
+    if (!nodeId || !docState.document.content[nodeId])
+      nodeId = activeNode;
+    if (!nodeId || !docState.document.content[nodeId]) {
+      this.showMessage("\u0421\u0435\u043A\u0446\u0438\u044F \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0430");
+      return;
+    }
+    await this.setTarget(lv, nodeId, { focus: false });
+  }
+  showMessage(text2) {
+    if (!this.editorHost)
+      return;
+    this.editorHost.empty();
+    this.editorHost.createDiv({ cls: "lineage-card-page-message", text: text2 });
+  }
+  async ensureMarkdownView(lineageView) {
+    if (this.markdownView && this.markdownViewFile === lineageView.file)
+      return;
+    await this.destroyMarkdownView();
+    if (!this.editorHost)
+      return;
+    this.editorHost.empty();
+    const ViewCtor = import_obsidian2.MarkdownView;
+    const markdownView = new ViewCtor({
+      containerEl: this.editorHost,
+      app: this.app,
+      workspace: this.app.workspace,
+      history: { backHistory: [], forwardHistory: [] }
+    });
+    markdownView.save = async () => {
+    };
+    markdownView.requestSave = () => {
+      if (!this.settingContent)
+        this.scheduleSync();
+    };
+    markdownView.__setViewData__ = markdownView.setViewData;
+    markdownView.setViewData = async () => {
+    };
+    if (markdownView.getMode() === "preview") {
+      await markdownView.setState(
+        { mode: "source" },
+        { history: false }
+      );
+    }
+    markdownView.file = lineageView.file;
+    await markdownView.onLoadFile(lineageView.file);
+    this.markdownView = markdownView;
+    this.markdownViewFile = lineageView.file;
+    this.hookEditorChanges(markdownView);
+  }
+  hookEditorChanges(markdownView) {
+    const cm = markdownView?.editor?.cm;
+    if (!cm || typeof cm.dispatch !== "function")
+      return;
+    const original = cm.dispatch;
+    const page = this;
+    const wrapped = function(...args) {
+      const result = original.apply(cm, args);
+      if (!page.settingContent && page.markdownView === markdownView)
+        page.scheduleSync();
+      return result;
+    };
+    try {
+      cm.dispatch = wrapped;
+      this.editorChangeCleanup = () => {
+        try {
+          if (cm.dispatch === wrapped)
+            cm.dispatch = original;
+        } catch (_) {
+        }
+      };
+    } catch (e) {
+      console.warn("Lineage: could not hook editor changes", e);
+    }
+  }
+  setEditorContent(content) {
+    if (!this.markdownView)
+      return;
+    this.settingContent = true;
+    try {
+      if (typeof this.markdownView.__setViewData__ === "function")
+        this.markdownView.__setViewData__(content ?? "", true);
+      else if (this.markdownView.editor)
+        this.markdownView.editor.setValue(content ?? "");
+    } finally {
+      this.settingContent = false;
+    }
+  }
+  getEditorContent() {
+    try {
+      if (this.markdownView?.editor)
+        return this.markdownView.editor.getValue();
+    } catch (_) {
+    }
+    return "";
+  }
+  moveCursorToEnd() {
+    try {
+      const ed = this.markdownView?.editor;
+      if (!ed)
+        return;
+      const lastLine = ed.lastLine();
+      ed.setCursor({ line: lastLine, ch: ed.getLine(lastLine).length });
+    } catch (_) {
+    }
+  }
+  focusEditor() {
+    setTimeout(() => {
+      try {
+        this.markdownView?.editor?.focus();
+      } catch (_) {
+      }
+    }, 0);
+  }
+  scheduleSync() {
+    if (this.pendingSyncTimer)
+      clearTimeout(this.pendingSyncTimer);
+    this.pendingSyncTimer = setTimeout(() => {
+      this.pendingSyncTimer = null;
+      this.syncContent();
+    }, 100);
+  }
+  syncContent() {
+    if (this.settingContent || !this.lineageView || !this.nodeId || !this.markdownView)
+      return;
+    let content;
+    try {
+      content = this.markdownView.editor.getValue();
+    } catch (_) {
+      return;
+    }
+    if (typeof content !== "string")
+      return;
+    const lv = this.lineageView;
+    const nodeId = this.nodeId;
+    const docState = lv.documentStore.getValue();
+    if (!docState.document.content[nodeId])
+      return;
+    const existing = docState.document.content[nodeId].content ?? "";
+    if (content === existing) {
+      this.lastSyncedContent = content;
+      return;
+    }
+    try {
+      const viewState = lv.viewStore.getValue();
+      lv.documentStore.dispatch({
+        type: "document/update-node-content",
+        payload: { nodeId, content },
+        context: { isInSidebar: viewState.document.editing.isInSidebar }
+      });
+      this.lastSyncedContent = content;
+    } catch (e) {
+      console.error("Lineage card page save error", e);
+    }
+  }
+  flushSync() {
+    if (this.pendingSyncTimer) {
+      clearTimeout(this.pendingSyncTimer);
+      this.pendingSyncTimer = null;
+    }
+    this.syncContent();
+  }
+  attachSubscriptions() {
+    this.detachSubscriptions();
+    const lv = this.lineageView;
+    if (!lv)
+      return;
+    this.unsubViewStore = lv.viewStore.subscribe((state2) => {
+      if (!this.lineageView || this.lineageView !== lv || this.closing)
+        return;
+      const nextActive = state2.document.activeNode;
+      if (!nextActive || nextActive === this.nodeId)
+        return;
+      if (this.pendingSwitchTimer)
+        clearTimeout(this.pendingSwitchTimer);
+      this.pendingSwitchTimer = setTimeout(async () => {
+        this.pendingSwitchTimer = null;
+        if (this.lineageView !== lv || this.closing)
+          return;
+        if (lv.viewStore.getValue().document.activeNode !== nextActive)
+          return;
+        if (!lv.documentStore.getValue().document.content[nextActive])
+          return;
+        await this.setTarget(lv, nextActive, { focus: false });
+      }, 0);
+    });
+    this.unsubDocumentStore = lv.documentStore.subscribe((state2, action) => {
+      if (!action || !this.lineageView || this.lineageView !== lv || this.closing)
+        return;
+      const id2 = this.nodeId;
+      if (!id2)
+        return;
+      const nodeContent = state2.document.content[id2];
+      if (!nodeContent)
+        return;
+      const content = nodeContent.content ?? "";
+      if (content === this.lastSyncedContent)
+        return;
+      const editorValue = this.getEditorContent();
+      if (content === editorValue) {
+        this.lastSyncedContent = content;
+        return;
+      }
+      if (this.pendingSyncTimer) {
+        clearTimeout(this.pendingSyncTimer);
+        this.pendingSyncTimer = null;
+      }
+      this.lastSyncedContent = content;
+      this.setEditorContent(content);
+    });
+  }
+  detachSubscriptions() {
+    if (this.pendingSwitchTimer) {
+      clearTimeout(this.pendingSwitchTimer);
+      this.pendingSwitchTimer = null;
+    }
+    if (this.unsubViewStore) {
+      try {
+        this.unsubViewStore();
+      } catch (_) {
+      }
+      this.unsubViewStore = null;
+    }
+    if (this.unsubDocumentStore) {
+      try {
+        this.unsubDocumentStore();
+      } catch (_) {
+      }
+      this.unsubDocumentStore = null;
+    }
+  }
+  async setTarget(lineageView, nodeId, opts = {}) {
+    if (!lineageView || !nodeId || this.closing)
+      return;
+    const docState = lineageView.documentStore.getValue();
+    if (!docState.document.content[nodeId])
+      return;
+    this.detachSubscriptions();
+    if (this.lineageView === lineageView && this.nodeId === nodeId && this.markdownView) {
+      this.section = docState.sections.id_section[nodeId] || "";
+      this.pendingNodeId = null;
+      this.attachSubscriptions();
+      try {
+        this.leaf?.updateHeader?.();
+      } catch (_) {
+      }
+      if (opts.focus)
+        this.focusEditor();
+      return;
+    }
+    this.flushSync();
+    this.lineageView = lineageView;
+    this.lineageLeafId = getLeafId(lineageView.leaf) || this.lineageLeafId;
+    this.lineageFilePath = lineageView.file?.path || this.lineageFilePath;
+    this.nodeId = nodeId;
+    this.pendingNodeId = null;
+    this.section = docState.sections.id_section[nodeId] || "";
+    const content = docState.document.content[nodeId]?.content ?? "";
+    try {
+      await this.ensureMarkdownView(lineageView);
+    } catch (e) {
+      console.error("Lineage card page editor error", e);
+      this.showMessage("\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0440\u0435\u0434\u0430\u043A\u0442\u043E\u0440 Obsidian");
+      return;
+    }
+    if (this.closing)
+      return;
+    const latest = lineageView.documentStore.getValue();
+    const latestContent = latest.document.content[nodeId]?.content ?? content;
+    this.lastSyncedContent = latestContent;
+    this.setEditorContent(latestContent);
+    this.moveCursorToEnd();
+    this.attachSubscriptions();
+    try {
+      this.leaf?.updateHeader?.();
+    } catch (_) {
+    }
+    if (opts.focus)
+      this.focusEditor();
+  }
+  handleKeydown(e) {
+    if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey)
+      return;
+    if (e.key === "Enter") {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      this.saveAndClose();
+    } else if (e.key.toLowerCase() === "s") {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      this.flushSync();
+    }
+  }
+  async saveAndClose() {
+    if (this.closing)
+      return;
+    this.flushSync();
+    this.closing = true;
+    const lv = this.lineageView;
+    const leaf = this.leaf;
+    try {
+      leaf?.detach();
+    } catch (_) {
+    }
+    this.closing = false;
+    if (lv?.leaf && lv.plugin?.app?.workspace.getLeavesOfType(LINEAGE_VIEW_TYPE).includes(lv.leaf)) {
+      try {
+        lv.plugin.app.workspace.setActiveLeaf(lv.leaf, { focus: true });
+        requestAnimationFrame(() => {
+          try {
+            lv.contentEl?.focus?.();
+          } catch (_) {
+          }
+        });
+      } catch (_) {
+      }
+    }
+  }
+  async destroyMarkdownView() {
+    if (this.editorChangeCleanup) {
+      try {
+        this.editorChangeCleanup();
+      } catch (_) {
+      }
+      this.editorChangeCleanup = null;
+    }
+    if (this.pendingSyncTimer) {
+      clearTimeout(this.pendingSyncTimer);
+      this.pendingSyncTimer = null;
+    }
+    const mv = this.markdownView;
+    this.markdownView = null;
+    this.markdownViewFile = null;
+    if (mv) {
+      try {
+        const file = mv.file;
+        mv.file = null;
+        if (file)
+          await mv.onUnloadFile(file);
+      } catch (e) {
+        console.error("Lineage card page cleanup error", e);
+      }
+    }
+    if (this.editorHost)
+      this.editorHost.empty();
+  }
+  async onClose() {
+    this.opened = false;
+    if (this.windowKeyHandler) {
+      window.removeEventListener("keydown", this.windowKeyHandler, true);
+      this.windowKeyHandler = null;
+    }
+    if (this.restoreTimer) {
+      clearTimeout(this.restoreTimer);
+      this.restoreTimer = null;
+    }
+    try {
+      this.flushSync();
+    } catch (_) {
+    }
+    this.closing = true;
+    this.detachSubscriptions();
+    await this.destroyMarkdownView();
+    this.lineageView = null;
+    this.nodeId = null;
+    this.closing = false;
+  }
+};
+var findCardPageView = (lineageView) => {
+  const ws = lineageView.plugin.app.workspace;
+  const leaves = ws.getLeavesOfType(LINEAGE_CARD_PAGE_VIEW_TYPE);
+  const leafId = getLeafId(lineageView.leaf);
+  const filePath = lineageView.file?.path;
+  for (const leaf of leaves) {
+    const page = leaf.view;
+    if (!(page instanceof LineageCardPageView))
+      continue;
+    if (page.lineageLeafId && leafId && page.lineageLeafId === leafId)
+      return page;
+    if (!page.lineageLeafId && filePath && page.lineageFilePath === filePath)
+      return page;
+  }
+  return null;
+};
+var closeCardEditorPagesForLineageView = (lineageView) => {
+  const ws = lineageView.plugin?.app?.workspace;
+  if (!ws)
+    return;
+  const leaves = ws.getLeavesOfType(LINEAGE_CARD_PAGE_VIEW_TYPE);
+  for (const leaf of leaves) {
+    const page = leaf.view;
+    if (!(page instanceof LineageCardPageView))
+      continue;
+    if (page.lineageView === lineageView || page.lineageLeafId && page.lineageLeafId === getLeafId(lineageView.leaf)) {
+      try {
+        page.flushSync();
+      } catch (_) {
+      }
+      try {
+        leaf.detach();
+      } catch (_) {
+      }
+    }
+  }
+};
+var openCardEditorModal = async (view) => {
+  const viewState = view.viewStore.getValue();
+  const activeNode = viewState.document.activeNode;
+  if (!activeNode || !view.file)
+    return;
+  if (viewState.document.editing.activeNodeId) {
+    saveNodeContent(view);
+    setTimeout(() => {
+      openCardEditorModal(view);
+    }, 100);
+    return;
+  }
+  const ws = view.plugin.app.workspace;
+  const existing = findCardPageView(view);
+  if (existing) {
+    try {
+      await existing.setTarget(view, activeNode, { focus: true });
+      if (existing.leaf)
+        await ws.revealLeaf(existing.leaf);
+      if (existing.leaf)
+        ws.setActiveLeaf(existing.leaf, { focus: true });
+      existing.focusEditor();
+    } catch (e) {
+      console.error("Lineage card page reuse error", e);
+      new import_obsidian2.Notice("\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0440\u0435\u0434\u0430\u043A\u0442\u043E\u0440: " + (e?.message || e));
+    }
+    return;
+  }
+  let leaf = null;
+  try {
+    const rightGroup = getExistingRightTabGroup(view);
+    if (rightGroup && typeof ws.createLeafInTabGroup === "function") {
+      leaf = ws.createLeafInTabGroup(rightGroup);
+    } else {
+      if (ws.activeLeaf !== view.leaf)
+        ws.setActiveLeaf(view.leaf, { focus: false });
+      leaf = ws.getLeaf("split", "vertical");
+    }
+  } catch (e) {
+    console.error("Lineage card page create leaf error", e);
+  }
+  if (!leaf) {
+    new import_obsidian2.Notice("\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0431\u043E\u043A\u043E\u0432\u0443\u044E \u043F\u0430\u043D\u0435\u043B\u044C \u0440\u0435\u0434\u0430\u043A\u0442\u043E\u0440\u0430");
+    return;
+  }
+  try {
+    await leaf.setViewState({
+      type: LINEAGE_CARD_PAGE_VIEW_TYPE,
+      active: true,
+      state: {
+        lineageLeafId: getLeafId(view.leaf),
+        lineageFilePath: view.file.path,
+        nodeId: activeNode
+      }
+    });
+    const page = leaf.view;
+    if (!(page instanceof LineageCardPageView))
+      throw new Error("Unexpected view type");
+    page.lineageLeafId = getLeafId(view.leaf);
+    page.lineageFilePath = view.file.path;
+    await page.setTarget(view, activeNode, { focus: true });
+    await ws.revealLeaf(leaf);
+    ws.setActiveLeaf(leaf, { focus: true });
+    page.focusEditor();
+  } catch (e) {
+    console.error("Lineage card page open error", e);
+    new import_obsidian2.Notice("\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0440\u0435\u0434\u0430\u043A\u0442\u043E\u0440: " + (e?.message || e));
+    try {
+      leaf.detach();
+    } catch (_) {
+    }
+  }
+};
+
+// src/lineagex/themes/theme-runtime.ts
+var import_obsidian3 = require("obsidian");
+
+// src/lineagex/themes/theme-config.ts
+var LINEAGE_CUSTOM_THEME_DEFAULTS = {
+  containerBg: "#1b1b1d",
+  activeNodeBg: "#2a2b2f",
+  activeBranchBg: "#393a40",
+  activeNodeText: "#ececef",
+  activeBranchText: "#e8e8ea",
+  accentColor: "#8ab4f8",
+  radius: 10
+};
+var LINEAGE_CUSTOM_THEME_FIELDS = [
+  { key: "containerBg", label: "\u0424\u043E\u043D \u0445\u043E\u043B\u0441\u0442\u0430", type: "color" },
+  { key: "activeNodeBg", label: "\u0424\u043E\u043D \u0430\u043A\u0442\u0438\u0432\u043D\u043E\u0439 \u0446\u0435\u043F\u043E\u0447\u043A\u0438", type: "color" },
+  { key: "activeBranchBg", label: "\u0424\u043E\u043D \u0441\u043E\u0441\u0435\u0434\u043D\u0438\u0445 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A", type: "color" },
+  { key: "activeNodeText", label: "\u0422\u0435\u043A\u0441\u0442 \u0430\u043A\u0442\u0438\u0432\u043D\u043E\u0439 \u0446\u0435\u043F\u043E\u0447\u043A\u0438", type: "color" },
+  { key: "activeBranchText", label: "\u0422\u0435\u043A\u0441\u0442 \u0441\u043E\u0441\u0435\u0434\u043D\u0438\u0445 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A", type: "color" },
+  { key: "accentColor", label: "\u0410\u043A\u0446\u0435\u043D\u0442", type: "color" },
+  {
+    key: "radius",
+    label: "\u0421\u043A\u0440\u0443\u0433\u043B\u0435\u043D\u0438\u0435 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A",
+    type: "range",
+    min: 0,
+    max: 24,
+    step: 1
+  }
+];
+var normalizeCustomThemeColor = (value, fallback) => {
+  if (typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value.trim())) {
+    return value.trim().toLowerCase();
+  }
+  return fallback;
+};
+var normalizeCustomThemeRadius = (value, fallback) => {
+  const num = typeof value === "number" ? value : parseInt(String(value), 10);
+  if (!Number.isFinite(num))
+    return fallback;
+  return Math.max(0, Math.min(24, Math.round(num)));
+};
+var normalizeCustomThemeConfig = (raw) => {
+  const d = LINEAGE_CUSTOM_THEME_DEFAULTS;
+  const value = raw ?? {};
+  return {
+    containerBg: normalizeCustomThemeColor(value.containerBg, d.containerBg),
+    activeNodeBg: normalizeCustomThemeColor(value.activeNodeBg, d.activeNodeBg),
+    activeBranchBg: normalizeCustomThemeColor(
+      value.activeBranchBg,
+      d.activeBranchBg
+    ),
+    activeNodeText: normalizeCustomThemeColor(
+      value.activeNodeText,
+      d.activeNodeText
+    ),
+    activeBranchText: normalizeCustomThemeColor(
+      value.activeBranchText,
+      d.activeBranchText
+    ),
+    accentColor: normalizeCustomThemeColor(value.accentColor, d.accentColor),
+    radius: normalizeCustomThemeRadius(value.radius, d.radius)
+  };
+};
+var buildCustomThemeCss = (config) => `body .lineage-theme-custom .lineage-view {
+  --background-container: ${config.containerBg};
+  --background-active-node: ${config.activeNodeBg};
+  --background-active-parent: ${config.activeBranchBg};
+  --color-active-parent: ${config.activeBranchText};
+  --text-normal: ${config.activeNodeText};
+  --background-primary: ${config.activeNodeBg};
+  --background-secondary: ${config.containerBg};
+  --background-modifier-border: color-mix(in srgb, ${config.activeBranchText} 28%, transparent);
+  --text-muted: color-mix(in srgb, ${config.activeBranchText} 72%, transparent);
+  --text-faint: color-mix(in srgb, ${config.activeBranchText} 50%, transparent);
+  --lineage-accent: ${config.accentColor};
+  --lineage-accent-faint: color-mix(in srgb, ${config.accentColor} 65%, transparent);
+  --lineage-color-selection: ${config.accentColor};
+  --lineage-color-selection-faint: color-mix(in srgb, ${config.accentColor} 65%, transparent);
+  --link-color: ${config.accentColor};
+  --link-color-hover: color-mix(in srgb, ${config.accentColor} 80%, white);
+  --lineage-theme-radius: ${config.radius}px;
+  --lineage-theme-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  background-image: none;
+}
+`;
+var LINEAGE_THEMES = [
+  {
+    id: "default",
+    name: "\u041F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E",
+    description: "\u0421\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0435 \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u0435 Lineage \u0441 \u0432\u0430\u0448\u0438\u043C\u0438 \u0442\u0435\u043A\u0443\u0449\u0438\u043C\u0438 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u043C\u0438.",
+    swatches: ["#292929", "#545454", "#55b1ae"]
+  },
+  {
+    id: "gingko",
+    name: "Gingko",
+    description: "\u0421\u0438\u043D\u0438\u0439 \u0445\u043E\u043B\u0441\u0442, \u0431\u0435\u043B\u0430\u044F \u0430\u043A\u0442\u0438\u0432\u043D\u0430\u044F \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430 \u0438 \u0433\u043E\u043B\u0443\u0431\u0430\u044F \u0432\u0435\u0442\u043A\u0430 \u2014 \u0432\u0438\u0437\u0443\u0430\u043B\u044C\u043D\u044B\u0439 \u0441\u0442\u0438\u043B\u044C Gingko Writer.",
+    swatches: ["#2f8cc0", "#5aa7d6", "#f7f7f5", "#8bc34a"]
+  },
+  {
+    id: "graphite",
+    name: "\u0413\u0440\u0430\u0444\u0438\u0442",
+    description: "\u0421\u043F\u043E\u043A\u043E\u0439\u043D\u0430\u044F \u0442\u0451\u043C\u043D\u043E-\u0441\u0435\u0440\u0430\u044F \u0442\u0435\u043C\u0430 \u0441 \u043C\u044F\u0433\u043A\u0438\u043C\u0438 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430\u043C\u0438 \u0438 \u0441\u0438\u043D\u0438\u043C \u0430\u043A\u0446\u0435\u043D\u0442\u043E\u043C.",
+    swatches: ["#1c1c1e", "#2a2b2f", "#8ab4f8"]
+  },
+  {
+    id: "nord",
+    name: "Nord",
+    description: "\u0425\u043E\u043B\u043E\u0434\u043D\u0430\u044F \u0441\u0438\u043D\u0435-\u0441\u0435\u0440\u0430\u044F \u043F\u0430\u043B\u0438\u0442\u0440\u0430 \u0434\u043B\u044F \u0434\u043B\u0438\u043D\u043D\u044B\u0445 \u0441\u0435\u0441\u0441\u0438\u0439.",
+    swatches: ["#242933", "#3b4252", "#88c0d0"]
+  },
+  {
+    id: "paper",
+    name: "\u0411\u0443\u043C\u0430\u0433\u0430",
+    description: "\u0422\u0451\u043F\u043B\u0430\u044F \u0441\u0432\u0435\u0442\u043B\u0430\u044F \u0442\u0435\u043C\u0430 \u0441 \u0448\u0440\u0438\u0444\u0442\u043E\u043C \u0441 \u0437\u0430\u0441\u0435\u0447\u043A\u0430\u043C\u0438 \u2014 \u043A\u0430\u043A \u043B\u0438\u0441\u0442\u044B \u0431\u0443\u043C\u0430\u0433\u0438.",
+    swatches: ["#d9cdbb", "#fbf5e8", "#9c5a2e"]
+  },
+  {
+    id: "sage",
+    name: "\u0428\u0430\u043B\u0444\u0435\u0439",
+    description: "\u041C\u044F\u0433\u043A\u0430\u044F \u0442\u0451\u043C\u043D\u043E-\u0437\u0435\u043B\u0451\u043D\u0430\u044F \u0442\u0435\u043C\u0430 \u0441 \u0431\u043E\u043B\u0435\u0435 \u0441\u043A\u0440\u0443\u0433\u043B\u0451\u043D\u043D\u044B\u043C\u0438 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430\u043C\u0438.",
+    swatches: ["#1c2620", "#283a30", "#86c9a5"]
+  },
+  {
+    id: "contrast",
+    name: "\u041A\u043E\u043D\u0442\u0440\u0430\u0441\u0442",
+    description: "\u041C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E \u043A\u043E\u043D\u0442\u0440\u0430\u0441\u0442\u043D\u0430\u044F \u0442\u0451\u043C\u043D\u0430\u044F \u0442\u0435\u043C\u0430 \u0441 \u044F\u0440\u043A\u0438\u043C \u0436\u0451\u043B\u0442\u044B\u043C \u0430\u043A\u0446\u0435\u043D\u0442\u043E\u043C.",
+    swatches: ["#0d0d0d", "#1f1f1f", "#ffd166"]
+  },
+  {
+    id: "custom",
+    name: "\u0421\u0432\u043E\u044F \u0442\u0435\u043C\u0430",
+    description: "\u041D\u0430\u0441\u0442\u0440\u0430\u0438\u0432\u0430\u0435\u043C\u044B\u0435 \u0446\u0432\u0435\u0442\u0430 \u0445\u043E\u043B\u0441\u0442\u0430, \u0430\u043A\u0442\u0438\u0432\u043D\u043E\u0439 \u0446\u0435\u043F\u043E\u0447\u043A\u0438, \u0441\u043E\u0441\u0435\u0434\u043D\u0438\u0445 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u0438 \u0430\u043A\u0446\u0435\u043D\u0442\u0430.",
+    swatches: ["#1b1b1d", "#2a2b2f", "#393a40", "#8ab4f8"]
+  }
+];
+var normalizeThemePreset = (value) => {
+  return typeof value === "string" && LINEAGE_THEMES.some((theme) => theme.id === value) ? value : "default";
+};
+var getCustomThemeConfigFromRaw = (raw) => normalizeCustomThemeConfig(raw);
+
+// src/lineagex/themes/theme-runtime.ts
+var getCustomThemeConfig = (plugin) => {
+  const raw = plugin?.settings?.getValue?.().view?.customTheme;
+  return getCustomThemeConfigFromRaw(raw);
+};
+var applyCustomThemeCss = (config) => {
+  let styleEl = document.getElementById("lineage-custom-theme-vars");
+  if (!styleEl) {
+    styleEl = document.createElement("style");
+    styleEl.id = "lineage-custom-theme-vars";
+    document.head.appendChild(styleEl);
+  }
+  styleEl.textContent = buildCustomThemeCss(config);
+};
+var getThemePreset = (plugin) => {
+  return normalizeThemePreset(
+    plugin.settings.getValue().view.themePreset || "default"
+  );
+};
+var applyThemePreset = (view, preset) => {
+  const value = normalizeThemePreset(preset);
+  for (const theme of LINEAGE_THEMES) {
+    view.containerEl.classList.toggle(
+      "lineage-theme-" + theme.id,
+      theme.id === value
+    );
+  }
+  applyCustomThemeCss(getCustomThemeConfig(view.plugin));
+};
+var ThemePickerModal = class extends import_obsidian3.Modal {
+  constructor(plugin) {
+    super(plugin.app);
+    this.plugin = plugin;
+  }
+  onOpen() {
+    this.modalEl.addClass("lineage-theme-modal");
+    this.setTitle("\u0422\u0435\u043C\u0430 \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F Lineage");
+    this.render();
+  }
+  render() {
+    this.contentEl.empty();
+    const active = getThemePreset(this.plugin);
+    const customConfig = getCustomThemeConfig(this.plugin);
+    const list = this.contentEl.createDiv({ cls: "lineage-theme-list" });
+    for (const theme of LINEAGE_THEMES) {
+      const option = list.createEl("button", {
+        cls: "lineage-theme-option" + (theme.id === active ? " is-selected" : "")
+      });
+      option.type = "button";
+      const swatches = option.createDiv({
+        cls: "lineage-theme-swatches"
+      });
+      const swatchColors = theme.id === "custom" ? [
+        customConfig.containerBg,
+        customConfig.activeNodeBg,
+        customConfig.activeBranchBg,
+        customConfig.accentColor
+      ] : theme.swatches;
+      for (const color of swatchColors) {
+        const swatch = swatches.createDiv({
+          cls: "lineage-theme-swatch"
+        });
+        swatch.style.backgroundColor = color;
+      }
+      const text2 = option.createDiv({ cls: "lineage-theme-text" });
+      text2.createDiv({
+        cls: "lineage-theme-name",
+        text: theme.name + (theme.id === active ? " \u2713" : "")
+      });
+      text2.createDiv({
+        cls: "lineage-theme-desc",
+        text: theme.description
+      });
+      option.addEventListener("click", () => {
+        this.plugin.settings.dispatch({
+          type: "settings/view/set-theme-preset",
+          payload: { preset: theme.id }
+        });
+        if (theme.id === "custom") {
+          this.render();
+          new import_obsidian3.Notice(
+            "\u0422\u0435\u043C\u0430 Lineage: " + theme.name + " \u2014 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u0442\u0435 \u0446\u0432\u0435\u0442\u0430 \u043D\u0438\u0436\u0435"
+          );
+        } else {
+          this.close();
+          new import_obsidian3.Notice("\u0422\u0435\u043C\u0430 Lineage: " + theme.name);
+        }
+      });
+    }
+    if (active === "custom")
+      this.renderCustomEditor(customConfig);
+  }
+  updateCustomTheme(key, value) {
+    this.plugin.settings.dispatch({
+      type: "settings/view/custom-theme/set",
+      payload: { key, value }
+    });
+  }
+  renderCustomEditor(config) {
+    const section = this.contentEl.createDiv({
+      cls: "lineage-custom-theme-editor"
+    });
+    section.createDiv({
+      cls: "lineage-custom-theme-heading",
+      text: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430 \u0441\u0432\u043E\u0435\u0439 \u0442\u0435\u043C\u044B"
+    });
+    section.createDiv({
+      cls: "lineage-custom-theme-hint",
+      text: "\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F \u043F\u0440\u0438\u043C\u0435\u043D\u044F\u044E\u0442\u0441\u044F \u0441\u0440\u0430\u0437\u0443 \u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438."
+    });
+    for (const field of LINEAGE_CUSTOM_THEME_FIELDS) {
+      const row = section.createDiv({ cls: "lineage-custom-theme-row" });
+      row.createEl("label", {
+        cls: "lineage-custom-theme-label",
+        text: field.label
+      });
+      const control = row.createDiv({
+        cls: "lineage-custom-theme-control"
+      });
+      if (field.type === "range") {
+        const range = control.createEl("input", {
+          cls: "lineage-custom-theme-range"
+        });
+        range.type = "range";
+        range.min = String(field.min);
+        range.max = String(field.max);
+        range.step = String(field.step);
+        range.value = String(config[field.key]);
+        const value = control.createSpan({
+          cls: "lineage-custom-theme-value",
+          text: config[field.key] + " px"
+        });
+        range.addEventListener("input", () => {
+          value.textContent = range.value + " px";
+          this.updateCustomTheme(field.key, Number(range.value));
+        });
+      } else {
+        const picker = control.createEl("input", {
+          cls: "lineage-custom-theme-color"
+        });
+        picker.type = "color";
+        picker.value = config[field.key];
+        const hex = control.createEl("input", {
+          cls: "lineage-custom-theme-hex"
+        });
+        hex.type = "text";
+        hex.value = config[field.key];
+        picker.addEventListener("input", () => {
+          hex.value = picker.value;
+          this.updateCustomTheme(field.key, picker.value);
+        });
+        hex.addEventListener("change", () => {
+          const normalized = normalizeCustomThemeColor(
+            hex.value,
+            picker.value
+          );
+          hex.value = normalized;
+          picker.value = normalized;
+          this.updateCustomTheme(field.key, normalized);
+        });
+      }
+    }
+    const actions = section.createDiv({
+      cls: "lineage-custom-theme-actions"
+    });
+    const resetBtn = actions.createEl("button", { text: "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C" });
+    resetBtn.type = "button";
+    resetBtn.addEventListener("click", () => {
+      this.plugin.settings.dispatch({
+        type: "settings/view/custom-theme/reset"
+      });
+      this.render();
+      new import_obsidian3.Notice("\u0421\u0432\u043E\u044F \u0442\u0435\u043C\u0430 \u0441\u0431\u0440\u043E\u0448\u0435\u043D\u0430 \u043A \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u043C \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E");
+    });
+    const doneBtn = actions.createEl("button", {
+      cls: "mod-cta",
+      text: "\u0413\u043E\u0442\u043E\u0432\u043E"
+    });
+    doneBtn.type = "button";
+    doneBtn.addEventListener("click", () => this.close());
+  }
+};
+var openThemePickerModal = (plugin) => {
+  new ThemePickerModal(plugin).open();
+};
+
 // src/view/components/container/toolbar-vertical/vertical-toolbar-actions.ts
 var VerticalToolbarActions = class {
   constructor(view) {
@@ -9855,11 +10859,6 @@ var VerticalToolbarActions = class {
         type: "settings/view/toggle-vertical-scrolling-mode"
       });
     };
-    this.toggleGap = () => {
-      this.view.plugin.settings.dispatch({
-        type: "view/modes/gap-between-cards/toggle"
-      });
-    };
     this.toggleOutlineMode = () => {
       this.view.plugin.settings.dispatch({
         type: "settings/view/modes/toggle-outline-mode"
@@ -9875,9 +10874,6 @@ var VerticalToolbarActions = class {
     };
     this.toggleLargeEditor = () => {
       openCardEditorModal(this.view);
-    };
-    this.toggleDocumentOutline = () => {
-      toggleDocumentStructure(this.view);
     };
     this.zoomIn = () => {
       this.view.plugin.settings.dispatch({
@@ -9973,12 +10969,6 @@ var VerticalToolbarButtonsList = (view) => {
             onClick: h.toggleFocusMode,
             icon: focus_default,
             id: "focus-mode"
-          },
-          {
-            label: lang.controls_gap_between_cards,
-            onClick: h.toggleGap,
-            icon: customIcons.gap,
-            id: "space-between-cards"
           }
         ]
       }
@@ -10500,21 +11490,11 @@ function instance51($$self, $$props, $$invalidate) {
   const controls = uiControlsStore(view);
   const showMinimap = showMinimapStore(view);
   const scrollSettingsStore = ScrollSettingsStore(view);
-  const applyGapBetweenCards = ApplyGapBetweenCardsStore(view);
-  const outlineMode = OutlineModeStore(view);
   const focusMode = FocusModeStore(view);
-  const documentOutline = DocumentOutlineStore(view);
+  const outlineMode = OutlineModeStore(view);
   const buttons = VerticalToolbarButtonsList(view);
   component_subscribe($$self, buttons, (value) => $$invalidate(1, $buttons = value));
-  const activeStates = derived([showMinimap, controls, scrollSettingsStore, outlineMode, applyGapBetweenCards, focusMode, documentOutline], ([
-    showMinimap2,
-    controls2,
-    scrollSettingsStore2,
-    outlineMode2,
-    applyGapBetweenCards2,
-    focusMode2,
-    documentOutline2
-  ]) => {
+  const activeStates = derived([showMinimap, controls, scrollSettingsStore, outlineMode, focusMode], ([showMinimap2, controls2, scrollSettingsStore2, outlineMode2, focusMode2]) => {
     return {
       minimap: showMinimap2,
       settings: controls2.showSettingsSidebar,
@@ -10523,9 +11503,7 @@ function instance51($$self, $$props, $$invalidate) {
       "center-active-node-h": scrollSettingsStore2.centerActiveNodeH,
       "center-active-node-v": scrollSettingsStore2.centerActiveNodeV,
       "outline-mode": outlineMode2,
-      "space-between-cards": applyGapBetweenCards2,
-      "focus-mode": focusMode2,
-      "document-outline": documentOutline2
+      "focus-mode": focusMode2
     };
   });
   component_subscribe($$self, activeStates, (value) => $$invalidate(2, $activeStates = value));
@@ -10551,7 +11529,7 @@ var vertical_toolbar_default = Vertical_toolbar;
 var zoomLevelStore = (view) => derived2(view.plugin.settings, (state2) => state2.view.zoomLevel);
 
 // src/view/components/container/toolbar-vertical/helpers/create-zoom-menu.ts
-var import_obsidian2 = require("obsidian");
+var import_obsidian4 = require("obsidian");
 
 // node_modules/tiny-invariant/dist/esm/tiny-invariant.js
 var isProduction = true;
@@ -10705,7 +11683,7 @@ var createZoomMenu = (props) => {
       }
     });
   };
-  const menu = new import_obsidian2.Menu();
+  const menu = new import_obsidian4.Menu();
   let hoverZoom = lastClickedZoom;
   for (const group of zoomGroups) {
     const groupIndex = zoomGroups.indexOf(group);
@@ -11751,7 +12729,9 @@ var AdjustHeight = (view, el) => {
     requestAnimationFrame(() => {
       const contentEl = x.querySelector(".cm-content");
       const scrollerStyle = getComputedStyle(x);
-      const naturalHeight = contentEl ? Math.ceil(contentEl.offsetHeight + parseFloat(scrollerStyle.paddingTop || 0) + parseFloat(scrollerStyle.paddingBottom || 0)) : x.scrollHeight;
+      const naturalHeight = contentEl ? Math.ceil(
+        contentEl.offsetHeight + parseFloat(scrollerStyle.paddingTop || "0") + parseFloat(scrollerStyle.paddingBottom || "0")
+      ) : x.scrollHeight;
       const heightChanged = naturalHeight !== previousHeight;
       if (heightChanged || e && deletionKeys.has(e.key)) {
         previousHeight = naturalHeight;
@@ -11852,7 +12832,7 @@ var Inline_editor = class extends SvelteComponent {
 var inline_editor_default = Inline_editor;
 
 // src/view/actions/markdown-preview/markdown-preview-action.ts
-var import_obsidian3 = require("obsidian");
+var import_obsidian5 = require("obsidian");
 
 // src/stores/document/derived/content-store.ts
 var contentStore = (view, nodeId) => {
@@ -11931,7 +12911,7 @@ var markdownPreviewAction = (element2, nodeId) => {
       if (content.length > 0) {
         content = formatText(content);
       }
-      import_obsidian3.MarkdownRenderer.render(
+      import_obsidian5.MarkdownRenderer.render(
         plugin.app,
         content,
         element2,
@@ -11949,27 +12929,6 @@ var markdownPreviewAction = (element2, nodeId) => {
       unsub();
     }
   };
-};
-
-// src/view/components/container/column/components/group/components/card/components/content/event-handlers/handle-links/helpers/get-existing-right-tab-group.ts
-var getExistingRightTabGroup = (view) => {
-  const rootSplit = view.plugin.app.workspace.rootSplit;
-  if (!("children" in rootSplit))
-    return;
-  const viewTabGroup = "parent" in view.leaf ? view.leaf.parent : null;
-  if (!viewTabGroup || !(typeof viewTabGroup === "object"))
-    return;
-  if (!("type" in viewTabGroup && viewTabGroup.type === "tabs"))
-    return;
-  const children2 = rootSplit["children"];
-  if (children2 && Array.isArray(children2)) {
-    const viewTabGroupIndex = children2.findIndex(
-      (group) => viewTabGroup === group
-    );
-    if (viewTabGroupIndex !== -1) {
-      return children2[viewTabGroupIndex + 1];
-    }
-  }
 };
 
 // src/view/components/container/column/components/group/components/card/components/content/event-handlers/handle-links/helpers/open-file-in-existing-right-tab-group.ts
@@ -12124,8 +13083,8 @@ var handleBlockLink = (view, link, modKey2) => {
 };
 
 // src/view/actions/keyboard-shortcuts/helpers/keyboard-events/mod-key.ts
-var import_obsidian4 = require("obsidian");
-var isMacLike = import_obsidian4.Platform.isMacOS || import_obsidian4.Platform.isIosApp;
+var import_obsidian6 = require("obsidian");
+var isMacLike = import_obsidian6.Platform.isMacOS || import_obsidian6.Platform.isIosApp;
 var modKey = isMacLike ? "Cmd" : "Ctrl";
 
 // src/view/components/container/column/components/group/components/card/components/content/event-handlers/handle-links/handle-links.ts
@@ -12644,29 +13603,6 @@ var Delete_node_button = class extends SvelteComponent {
 };
 var delete_node_button_default = Delete_node_button;
 
-// src/view/actions/keyboard-shortcuts/helpers/commands/commands/helpers/save-node-content.ts
-var saveNodeContent = (view, modKey2 = false) => {
-  if (view.inlineEditor.nodeId) {
-    view.inlineEditor.unloadNode();
-    const isInSidebar = view.viewStore.getValue().document.editing.isInSidebar;
-    if (isInSidebar) {
-      view.viewStore.dispatch({
-        type: "view/editor/disable-sidebar-editor",
-        context: {
-          modKey: modKey2
-        }
-      });
-    } else {
-      view.viewStore.dispatch({
-        type: "view/editor/disable-main-editor",
-        context: {
-          modKey: modKey2
-        }
-      });
-    }
-  }
-};
-
 // src/view/components/container/column/components/group/components/card/components/card-buttons/card-buttons/components/edit-node-button.svelte
 function create_else_block3(ctx) {
   let pencilicon;
@@ -13089,12 +14025,12 @@ var Create_card_button = class extends SvelteComponent {
 var create_card_button_default = Create_card_button;
 
 // src/stores/view/subscriptions/effects/focus-container.ts
-var import_obsidian5 = require("obsidian");
+var import_obsidian7 = require("obsidian");
 var focusContainer = (view) => {
   setTimeout(() => {
     if (view.container) {
       const isEditing2 = Boolean(view.inlineEditor.nodeId);
-      const isEditingOnMobile = import_obsidian5.Platform.isMobile && isEditing2;
+      const isEditingOnMobile = import_obsidian7.Platform.isMobile && isEditing2;
       if (!isEditingOnMobile) {
         if (isEditing2)
           view.inlineEditor.focus();
@@ -14503,7 +15439,7 @@ var openFileAndJumpToLine = async (view, line, ch) => {
   await leaf.openFile(file);
   const markdownView = leaf.view;
   markdownView.editor.setCursor({ line, ch });
-  setViewType(plugin, file.path, "lineage");
+  setViewType(plugin, file.path, "lineagex");
 };
 
 // src/lib/data-conversion/helpers/html-element-marker/parse-html-element-marker.ts
@@ -17237,8 +18173,8 @@ function add_css11(target) {
 }
 function get_each_context6(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[43] = list[i];
-  child_ctx[45] = i;
+  child_ctx[41] = list[i];
+  child_ctx[43] = i;
   return child_ctx;
 }
 function create_each_block6(key_1, ctx) {
@@ -17249,7 +18185,7 @@ function create_each_block6(key_1, ctx) {
     props: {
       columnId: (
         /*column*/
-        ctx[43].id
+        ctx[41].id
       ),
       dndChildGroups: (
         /*$dnd*/
@@ -17269,35 +18205,35 @@ function create_each_block6(key_1, ctx) {
       ),
       activeNode: (
         /*$activeNode*/
-        ctx[11]
+        ctx[10]
       ),
       editedNodeState: (
         /*$editing*/
-        ctx[12]
+        ctx[11]
       ),
       searchQuery: (
         /*$search*/
-        ctx[13].query
+        ctx[12].query
       ),
       searchResults: (
         /*$search*/
-        ctx[13].results
+        ctx[12].results
       ),
       showAllNodes: (
         /*$search*/
-        ctx[13].showAllNodes
+        ctx[12].showAllNodes
       ),
       searching: (
         /*$search*/
-        ctx[13].searching
+        ctx[12].searching
       ),
       idSection: (
         /*$idSection*/
-        ctx[14]
+        ctx[13]
       ),
       selectedNodes: (
         /*$selectedNodes*/
-        ctx[15]
+        ctx[14]
       ),
       pinnedNodes: (
         /*pinnedNodes*/
@@ -17305,19 +18241,19 @@ function create_each_block6(key_1, ctx) {
       ),
       pendingConfirmation: (
         /*$pendingConfirmation*/
-        ctx[16]
+        ctx[15]
       ),
       groupParentIds: (
         /*$groupParentIds*/
-        ctx[17]
+        ctx[16]
       ),
       firstColumn: (
         /*i*/
-        ctx[45] === 0
+        ctx[43] === 0
       ),
       styleRules: (
         /*$styleRules*/
-        ctx[18]
+        ctx[17]
       ),
       outlineMode: (
         /*outlineMode*/
@@ -17329,15 +18265,15 @@ function create_each_block6(key_1, ctx) {
       ),
       collapsedParents: (
         /*$outline*/
-        ctx[19].collapsedParents
+        ctx[18].collapsedParents
       ),
       hiddenNodes: (
         /*$outline*/
-        ctx[19].hiddenNodes
+        ctx[18].hiddenNodes
       ),
       alwaysShowCardButtons: (
         /*$alwaysShowCardButtons*/
-        ctx[20]
+        ctx[19]
       )
     }
   });
@@ -17358,9 +18294,9 @@ function create_each_block6(key_1, ctx) {
       ctx = new_ctx;
       const column_1_changes = {};
       if (dirty[0] & /*$columns*/
-      1024)
+      512)
         column_1_changes.columnId = /*column*/
-        ctx[43].id;
+        ctx[41].id;
       if (dirty[0] & /*$dnd*/
       2)
         column_1_changes.dndChildGroups = /*$dnd*/
@@ -17378,57 +18314,57 @@ function create_each_block6(key_1, ctx) {
         column_1_changes.activeChildGroups = /*$activeBranch*/
         ctx[2].childGroups;
       if (dirty[0] & /*$activeNode*/
-      2048)
+      1024)
         column_1_changes.activeNode = /*$activeNode*/
-        ctx[11];
+        ctx[10];
       if (dirty[0] & /*$editing*/
-      4096)
+      2048)
         column_1_changes.editedNodeState = /*$editing*/
-        ctx[12];
+        ctx[11];
       if (dirty[0] & /*$search*/
-      8192)
+      4096)
         column_1_changes.searchQuery = /*$search*/
-        ctx[13].query;
+        ctx[12].query;
       if (dirty[0] & /*$search*/
-      8192)
+      4096)
         column_1_changes.searchResults = /*$search*/
-        ctx[13].results;
+        ctx[12].results;
       if (dirty[0] & /*$search*/
-      8192)
+      4096)
         column_1_changes.showAllNodes = /*$search*/
-        ctx[13].showAllNodes;
+        ctx[12].showAllNodes;
       if (dirty[0] & /*$search*/
-      8192)
+      4096)
         column_1_changes.searching = /*$search*/
-        ctx[13].searching;
+        ctx[12].searching;
       if (dirty[0] & /*$idSection*/
-      16384)
+      8192)
         column_1_changes.idSection = /*$idSection*/
-        ctx[14];
+        ctx[13];
       if (dirty[0] & /*$selectedNodes*/
-      32768)
+      16384)
         column_1_changes.selectedNodes = /*$selectedNodes*/
-        ctx[15];
+        ctx[14];
       if (dirty[0] & /*pinnedNodes*/
       64)
         column_1_changes.pinnedNodes = /*pinnedNodes*/
         ctx[6];
       if (dirty[0] & /*$pendingConfirmation*/
-      65536)
+      32768)
         column_1_changes.pendingConfirmation = /*$pendingConfirmation*/
-        ctx[16];
+        ctx[15];
       if (dirty[0] & /*$groupParentIds*/
-      131072)
+      65536)
         column_1_changes.groupParentIds = /*$groupParentIds*/
-        ctx[17];
+        ctx[16];
       if (dirty[0] & /*$columns*/
-      1024)
+      512)
         column_1_changes.firstColumn = /*i*/
-        ctx[45] === 0;
+        ctx[43] === 0;
       if (dirty[0] & /*$styleRules*/
-      262144)
+      131072)
         column_1_changes.styleRules = /*$styleRules*/
-        ctx[18];
+        ctx[17];
       if (dirty[0] & /*outlineMode*/
       1)
         column_1_changes.outlineMode = /*outlineMode*/
@@ -17438,17 +18374,17 @@ function create_each_block6(key_1, ctx) {
         column_1_changes.allDndNodes = /*allDndNodes*/
         ctx[4];
       if (dirty[0] & /*$outline*/
-      524288)
+      262144)
         column_1_changes.collapsedParents = /*$outline*/
-        ctx[19].collapsedParents;
+        ctx[18].collapsedParents;
       if (dirty[0] & /*$outline*/
-      524288)
+      262144)
         column_1_changes.hiddenNodes = /*$outline*/
-        ctx[19].hiddenNodes;
+        ctx[18].hiddenNodes;
       if (dirty[0] & /*$alwaysShowCardButtons*/
-      1048576)
+      524288)
         column_1_changes.alwaysShowCardButtons = /*$alwaysShowCardButtons*/
-        ctx[20];
+        ctx[19];
       column_1.$set(column_1_changes);
     },
     i(local) {
@@ -17488,11 +18424,11 @@ function create_fragment71(ctx) {
   columnsbuffer0 = new columns_buffer_default({});
   let each_value = ensure_array_like(
     /*$columns*/
-    ctx[10]
+    ctx[9]
   );
   const get_key = (ctx2) => (
     /*column*/
-    ctx2[43].id
+    ctx2[41].id
   );
   for (let i = 0; i < each_value.length; i += 1) {
     let child_ctx = get_each_context6(ctx, each_value, i);
@@ -17513,10 +18449,9 @@ function create_fragment71(ctx) {
       create_component(columnsbuffer1.$$.fragment);
       attr(div0, "class", "columns");
       attr(div1, "class", div1_class_value = null_to_empty("columns-container " + /*$limitPreviewHeight*/
-      (ctx[7] ? " limit-card-height" : "") + /*$applyGap*/
-      (ctx[8] ? " gap-between-cards" : "") + /*outlineMode*/
+      (ctx[7] ? " limit-card-height" : "") + /*outlineMode*/
       (ctx[0] ? " outline-mode" : "") + /*$zoom*/
-      (ctx[9] !== 1 ? " zoom-enabled" : "")) + " svelte-1dkv8lc");
+      (ctx[8] !== 1 ? " zoom-enabled" : "")) + " svelte-1dkv8lc");
       attr(div1, "id", "columns-container");
       attr(div1, "tabindex", "0");
     },
@@ -17532,7 +18467,7 @@ function create_fragment71(ctx) {
       }
       append(div0, t1);
       mount_component(columnsbuffer1, div0, null);
-      ctx[42](div1);
+      ctx[40](div1);
       current = true;
       if (!mounted) {
         dispose = [
@@ -17540,13 +18475,13 @@ function create_fragment71(ctx) {
             div1,
             "click",
             /*saveNode*/
-            ctx[38]
+            ctx[36]
           ),
           listen(
             div1,
             "dblclick",
             /*centerActiveNode*/
-            ctx[39]
+            ctx[37]
           ),
           action_destroyer(scrollOnDndX_action = scrollOnDndX.call(null, div1)),
           action_destroyer(scrollOnDndY_action = scrollOnDndY.call(null, div1)),
@@ -17557,21 +18492,20 @@ function create_fragment71(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*$columns, $dnd, parentNodes, $activeBranch, $activeNode, $editing, $search, $idSection, $selectedNodes, pinnedNodes, $pendingConfirmation, $groupParentIds, $styleRules, outlineMode, allDndNodes, $outline, $alwaysShowCardButtons*/
-      2096223) {
+      1048159) {
         each_value = ensure_array_like(
           /*$columns*/
-          ctx2[10]
+          ctx2[9]
         );
         group_outros();
         each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value, each_1_lookup, div0, outro_and_destroy_block, create_each_block6, t1, get_each_context6);
         check_outros();
       }
-      if (!current || dirty[0] & /*$limitPreviewHeight, $applyGap, outlineMode, $zoom*/
-      897 && div1_class_value !== (div1_class_value = null_to_empty("columns-container " + /*$limitPreviewHeight*/
-      (ctx2[7] ? " limit-card-height" : "") + /*$applyGap*/
-      (ctx2[8] ? " gap-between-cards" : "") + /*outlineMode*/
+      if (!current || dirty[0] & /*$limitPreviewHeight, outlineMode, $zoom*/
+      385 && div1_class_value !== (div1_class_value = null_to_empty("columns-container " + /*$limitPreviewHeight*/
+      (ctx2[7] ? " limit-card-height" : "") + /*outlineMode*/
       (ctx2[0] ? " outline-mode" : "") + /*$zoom*/
-      (ctx2[9] !== 1 ? " zoom-enabled" : "")) + " svelte-1dkv8lc")) {
+      (ctx2[8] !== 1 ? " zoom-enabled" : "")) + " svelte-1dkv8lc")) {
         attr(div1, "class", div1_class_value);
       }
     },
@@ -17602,7 +18536,7 @@ function create_fragment71(ctx) {
         each_blocks[i].d();
       }
       destroy_component(columnsbuffer1);
-      ctx[42](null);
+      ctx[40](null);
       mounted = false;
       run_all(dispose);
     }
@@ -17614,7 +18548,6 @@ function instance69($$self, $$props, $$invalidate) {
   let $pinnedNodesArray;
   let $activeBranch;
   let $limitPreviewHeight;
-  let $applyGap;
   let $zoom;
   let $columns;
   let $activeNode;
@@ -17630,41 +18563,39 @@ function instance69($$self, $$props, $$invalidate) {
   let { outlineMode } = $$props;
   const view = getView();
   const columns = outlineMode ? singleColumnStore(view) : columnsStore(view);
-  component_subscribe($$self, columns, (value) => $$invalidate(10, $columns = value));
+  component_subscribe($$self, columns, (value) => $$invalidate(9, $columns = value));
   const dnd = dndStore(view);
   component_subscribe($$self, dnd, (value) => $$invalidate(1, $dnd = value));
   const activeBranch = activeBranchStore(view);
   component_subscribe($$self, activeBranch, (value) => $$invalidate(2, $activeBranch = value));
   const activeNode = activeNodeStore(view);
-  component_subscribe($$self, activeNode, (value) => $$invalidate(11, $activeNode = value));
+  component_subscribe($$self, activeNode, (value) => $$invalidate(10, $activeNode = value));
   const selectedNodes = selectedNodesStore(view);
-  component_subscribe($$self, selectedNodes, (value) => $$invalidate(15, $selectedNodes = value));
+  component_subscribe($$self, selectedNodes, (value) => $$invalidate(14, $selectedNodes = value));
   const editing = documentStateStore(view);
-  component_subscribe($$self, editing, (value) => $$invalidate(12, $editing = value));
+  component_subscribe($$self, editing, (value) => $$invalidate(11, $editing = value));
   const search2 = searchStore(view);
-  component_subscribe($$self, search2, (value) => $$invalidate(13, $search = value));
+  component_subscribe($$self, search2, (value) => $$invalidate(12, $search = value));
   const limitPreviewHeight = limitPreviewHeightStore(view);
   component_subscribe($$self, limitPreviewHeight, (value) => $$invalidate(7, $limitPreviewHeight = value));
   const idSection = IdSectionStore(view);
-  component_subscribe($$self, idSection, (value) => $$invalidate(14, $idSection = value));
+  component_subscribe($$self, idSection, (value) => $$invalidate(13, $idSection = value));
   const styleRules = NodeStylesStore(view);
-  component_subscribe($$self, styleRules, (value) => $$invalidate(18, $styleRules = value));
+  component_subscribe($$self, styleRules, (value) => $$invalidate(17, $styleRules = value));
   let parentNodes = /* @__PURE__ */ new Set();
   const groupParentIds = GroupParentIdsStore(view);
-  component_subscribe($$self, groupParentIds, (value) => $$invalidate(17, $groupParentIds = value));
+  component_subscribe($$self, groupParentIds, (value) => $$invalidate(16, $groupParentIds = value));
   const pinnedNodesArray = PinnedNodesStore(view);
-  component_subscribe($$self, pinnedNodesArray, (value) => $$invalidate(41, $pinnedNodesArray = value));
+  component_subscribe($$self, pinnedNodesArray, (value) => $$invalidate(39, $pinnedNodesArray = value));
   const outline2 = OutlineStore(view);
-  component_subscribe($$self, outline2, (value) => $$invalidate(19, $outline = value));
+  component_subscribe($$self, outline2, (value) => $$invalidate(18, $outline = value));
   const alwaysShowCardButtons = AlwaysShowCardButtons(view);
-  component_subscribe($$self, alwaysShowCardButtons, (value) => $$invalidate(20, $alwaysShowCardButtons = value));
+  component_subscribe($$self, alwaysShowCardButtons, (value) => $$invalidate(19, $alwaysShowCardButtons = value));
   const zoom = zoomLevelStore(view);
-  component_subscribe($$self, zoom, (value) => $$invalidate(9, $zoom = value));
+  component_subscribe($$self, zoom, (value) => $$invalidate(8, $zoom = value));
   let allDndNodes = /* @__PURE__ */ new Set();
-  const applyGap = ApplyGapBetweenCardsStore(view);
-  component_subscribe($$self, applyGap, (value) => $$invalidate(8, $applyGap = value));
   const pendingConfirmation = PendingConfirmationStore(view);
-  component_subscribe($$self, pendingConfirmation, (value) => $$invalidate(16, $pendingConfirmation = value));
+  component_subscribe($$self, pendingConfirmation, (value) => $$invalidate(15, $pendingConfirmation = value));
   const saveNode = (event) => {
     const target = event.target;
     if (target.closest(".lng-prev") || target.closest(".active-node")) {
@@ -17688,7 +18619,7 @@ function instance69($$self, $$props, $$invalidate) {
   };
   let containerRef = null;
   onMount(() => {
-    $$invalidate(40, view.container = containerRef, view);
+    $$invalidate(38, view.container = containerRef, view);
     view.alignBranch.align({ type: "view/life-cycle/mount" });
     focusContainer(view);
   });
@@ -17709,13 +18640,13 @@ function instance69($$self, $$props, $$invalidate) {
         $$invalidate(3, parentNodes = new Set($activeBranch.sortedParentNodes));
     }
     if ($$self.$$.dirty[1] & /*$pinnedNodesArray*/
-    1024) {
+    256) {
       $:
         $$invalidate(6, pinnedNodes = new Set($pinnedNodesArray));
     }
     if ($$self.$$.dirty[0] & /*outlineMode, $dnd*/
     3 | $$self.$$.dirty[1] & /*view*/
-    512) {
+    128) {
       $: {
         if (outlineMode && $dnd.node) {
           $$invalidate(4, allDndNodes = new Set(getAllChildren(view.documentStore.getValue().document.columns, $dnd.node)));
@@ -17734,7 +18665,6 @@ function instance69($$self, $$props, $$invalidate) {
     containerRef,
     pinnedNodes,
     $limitPreviewHeight,
-    $applyGap,
     $zoom,
     $columns,
     $activeNode,
@@ -17762,7 +18692,6 @@ function instance69($$self, $$props, $$invalidate) {
     outline2,
     alwaysShowCardButtons,
     zoom,
-    applyGap,
     pendingConfirmation,
     saveNode,
     centerActiveNode,
@@ -19238,7 +20167,7 @@ var historyStore = (view) => {
 };
 
 // src/view/components/container/toolbar/components/document-history-buttons.svelte
-var import_obsidian6 = require("obsidian");
+var import_obsidian8 = require("obsidian");
 function add_css19(target) {
   append_styles(target, "svelte-5lrsw4", ".navigation-history.svelte-5lrsw4{display:flex;align-items:center;justify-content:center}");
 }
@@ -19465,7 +20394,7 @@ function instance78($$self, $$props, $$invalidate) {
   const toggleSnapshotsModal = () => view.viewStore.dispatch({ type: "view/snapshots/toggle-modal" });
   const selectNextSnapshot = () => {
     if (isEditing2(view))
-      new import_obsidian6.Notice(lang.error_apply_snapshot_while_editing);
+      new import_obsidian8.Notice(lang.error_apply_snapshot_while_editing);
     else
       view.documentStore.dispatch({
         type: "document/history/select-next-snapshot"
@@ -19473,7 +20402,7 @@ function instance78($$self, $$props, $$invalidate) {
   };
   const selectPreviousSnapshot = () => {
     if (isEditing2(view))
-      new import_obsidian6.Notice(lang.error_apply_snapshot_while_editing);
+      new import_obsidian8.Notice(lang.error_apply_snapshot_while_editing);
     else
       view.documentStore.dispatch({
         type: "document/history/select-previous-snapshot"
@@ -19495,8 +20424,104 @@ var Document_history_buttons = class extends SvelteComponent {
 };
 var document_history_buttons_default = Document_history_buttons;
 
+// src/view/components/container/toolbar/components/large-editor-toggle.svelte
+function create_default_slot62(ctx) {
+  let filepen;
+  let current;
+  filepen = new file_pen_default({ props: { class: "svg-icon", size: "16" } });
+  return {
+    c() {
+      create_component(filepen.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(filepen, target, anchor);
+      current = true;
+    },
+    p: noop,
+    i(local) {
+      if (current)
+        return;
+      transition_in(filepen.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(filepen.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(filepen, detaching);
+    }
+  };
+}
+function create_fragment81(ctx) {
+  let div;
+  let button;
+  let current;
+  button = new button_default({
+    props: {
+      label: lang.controls_edit_in_large_editor,
+      tooltipPosition: "bottom",
+      $$slots: { default: [create_default_slot62] },
+      $$scope: { ctx }
+    }
+  });
+  button.$on(
+    "click",
+    /*click_handler*/
+    ctx[1]
+  );
+  return {
+    c() {
+      div = element("div");
+      create_component(button.$$.fragment);
+      attr(div, "class", "buttons-group");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      mount_component(button, div, null);
+      current = true;
+    },
+    p(ctx2, [dirty]) {
+      const button_changes = {};
+      if (dirty & /*$$scope*/
+      4) {
+        button_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      button.$set(button_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(button.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(button.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      destroy_component(button);
+    }
+  };
+}
+function instance79($$self) {
+  const view = getView();
+  const click_handler = () => openCardEditorModal(view);
+  return [view, click_handler];
+}
+var Large_editor_toggle = class extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance79, create_fragment81, safe_not_equal, {});
+  }
+};
+var large_editor_toggle_default = Large_editor_toggle;
+
 // src/view/components/container/toolbar/components/search-actions.svelte
-var import_obsidian7 = require("obsidian");
+var import_obsidian9 = require("obsidian");
 
 // src/view/actions/keyboard-shortcuts/helpers/commands/commands/helpers/clipboard/get-text-of-flat-nodes.ts
 var getTextOfFlatNodes = (view, nodes, copyAsOutline = false) => {
@@ -19708,7 +20733,7 @@ var cutSearchResults = async (view) => {
 function add_css20(target) {
   append_styles(target, "svelte-17l9x5j", ".search-container.svelte-17l9x5j{display:flex;align-items:center;justify-content:center;gap:var(--size-4-2)}");
 }
-function create_default_slot62(ctx) {
+function create_default_slot63(ctx) {
   let copy;
   let current;
   copy = new copy_default({ props: { class: "svg-icon", size: "12" } });
@@ -19736,7 +20761,7 @@ function create_default_slot62(ctx) {
     }
   };
 }
-function create_fragment81(ctx) {
+function create_fragment82(ctx) {
   let div;
   let button;
   let current;
@@ -19744,7 +20769,7 @@ function create_fragment81(ctx) {
     props: {
       label: "Search actions",
       tooltipPosition: "bottom",
-      $$slots: { default: [create_default_slot62] },
+      $$slots: { default: [create_default_slot63] },
       $$scope: { ctx }
     }
   });
@@ -19790,10 +20815,10 @@ function create_fragment81(ctx) {
     }
   };
 }
-function instance79($$self) {
+function instance80($$self) {
   const view = getView();
   const showContextMenu2 = (e) => {
-    const menu = new import_obsidian7.Menu();
+    const menu = new import_obsidian9.Menu();
     menu.addItem((item) => {
       item.setTitle(lang.toolbar_copy_search_results);
       item.setIcon("copy");
@@ -19816,7 +20841,7 @@ function instance79($$self) {
 var Search_actions = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance79, create_fragment81, safe_not_equal, {}, add_css20);
+    init(this, options, instance80, create_fragment82, safe_not_equal, {}, add_css20);
   }
 };
 var search_actions_default = Search_actions;
@@ -20014,7 +21039,7 @@ function create_if_block_24(ctx) {
     }
   };
 }
-function create_fragment82(ctx) {
+function create_fragment83(ctx) {
   let div;
   let leftsidebartoggle;
   let t0;
@@ -20022,15 +21047,15 @@ function create_fragment82(ctx) {
   let t1;
   let documenthistorybuttons;
   let t2;
-  let largeEditorGroup;
-  let largeEditorButton;
-  let t4;
-  let searchtoggle;
+  let largeeditortoggle;
   let t3;
+  let searchtoggle;
+  let t4;
   let current;
   leftsidebartoggle = new left_sidebar_toggle_default({});
   navigationhistory = new navigation_buttons_default({});
   documenthistorybuttons = new document_history_buttons_default({});
+  largeeditortoggle = new large_editor_toggle_default({});
   searchtoggle = new search_toggle_default({});
   let if_block = (
     /*$search*/
@@ -20045,16 +21070,10 @@ function create_fragment82(ctx) {
       t1 = space();
       create_component(documenthistorybuttons.$$.fragment);
       t2 = space();
-      largeEditorGroup = element("div");
-      largeEditorButton = element("button");
-      largeEditorButton.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon lucide lucide-file-pen svg-icon"><path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v10"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10.4 12.6a2 2 0 1 1 3 3L8 21l-4 1 1-4Z"></path></svg>';
-      attr(largeEditorButton, "class", "lineage-view-button lineage-large-editor-button");
-      attr(largeEditorButton, "aria-label", lang.controls_edit_in_large_editor);
-      attr(largeEditorButton, "data-tooltip-position", "bottom");
-      attr(largeEditorGroup, "class", "buttons-group");
-      t4 = space();
-      create_component(searchtoggle.$$.fragment);
+      create_component(largeeditortoggle.$$.fragment);
       t3 = space();
+      create_component(searchtoggle.$$.fragment);
+      t4 = space();
       if (if_block)
         if_block.c();
       attr(div, "class", "navigation-history-container svelte-scr2c");
@@ -20067,12 +21086,10 @@ function create_fragment82(ctx) {
       append(div, t1);
       mount_component(documenthistorybuttons, div, null);
       append(div, t2);
-      append(div, largeEditorGroup);
-      append(largeEditorGroup, largeEditorButton);
-      largeEditorButton.addEventListener("click", ctx[2]);
-      append(div, t4);
-      mount_component(searchtoggle, div, null);
+      mount_component(largeeditortoggle, div, null);
       append(div, t3);
+      mount_component(searchtoggle, div, null);
+      append(div, t4);
       if (if_block)
         if_block.m(div, null);
       current = true;
@@ -20108,6 +21125,7 @@ function create_fragment82(ctx) {
       transition_in(leftsidebartoggle.$$.fragment, local);
       transition_in(navigationhistory.$$.fragment, local);
       transition_in(documenthistorybuttons.$$.fragment, local);
+      transition_in(largeeditortoggle.$$.fragment, local);
       transition_in(searchtoggle.$$.fragment, local);
       transition_in(if_block);
       current = true;
@@ -20116,6 +21134,7 @@ function create_fragment82(ctx) {
       transition_out(leftsidebartoggle.$$.fragment, local);
       transition_out(navigationhistory.$$.fragment, local);
       transition_out(documenthistorybuttons.$$.fragment, local);
+      transition_out(largeeditortoggle.$$.fragment, local);
       transition_out(searchtoggle.$$.fragment, local);
       transition_out(if_block);
       current = false;
@@ -20124,36 +21143,33 @@ function create_fragment82(ctx) {
       if (detaching) {
         detach(div);
       }
-      largeEditorButton.removeEventListener("click", ctx[2]);
       destroy_component(leftsidebartoggle);
       destroy_component(navigationhistory);
       destroy_component(documenthistorybuttons);
+      destroy_component(largeeditortoggle);
       destroy_component(searchtoggle);
       if (if_block)
         if_block.d();
     }
   };
 }
-function instance80($$self, $$props, $$invalidate) {
+function instance81($$self, $$props, $$invalidate) {
   let $search;
   const view = getView();
   const search2 = searchStore(view);
   component_subscribe($$self, search2, (value) => $$invalidate(0, $search = value));
-  const openLargeEditor = () => {
-    openCardEditorModal(view);
-  };
-  return [$search, search2, openLargeEditor];
+  return [$search, search2];
 }
 var Toolbar = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance80, create_fragment82, safe_not_equal, {}, add_css21);
+    init(this, options, instance81, create_fragment83, safe_not_equal, {}, add_css21);
   }
 };
 var toolbar_default = Toolbar;
 
 // src/view/actions/settings/components/shared/range-setting.ts
-var import_obsidian8 = require("obsidian");
+var import_obsidian10 = require("obsidian");
 var RangeSetting = (element2, settingsStore, props) => {
   let input;
   let resetButton;
@@ -20170,7 +21186,7 @@ var RangeSetting = (element2, settingsStore, props) => {
     input.setValue(currentValue);
     updateExtraButton(currentValue);
   };
-  const setting = new import_obsidian8.Setting(element2);
+  const setting = new import_obsidian10.Setting(element2);
   setting.setName(props.label);
   if (props.desc) {
     setting.setDesc(props.desc);
@@ -20241,7 +21257,7 @@ var getDefaultTheme = () => {
 };
 
 // src/view/actions/settings/components/shared/color-setting.ts
-var import_obsidian9 = require("obsidian");
+var import_obsidian11 = require("obsidian");
 var ColorSetting = (container, settingsStore, props) => {
   let input;
   let resetButton;
@@ -20263,7 +21279,7 @@ var ColorSetting = (container, settingsStore, props) => {
     });
     updateExtraButton(currentValue);
   };
-  new import_obsidian9.Setting(container).setName(props.label).addColorPicker((cb) => {
+  new import_obsidian11.Setting(container).setName(props.label).addColorPicker((cb) => {
     input = cb;
   }).addExtraButton((cb) => {
     resetButton = cb;
@@ -20342,15 +21358,7 @@ var DEFAULT_SETTINGS = () => ({
     outlineMode: false,
     focusMode: false,
     themePreset: "default",
-    customTheme: {
-      containerBg: "#1b1b1d",
-      activeNodeBg: "#2a2b2f",
-      activeBranchBg: "#393a40",
-      activeNodeText: "#ececef",
-      activeBranchText: "#e8e8ea",
-      accentColor: "#8ab4f8",
-      radius: 10
-    },
+    customTheme: { ...LINEAGE_CUSTOM_THEME_DEFAULTS },
     singleClickToEdit: true,
     showDocumentOutline: true,
     nodeIndentationWidth: DEFAULT_INDENTATION_WIDTH,
@@ -20394,10 +21402,10 @@ var CardWidth = (element2, settingsStore) => {
 };
 
 // src/view/actions/settings/components/limit-card-height.ts
-var import_obsidian10 = require("obsidian");
+var import_obsidian12 = require("obsidian");
 var LimitCardHeight = (element2, settingsStore) => {
   const settingsState = settingsStore.getValue();
-  new import_obsidian10.Setting(element2).setName(lang.settings_layout_limit_card_height).addToggle((cb) => {
+  new import_obsidian12.Setting(element2).setName(lang.settings_layout_limit_card_height).addToggle((cb) => {
     cb.setValue(settingsState.view.limitPreviewHeight).onChange(
       (limit) => {
         settingsStore.dispatch({
@@ -20412,10 +21420,10 @@ var LimitCardHeight = (element2, settingsStore) => {
 };
 
 // src/view/actions/settings/components/default-document-format.ts
-var import_obsidian11 = require("obsidian");
+var import_obsidian13 = require("obsidian");
 var DefaultDocumentFormat = (element2, settingsStore) => {
   const settingsState = settingsStore.getValue();
-  const setting = new import_obsidian11.Setting(element2).setName(
+  const setting = new import_obsidian13.Setting(element2).setName(
     lang.settings_general_default_format
   );
   setting.addDropdown((cb) => {
@@ -20432,26 +21440,6 @@ var DefaultDocumentFormat = (element2, settingsStore) => {
         }
       });
     });
-  });
-};
-
-// src/view/actions/settings/components/cards-gap.ts
-var CardsGap = (element2, settingsStore) => {
-  RangeSetting(element2, settingsStore, {
-    defaultValue: DEFAULT_CARDS_GAP,
-    onChange: (value) => {
-      settingsStore.dispatch({
-        type: "settings/view/layout/set-cards-gap",
-        payload: {
-          gap: value
-        }
-      });
-    },
-    valueSelector: (settingsState) => settingsState.view.cardsGap,
-    label: lang.settings_layout_space_between_cards,
-    max: 500,
-    min: 0,
-    step: 10
   });
 };
 
@@ -20476,10 +21464,10 @@ var CardIndentationWidth = (element2, settingsStore) => {
 };
 
 // src/view/actions/settings/components/maintain-edit-mode.ts
-var import_obsidian12 = require("obsidian");
+var import_obsidian14 = require("obsidian");
 var MaintainEditMode2 = (element2, settingsStore) => {
   const settingsState = settingsStore.getValue();
-  new import_obsidian12.Setting(element2).setName(lang.settings_general_maintain_edit_mode).setDesc(lang.settings_general_maintain_edit_mode_desc).addToggle((cb) => {
+  new import_obsidian14.Setting(element2).setName(lang.settings_general_maintain_edit_mode).setDesc(lang.settings_general_maintain_edit_mode_desc).addToggle((cb) => {
     cb.setValue(settingsState.view.maintainEditMode).onChange(
       (maintain) => {
         settingsStore.dispatch({
@@ -20531,10 +21519,10 @@ var ActiveBranchColor = (container, settingsStore) => {
 };
 
 // src/view/actions/settings/components/always-show-card-buttons.ts
-var import_obsidian13 = require("obsidian");
+var import_obsidian15 = require("obsidian");
 var AlwaysShowCardButtons2 = (element2, settingsStore) => {
   const settingsState = settingsStore.getValue();
-  new import_obsidian13.Setting(element2).setName(lang.settings_always_show_card_buttons).setDesc(lang.settings_always_show_card_buttons_desc).addToggle((cb) => {
+  new import_obsidian15.Setting(element2).setName(lang.settings_always_show_card_buttons).setDesc(lang.settings_always_show_card_buttons_desc).addToggle((cb) => {
     cb.setValue(settingsState.view.alwaysShowCardButtons).onChange(
       (show) => {
         settingsStore.dispatch({
@@ -20549,10 +21537,10 @@ var AlwaysShowCardButtons2 = (element2, settingsStore) => {
 };
 
 // src/view/actions/settings/components/controls-bar-buttons/controls-bar-buttons.ts
-var import_obsidian15 = require("obsidian");
+var import_obsidian17 = require("obsidian");
 
 // src/view/modals/vertical-toolbar-buttons/vertical-toolbar-buttons-modal.ts
-var import_obsidian14 = require("obsidian");
+var import_obsidian16 = require("obsidian");
 
 // src/view/modals/vertical-toolbar-buttons/vertical-toolbar-buttons.ts
 var verticalToolbarButtons = [
@@ -20593,11 +21581,6 @@ var verticalToolbarButtons = [
         id: "outline-mode",
         label: lang.controls_single_column,
         icon: customIcons.outline
-      },
-      {
-        id: "space-between-cards",
-        label: lang.controls_gap_between_cards,
-        icon: customIcons.gap
       }
     ]
   },
@@ -20745,7 +21728,7 @@ function create_if_block16(ctx) {
     }
   };
 }
-function create_default_slot63(ctx) {
+function create_default_slot64(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
@@ -20845,7 +21828,7 @@ function create_each_block_12(key_1, ctx) {
         ctx[9].label
       ),
       tooltipPosition: "left",
-      $$slots: { default: [create_default_slot63] },
+      $$slots: { default: [create_default_slot64] },
       $$scope: { ctx }
     }
   });
@@ -21003,7 +21986,7 @@ function create_each_block8(key_1, ctx) {
     }
   };
 }
-function create_fragment83(ctx) {
+function create_fragment84(ctx) {
   let div0;
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
@@ -21103,7 +22086,7 @@ function create_fragment83(ctx) {
     }
   };
 }
-function instance81($$self, $$props, $$invalidate) {
+function instance82($$self, $$props, $$invalidate) {
   let $buttons;
   let { close } = $$props;
   let { plugin } = $$props;
@@ -21138,13 +22121,13 @@ function instance81($$self, $$props, $$invalidate) {
 var Vertical_toolbar_icons_selection_modal = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance81, create_fragment83, safe_not_equal, { close: 0, plugin: 4 }, add_css22);
+    init(this, options, instance82, create_fragment84, safe_not_equal, { close: 0, plugin: 4 }, add_css22);
   }
 };
 var vertical_toolbar_icons_selection_modal_default = Vertical_toolbar_icons_selection_modal;
 
 // src/view/modals/vertical-toolbar-buttons/vertical-toolbar-buttons-modal.ts
-var VerticalToolbarButtonsModal = class extends import_obsidian14.Modal {
+var VerticalToolbarButtonsModal = class extends import_obsidian16.Modal {
   constructor(props) {
     super(props.plugin.app);
     this.props = props;
@@ -21179,7 +22162,7 @@ var VerticalToolbarButtonsModal = class extends import_obsidian14.Modal {
 
 // src/view/actions/settings/components/controls-bar-buttons/controls-bar-buttons.ts
 var ControlsBarButtons = (container, view) => {
-  new import_obsidian15.Setting(container).setName(lang.settings_vertical_toolbar_icons).setDesc(lang.settings_vertical_toolbar_icons_desc).addButton((cb) => {
+  new import_obsidian17.Setting(container).setName(lang.settings_vertical_toolbar_icons).setDesc(lang.settings_vertical_toolbar_icons_desc).addButton((cb) => {
     cb.setButtonText("Manage");
     cb.onClick(() => {
       const modal = new VerticalToolbarButtonsModal({
@@ -21211,10 +22194,10 @@ var HeadingsFontSize = (element2, settingsStore) => {
 };
 
 // src/view/actions/settings/components/link-pane-type.ts
-var import_obsidian16 = require("obsidian");
+var import_obsidian18 = require("obsidian");
 var LinkPaneType = (element2, settingsStore) => {
   const settingsState = settingsStore.getValue();
-  const setting = new import_obsidian16.Setting(element2).setName(
+  const setting = new import_obsidian18.Setting(element2).setName(
     lang.settings_general_link_behavior
   );
   setting.setDesc(
@@ -21266,7 +22249,6 @@ var render = (view, element2, tabs) => {
   FontSize(appearanceTab, settingsStore);
   HeadingsFontSize(appearanceTab, settingsStore);
   CardWidth(layoutTab, settingsStore);
-  CardsGap(layoutTab, settingsStore);
   CardIndentationWidth(layoutTab, settingsStore);
   LimitCardHeight(layoutTab, settingsStore);
   element2.append(generalTab, appearanceTab, layoutTab);
@@ -21348,7 +22330,7 @@ function create_each_block9(ctx) {
     }
   };
 }
-function create_fragment84(ctx) {
+function create_fragment85(ctx) {
   let div2;
   let div1;
   let div0;
@@ -21416,7 +22398,7 @@ function create_fragment84(ctx) {
     }
   };
 }
-function instance82($$self, $$props, $$invalidate) {
+function instance83($$self, $$props, $$invalidate) {
   let { setActiveTab } = $$props;
   let { activeTab } = $$props;
   const tabs = ["General", "Appearance", "Layout"];
@@ -21432,7 +22414,7 @@ function instance82($$self, $$props, $$invalidate) {
 var Vertical_tab_header = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance82, create_fragment84, safe_not_equal, { setActiveTab: 0, activeTab: 1 }, add_css23);
+    init(this, options, instance83, create_fragment85, safe_not_equal, { setActiveTab: 0, activeTab: 1 }, add_css23);
   }
 };
 var vertical_tab_header_default = Vertical_tab_header;
@@ -21444,7 +22426,7 @@ var ActiveSettingsTabStore = writable("General");
 function add_css24(target) {
   append_styles(target, "svelte-rqy3yr", ".lineage-vertical-tabs-container.svelte-rqy3yr{display:flex}.lineage-vertical-tab-content.svelte-rqy3yr{height:auto;display:grid;flex-direction:column;width:500px;overflow-y:auto;padding-top:var(--size-4-8);padding-bottom:var(--size-4-12);padding-inline-start:var(--size-4-12);padding-inline-end:var(--size-4-12);grid-template-areas:'main';& > div {\n            grid-area: main;\n        }}");
 }
-function create_fragment85(ctx) {
+function create_fragment86(ctx) {
   let div2;
   let div1;
   let verticaltabheader;
@@ -21531,7 +22513,7 @@ function create_fragment85(ctx) {
     }
   };
 }
-function instance83($$self, $$props, $$invalidate) {
+function instance84($$self, $$props, $$invalidate) {
   let $ActiveSettingsTabStore;
   component_subscribe($$self, ActiveSettingsTabStore, ($$value) => $$invalidate(0, $ActiveSettingsTabStore = $$value));
   const setActiveTab = (tab) => {
@@ -21542,7 +22524,7 @@ function instance83($$self, $$props, $$invalidate) {
 var Settings2 = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance83, create_fragment85, safe_not_equal, {}, add_css24);
+    init(this, options, instance84, create_fragment86, safe_not_equal, {}, add_css24);
   }
 };
 var settings_default2 = Settings2;
@@ -21628,7 +22610,7 @@ var snapshotActionLang = {
 };
 
 // src/view/components/container/modals/snapshots-list/components/snapshot-button.svelte
-var import_obsidian17 = require("obsidian");
+var import_obsidian19 = require("obsidian");
 function add_css25(target) {
   append_styles(target, "svelte-8u3rmg", ":root{--icon-wrapper-width:32px}.snapshot.svelte-8u3rmg{padding:var(--size-4-2);cursor:pointer;display:flex;align-items:center;border-radius:4px;gap:4px;height:66px;flex:1;background-color:var(--background-secondary)}.selected.svelte-8u3rmg{background-color:var(--nav-item-background-selected)}.icon-wrapper.svelte-8u3rmg{width:32px;display:flex;align-items:center;justify-content:center}.snapshot-content.svelte-8u3rmg{display:flex;flex-direction:column;gap:5px;flex:1}.snapshot-body.svelte-8u3rmg{display:flex;justify-content:space-between;gap:5px;width:100%}.snapshot-label.svelte-8u3rmg{font-size:14px;color:var(--color-base-70);display:block;flex:1;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.snapshot-card-content.svelte-8u3rmg{font-size:14px;color:var(--color-base-60);display:block;white-space:nowrap;overflow:hidden;max-width:200px;text-overflow:ellipsis;font-style:italic;opacity:0.9}@media(max-width: 720px){.snapshot-card-content.svelte-8u3rmg{max-width:30vw}}.snapshot-context.svelte-8u3rmg{display:flex;flex-direction:column;align-items:end;height:100%;justify-content:space-between}.snapshot-section-number.svelte-8u3rmg{font-size:11px;color:var(--color-base-60);min-width:16px;text-align:left;margin-left:auto}.snapshot-time.svelte-8u3rmg{font-size:11px;color:var(--color-base-60)}");
 }
@@ -21729,7 +22711,7 @@ function create_if_block17(ctx) {
     }
   };
 }
-function create_fragment86(ctx) {
+function create_fragment87(ctx) {
   let div6;
   let div0;
   let current_block_type_index;
@@ -21901,7 +22883,7 @@ function create_fragment86(ctx) {
     }
   };
 }
-function instance84($$self, $$props, $$invalidate) {
+function instance85($$self, $$props, $$invalidate) {
   let { snapshot } = $$props;
   let { active } = $$props;
   const view = getView();
@@ -21916,7 +22898,7 @@ function instance84($$self, $$props, $$invalidate) {
   const chars = `${numberOfCharacters} char${numberOfCharacters === 1 ? "" : "s"}`;
   const click_handler = () => {
     if (viewStore.getValue().document.editing.activeNodeId)
-      new import_obsidian17.Notice(lang.error_apply_snapshot_while_editing);
+      new import_obsidian19.Notice(lang.error_apply_snapshot_while_editing);
     else
       documentStore.dispatch({
         type: "document/history/select-snapshot",
@@ -21943,7 +22925,7 @@ function instance84($$self, $$props, $$invalidate) {
 var Snapshot_button = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance84, create_fragment86, safe_not_equal, { snapshot: 0, active: 1 }, add_css25);
+    init(this, options, instance85, create_fragment87, safe_not_equal, { snapshot: 0, active: 1 }, add_css25);
   }
 };
 var snapshot_button_default = Snapshot_button;
@@ -22041,7 +23023,7 @@ function create_each_block10(key_1, ctx) {
     }
   };
 }
-function create_fragment87(ctx) {
+function create_fragment88(ctx) {
   let div1;
   let div0;
   let each_blocks = [];
@@ -22125,7 +23107,7 @@ function create_fragment87(ctx) {
   };
 }
 var func = (a, b) => b.created - a.created;
-function instance85($$self, $$props, $$invalidate) {
+function instance86($$self, $$props, $$invalidate) {
   let $history;
   const view = getView();
   const history = historyStore(view);
@@ -22135,7 +23117,7 @@ function instance85($$self, $$props, $$invalidate) {
 var File_histoy = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance85, create_fragment87, safe_not_equal, {}, add_css26);
+    init(this, options, instance86, create_fragment88, safe_not_equal, {}, add_css26);
   }
 };
 var file_histoy_default = File_histoy;
@@ -22153,7 +23135,7 @@ var modKeyDictionary = {
 function add_css27(target) {
   append_styles(target, "svelte-12gga04", ".editor-state.svelte-12gga04{display:flex;align-items:center;justify-content:center;padding:2px;background-color:var(--color-base-100);color:var(--color-base-00);& svg {\n            width: 14px;\n            height: 14px;\n        }}");
 }
-function create_fragment88(ctx) {
+function create_fragment89(ctx) {
   let kbd;
   let raw_value = (
     /*cursorIcon*/
@@ -22230,7 +23212,7 @@ function create_fragment88(ctx) {
     }
   };
 }
-function instance86($$self, $$props, $$invalidate) {
+function instance87($$self, $$props, $$invalidate) {
   let { hotkey } = $$props;
   let { onClick = void 0 } = $$props;
   const classes = {
@@ -22264,7 +23246,7 @@ function instance86($$self, $$props, $$invalidate) {
 var Render_editor_state = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance86, create_fragment88, safe_not_equal, { hotkey: 0, onClick: 5 }, add_css27);
+    init(this, options, instance87, create_fragment89, safe_not_equal, { hotkey: 0, onClick: 5 }, add_css27);
   }
 };
 var render_editor_state_default = Render_editor_state;
@@ -22545,7 +23527,7 @@ function create_each_block11(ctx) {
     }
   };
 }
-function create_fragment89(ctx) {
+function create_fragment90(ctx) {
   let div;
   let button;
   let pen;
@@ -22683,7 +23665,7 @@ function create_fragment89(ctx) {
     }
   };
 }
-function instance87($$self, $$props, $$invalidate) {
+function instance88($$self, $$props, $$invalidate) {
   let { enableEditing } = $$props;
   let { makeBlank } = $$props;
   let { hotkey } = $$props;
@@ -22703,8 +23685,8 @@ var Render_hotkey = class extends SvelteComponent {
     init(
       this,
       options,
-      instance87,
-      create_fragment89,
+      instance88,
+      create_fragment90,
       safe_not_equal,
       {
         enableEditing: 0,
@@ -22740,7 +23722,7 @@ var updateViewHotkeysDictionary = (hotkeys) => {
 };
 
 // src/view/components/container/modals/hotkeys/components/hotkey/editor-state/edit-editor-state.svelte
-function create_fragment90(ctx) {
+function create_fragment91(ctx) {
   let editorstate;
   let current;
   editorstate = new render_editor_state_default({
@@ -22786,7 +23768,7 @@ function create_fragment90(ctx) {
     }
   };
 }
-function instance88($$self, $$props, $$invalidate) {
+function instance89($$self, $$props, $$invalidate) {
   let { hotkey } = $$props;
   let { commandName } = $$props;
   let { isPrimary } = $$props;
@@ -22813,7 +23795,7 @@ function instance88($$self, $$props, $$invalidate) {
 var Edit_editor_state = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance88, create_fragment90, safe_not_equal, { hotkey: 0, commandName: 2, isPrimary: 3 });
+    init(this, options, instance89, create_fragment91, safe_not_equal, { hotkey: 0, commandName: 2, isPrimary: 3 });
   }
 };
 var edit_editor_state_default = Edit_editor_state;
@@ -22865,7 +23847,7 @@ function create_if_block19(ctx) {
     }
   };
 }
-function create_fragment91(ctx) {
+function create_fragment92(ctx) {
   let div3;
   let editeditorstate;
   let t0;
@@ -23127,7 +24109,7 @@ function create_fragment91(ctx) {
     }
   };
 }
-function instance89($$self, $$props, $$invalidate) {
+function instance90($$self, $$props, $$invalidate) {
   let { hotkey } = $$props;
   let { commandName } = $$props;
   let { isPrimary } = $$props;
@@ -23246,8 +24228,8 @@ var Edit_hotkey = class extends SvelteComponent {
     init(
       this,
       options,
-      instance89,
-      create_fragment91,
+      instance90,
+      create_fragment92,
       safe_not_equal,
       {
         hotkey: 0,
@@ -23378,7 +24360,7 @@ function create_if_block20(ctx) {
     }
   };
 }
-function create_fragment92(ctx) {
+function create_fragment93(ctx) {
   let div;
   let current_block_type_index;
   let if_block;
@@ -23489,7 +24471,7 @@ function create_fragment92(ctx) {
     }
   };
 }
-function instance90($$self, $$props, $$invalidate) {
+function instance91($$self, $$props, $$invalidate) {
   let $editing;
   let { hotkey } = $$props;
   let { commandName } = $$props;
@@ -23531,7 +24513,7 @@ function instance90($$self, $$props, $$invalidate) {
 var Hotkey = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance90, create_fragment92, safe_not_equal, { hotkey: 0, commandName: 1, isPrimary: 2 }, add_css30);
+    init(this, options, instance91, create_fragment93, safe_not_equal, { hotkey: 0, commandName: 1, isPrimary: 2 }, add_css30);
   }
 };
 var hotkey_default = Hotkey;
@@ -23577,6 +24559,15 @@ var hotkeysLang = {
   navigate_forward: lang.hk_navigate_forward,
   navigate_to_next_node: lang.hk_navigate_to_next_node,
   navigate_to_previous_node: lang.hk_navigate_to_previous_node,
+  go_to_branch_root: lang.hk_go_to_branch_root,
+  select_previous_branch: lang.hk_select_previous_branch,
+  select_next_branch: lang.hk_select_next_branch,
+  open_branch_switcher: lang.hk_open_branch_switcher,
+  toggle_focus_mode: lang.hk_toggle_focus_mode,
+  edit_in_large_editor: lang.hk_edit_in_large_editor,
+  split_section: lang.hk_split_section,
+  toggle_task_done: lang.hk_toggle_task_done,
+  choose_theme: lang.hk_choose_theme,
   extend_select_up: lang.hk_extend_select_up,
   extend_select_down: lang.hk_extend_select_down,
   extend_select_to_start_of_group: lang.hk_extend_select_to_start_of_group,
@@ -23714,7 +24705,7 @@ function create_each_block12(ctx) {
     }
   };
 }
-function create_fragment93(ctx) {
+function create_fragment94(ctx) {
   let div1;
   let span;
   let t0_value = getDynamicLabel(
@@ -23864,7 +24855,7 @@ function create_fragment93(ctx) {
     }
   };
 }
-function instance91($$self, $$props, $$invalidate) {
+function instance92($$self, $$props, $$invalidate) {
   let { commandHotkeys } = $$props;
   let { labelState } = $$props;
   $$self.$$set = ($$props2) => {
@@ -23878,7 +24869,7 @@ function instance91($$self, $$props, $$invalidate) {
 var Command = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance91, create_fragment93, safe_not_equal, { commandHotkeys: 0, labelState: 1 }, add_css31);
+    init(this, options, instance92, create_fragment94, safe_not_equal, { commandHotkeys: 0, labelState: 1 }, add_css31);
   }
 };
 var command_default = Command;
@@ -23952,7 +24943,7 @@ function create_each_block13(key_1, ctx) {
     }
   };
 }
-function create_fragment94(ctx) {
+function create_fragment95(ctx) {
   let div2;
   let div0;
   let t0;
@@ -24047,7 +25038,7 @@ function create_fragment94(ctx) {
     }
   };
 }
-function instance92($$self, $$props, $$invalidate) {
+function instance93($$self, $$props, $$invalidate) {
   let { group } = $$props;
   let { labelState } = $$props;
   let { groupName } = $$props;
@@ -24064,7 +25055,7 @@ function instance92($$self, $$props, $$invalidate) {
 var Group2 = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance92, create_fragment94, safe_not_equal, { group: 0, labelState: 1, groupName: 2 }, add_css32);
+    init(this, options, instance93, create_fragment95, safe_not_equal, { group: 0, labelState: 1, groupName: 2 }, add_css32);
   }
 };
 var group_default2 = Group2;
@@ -24073,7 +25064,7 @@ var group_default2 = Group2;
 function add_css33(target) {
   append_styles(target, "svelte-105pskz", ".front.svelte-105pskz{display:flex;justify-content:space-between;align-items:center;width:100%}.search-input-container.svelte-105pskz{width:100%}");
 }
-function create_fragment95(ctx) {
+function create_fragment96(ctx) {
   let div2;
   let div1;
   let input;
@@ -24151,7 +25142,7 @@ function create_fragment95(ctx) {
     }
   };
 }
-function instance93($$self, $$props, $$invalidate) {
+function instance94($$self, $$props, $$invalidate) {
   let searchTerm = "";
   const view = getView();
   function input_input_handler() {
@@ -24177,13 +25168,13 @@ function instance93($$self, $$props, $$invalidate) {
 var Front = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance93, create_fragment95, safe_not_equal, {}, add_css33);
+    init(this, options, instance94, create_fragment96, safe_not_equal, {}, add_css33);
   }
 };
 var front_default = Front;
 
 // src/view/components/container/modals/hotkeys/status-bar.svelte
-var import_obsidian18 = require("obsidian");
+var import_obsidian20 = require("obsidian");
 
 // src/view/actions/keyboard-shortcuts/helpers/commands/presets/alt-primary-modifier.ts
 var AltPrimaryModifier = {
@@ -24312,7 +25303,7 @@ function create_if_block22(ctx) {
     }
   };
 }
-function create_fragment96(ctx) {
+function create_fragment97(ctx) {
   let div;
   let t;
   let span;
@@ -24393,11 +25384,11 @@ function create_fragment96(ctx) {
     }
   };
 }
-function instance94($$self, $$props, $$invalidate) {
+function instance95($$self, $$props, $$invalidate) {
   let { conflicts } = $$props;
   const view = getView();
   const showMenu = (e) => {
-    const menu = new import_obsidian18.Menu();
+    const menu = new import_obsidian20.Menu();
     menu.addItem((item) => {
       item.setTitle(lang.modals_hk_reset_hotkeys);
       item.onClick(() => {
@@ -24424,15 +25415,369 @@ function instance94($$self, $$props, $$invalidate) {
 var Status_bar = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance94, create_fragment96, safe_not_equal, { conflicts: 0 }, add_css34);
+    init(this, options, instance95, create_fragment97, safe_not_equal, { conflicts: 0 }, add_css34);
   }
 };
 var status_bar_default = Status_bar;
 
+// src/lineagex/branch/navigation-pure.ts
+var findGroupByNodeId = (columns, nodeId) => {
+  for (const column of columns) {
+    for (const group of column.groups) {
+      if (group.nodes.includes(nodeId))
+        return group;
+    }
+  }
+  return void 0;
+};
+var getAdjacentSiblingNode = (columns, activeNode, direction) => {
+  const group = findGroupByNodeId(columns, activeNode);
+  if (!group)
+    return null;
+  const index = group.nodes.indexOf(activeNode);
+  if (index === -1)
+    return null;
+  const targetIndex = index + (direction === "next" ? 1 : -1);
+  if (targetIndex < 0 || targetIndex >= group.nodes.length)
+    return null;
+  return group.nodes[targetIndex] ?? null;
+};
+var getBranchRootId = (sortedParentNodes, activeNode) => {
+  return sortedParentNodes?.[0] || activeNode;
+};
+
+// src/lineagex/branch/branch-runtime.ts
+var import_obsidian21 = require("obsidian");
+
+// src/lib/tree-utils/find/find-group-by-node-id.ts
+var findGroupByNodeId2 = (columns, nodeId) => {
+  for (const column of columns) {
+    for (const group of column.groups) {
+      for (const _nodeId2 of group.nodes) {
+        if (_nodeId2 === nodeId)
+          return group;
+      }
+    }
+  }
+};
+var findGroupByParentId = (columns, parentId) => {
+  for (const column of columns) {
+    for (const group of column.groups) {
+      if (group.parentId === parentId) {
+        return { group, column };
+      }
+    }
+  }
+};
+
+// src/lineagex/branch/branch-runtime.ts
+var maybeEnableEditMode = (view) => {
+  const viewState = view.viewStore.getValue();
+  const isEditing2 = viewState.document.editing.activeNodeId;
+  const activeNode = viewState.document.activeNode;
+  if (isEditing2 && view.plugin.settings.getValue().view.maintainEditMode) {
+    setTimeout(() => {
+      const newActiveNode = view.viewStore.getValue().document.activeNode;
+      if (newActiveNode !== activeNode) {
+        enableEditModeInMainSplit(view, newActiveNode);
+      }
+    }, 16);
+  }
+};
+var LineageBranchSwitcherModal = class extends import_obsidian21.FuzzySuggestModal {
+  constructor(view) {
+    super(view.plugin.app);
+    this.view = view;
+    this.setPlaceholder(lang.branch_switcher_placeholder);
+    this.emptyStateText = lang.branch_switcher_empty;
+  }
+  getItems() {
+    const view = this.view;
+    if (!view)
+      return [];
+    const docState = view.documentStore.getValue();
+    const columns = docState.document.columns;
+    const content = docState.document.content;
+    const sections = docState.sections;
+    let ids = [];
+    try {
+      ids = sortTreeNodes(columns) || [];
+    } catch (_) {
+      ids = Object.keys(content);
+    }
+    if (!ids.length)
+      ids = Object.keys(content);
+    return ids.filter((id2) => content[id2]).map((id2) => {
+      const raw = (content[id2].content || "").replace(/\s+/g, " ").trim();
+      return {
+        id: id2,
+        section: sections.id_section[id2] || "",
+        title: raw || lang.branch_nav_empty_node
+      };
+    });
+  }
+  getItemText(item) {
+    return (item.section ? item.section + " \xB7 " : "") + item.title;
+  }
+  onChooseItem(item) {
+    if (!this.view)
+      return;
+    maybeEnableEditMode(this.view);
+    this.view.viewStore.dispatch({
+      type: "view/set-active-node/mouse",
+      payload: { id: item.id }
+    });
+  }
+};
+var openBranchSwitcherModal = (view) => {
+  if (!view || !view.file)
+    return;
+  new LineageBranchSwitcherModal(view).open();
+};
+var initLineageHoverHighlight = (view) => {
+  const mainEl = view.contentEl.querySelector(
+    ".lineage-main"
+  );
+  const columnsContainer = view.contentEl.querySelector(
+    "#columns-container"
+  );
+  if (!mainEl || !columnsContainer)
+    return () => {
+    };
+  let hoveredId = null;
+  const clearHover = () => {
+    hoveredId = null;
+    columnsContainer.querySelectorAll(".lineage-hover-related, .lineage-hover-target").forEach((el) => {
+      el.classList.remove(
+        "lineage-hover-related",
+        "lineage-hover-target"
+      );
+    });
+    columnsContainer.querySelectorAll(".lineage-hover-branch").forEach((el) => {
+      el.classList.remove("lineage-hover-branch");
+    });
+  };
+  const applyHover = (nodeId) => {
+    clearHover();
+    const docState = view.documentStore.getValue();
+    const columns = docState.document.columns;
+    const content = docState.document.content;
+    if (!content[nodeId])
+      return;
+    hoveredId = nodeId;
+    const ancestors = /* @__PURE__ */ new Set();
+    let current = nodeId;
+    const seen = /* @__PURE__ */ new Set();
+    while (current && !seen.has(current)) {
+      seen.add(current);
+      const group = findGroupByNodeId2(columns, current);
+      if (!group || !content[group.parentId])
+        break;
+      ancestors.add(group.parentId);
+      current = group.parentId;
+    }
+    const descendants = /* @__PURE__ */ new Set();
+    const branchGroupParents = /* @__PURE__ */ new Set();
+    const nodeColumnIndex = findNodeColumn(columns, nodeId);
+    if (nodeColumnIndex !== -1) {
+      let frontier = /* @__PURE__ */ new Set([nodeId]);
+      for (let i = nodeColumnIndex + 1; i < columns.length && frontier.size > 0; i += 1) {
+        const next = /* @__PURE__ */ new Set();
+        for (const group of columns[i].groups) {
+          if (frontier.has(group.parentId)) {
+            branchGroupParents.add(group.parentId);
+            for (const id2 of group.nodes) {
+              if (id2 !== nodeId) {
+                descendants.add(id2);
+                next.add(id2);
+              }
+            }
+          }
+        }
+        frontier = next;
+      }
+    }
+    const cards2 = columnsContainer.querySelectorAll(
+      ".lineage-card"
+    );
+    for (const card of Array.from(cards2)) {
+      if (!card.id)
+        continue;
+      if (card.id === nodeId)
+        card.classList.add("lineage-hover-target");
+      else if (ancestors.has(card.id) || descendants.has(card.id))
+        card.classList.add("lineage-hover-related");
+    }
+    const groups = columnsContainer.querySelectorAll(
+      ".group[id^='group-']"
+    );
+    for (const group of Array.from(groups)) {
+      if (branchGroupParents.has(group.id.slice(6)))
+        group.classList.add("lineage-hover-branch");
+    }
+  };
+  const handleOver = (e) => {
+    const target = e.target;
+    const card = target && typeof target.closest === "function" ? target.closest(
+      "#columns-container .lineage-card"
+    ) : null;
+    if (!card || !card.id || card.id === hoveredId)
+      return;
+    applyHover(card.id);
+  };
+  const handleOut = (e) => {
+    if (!hoveredId)
+      return;
+    const target = e.target;
+    const card = target && typeof target.closest === "function" ? target.closest(
+      "#columns-container .lineage-card"
+    ) : null;
+    if (!card || card.id !== hoveredId)
+      return;
+    const related = e.relatedTarget;
+    if (related && typeof related.closest === "function") {
+      const nextCard = related.closest(
+        "#columns-container .lineage-card"
+      );
+      if (nextCard && nextCard.id === hoveredId)
+        return;
+    }
+    clearHover();
+  };
+  mainEl.addEventListener("mouseover", handleOver);
+  mainEl.addEventListener("mouseout", handleOut);
+  mainEl.addEventListener("mousedown", clearHover, true);
+  return () => {
+    mainEl.removeEventListener("mouseover", handleOver);
+    mainEl.removeEventListener("mouseout", handleOut);
+    mainEl.removeEventListener("mousedown", clearHover, true);
+    clearHover();
+  };
+};
+var initLineageBranchNavigator = (view) => {
+  const mainEl = view.contentEl.querySelector(
+    ".lineage-main"
+  );
+  if (!mainEl)
+    return () => {
+    };
+  const doc = mainEl.ownerDocument || document;
+  const nav = doc.createElement("div");
+  nav.className = "lineage-branch-nav";
+  nav.setAttribute("role", "navigation");
+  nav.setAttribute("aria-label", "\u041D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u044F \u043F\u043E \u0432\u0435\u0442\u043A\u0435");
+  mainEl.appendChild(nav);
+  let lastSignature = "";
+  const buildItem = (id2, docState, isCurrent) => {
+    const section = docState.sections.id_section[id2] || "";
+    const raw = (docState.document.content[id2]?.content || "").replace(/\s+/g, " ").trim();
+    const label = raw || (isCurrent ? lang.branch_nav_empty_current : lang.branch_nav_empty_node);
+    const btn = doc.createElement("button");
+    btn.type = "button";
+    btn.className = "lineage-branch-nav-item" + (isCurrent ? " is-current" : "");
+    btn.title = (section ? section + " \xB7 " : "") + label;
+    if (isCurrent)
+      btn.setAttribute("aria-current", "true");
+    if (section) {
+      const sectionEl = doc.createElement("span");
+      sectionEl.className = "lineage-branch-nav-section";
+      sectionEl.textContent = section;
+      btn.appendChild(sectionEl);
+    }
+    const titleEl = doc.createElement("span");
+    titleEl.className = "lineage-branch-nav-title";
+    titleEl.textContent = label;
+    btn.appendChild(titleEl);
+    if (!isCurrent) {
+      btn.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        maybeEnableEditMode(view);
+        view.viewStore.dispatch({
+          type: "view/set-active-node/mouse",
+          payload: { id: id2 }
+        });
+      });
+    }
+    return btn;
+  };
+  const render2 = () => {
+    const viewState = view.viewStore.getValue();
+    const docState = view.documentStore.getValue();
+    const activeNode = viewState.document.activeNode;
+    const ancestors = viewState.document.activeBranch.sortedParentNodes || [];
+    const ids = activeNode ? [...ancestors, activeNode] : [];
+    const signature = [
+      view.file?.path || "",
+      ids.join("|"),
+      ids.map((id2) => docState.sections.id_section[id2] || "").join("|"),
+      ids.map(
+        (id2) => (docState.document.content[id2]?.content || "").slice(
+          0,
+          120
+        )
+      ).join("|")
+    ].join("::");
+    if (signature === lastSignature)
+      return;
+    lastSignature = signature;
+    nav.textContent = "";
+    if (!ids.length) {
+      nav.style.display = "none";
+      return;
+    }
+    nav.style.display = "flex";
+    ids.forEach((id2, index) => {
+      if (index > 0) {
+        const sep = doc.createElement("span");
+        sep.className = "lineage-branch-nav-sep";
+        sep.textContent = "\u203A";
+        nav.appendChild(sep);
+      }
+      nav.appendChild(buildItem(id2, docState, index === ids.length - 1));
+    });
+    const spacer = doc.createElement("span");
+    spacer.className = "lineage-branch-nav-spacer";
+    nav.appendChild(spacer);
+    const switcher = doc.createElement("button");
+    switcher.type = "button";
+    switcher.className = "lineage-branch-nav-switcher";
+    switcher.title = lang.branch_nav_switcher_hint;
+    switcher.setAttribute("aria-label", lang.hk_open_branch_switcher);
+    const icon = doc.createElement("span");
+    icon.className = "lineage-branch-nav-icon";
+    icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"></path><path d="M8 12h13"></path><path d="M8 18h13"></path><path d="M3 6h.01"></path><path d="M3 12h.01"></path><path d="M3 18h.01"></path></svg>';
+    const labelEl = doc.createElement("span");
+    labelEl.textContent = lang.branch_nav_switcher;
+    switcher.appendChild(icon);
+    switcher.appendChild(labelEl);
+    switcher.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      openBranchSwitcherModal(view);
+    });
+    nav.appendChild(switcher);
+  };
+  const unsubView = view.viewStore.subscribe(() => render2());
+  const unsubDoc = view.documentStore.subscribe(() => render2());
+  render2();
+  return () => {
+    try {
+      unsubView();
+    } catch (_) {
+    }
+    try {
+      unsubDoc();
+    } catch (_) {
+    }
+    nav.remove();
+  };
+};
+
 // src/view/actions/keyboard-shortcuts/helpers/commands/commands/navigate-commands.ts
 var outlineModeSelector = (view) => view.plugin.settings.getValue().view.outlineMode;
 var maintainEditMode = (view) => view.plugin.settings.getValue().view.maintainEditMode;
-var maybeEnableEditMode = (view) => {
+var maybeEnableEditMode2 = (view) => {
   const viewState = view.viewStore.getValue();
   const isEditing2 = viewState.document.editing.activeNodeId;
   const activeNode = viewState.document.activeNode;
@@ -24446,7 +25791,7 @@ var maybeEnableEditMode = (view) => {
   }
 };
 var spatialNavigation = (view, direction) => {
-  maybeEnableEditMode(view);
+  maybeEnableEditMode2(view);
   view.viewStore.dispatch({
     type: "view/set-active-node/keyboard",
     payload: {
@@ -24458,7 +25803,7 @@ var spatialNavigation = (view, direction) => {
   });
 };
 var sequentialNavigation = (view, direction) => {
-  maybeEnableEditMode(view);
+  maybeEnableEditMode2(view);
   view.viewStore.dispatch({
     type: "view/set-active-node/sequential/select-next",
     payload: {
@@ -24471,12 +25816,44 @@ var sequentialNavigation = (view, direction) => {
   });
 };
 var jump = (view, target) => {
-  maybeEnableEditMode(view);
+  maybeEnableEditMode2(view);
   view.viewStore.dispatch({
     type: "view/set-active-node/keyboard-jump",
     payload: {
       target
     }
+  });
+};
+var selectAdjacentBranch = (view, direction) => {
+  const viewState = view.viewStore.getValue();
+  const columns = view.documentStore.getValue().document.columns;
+  const activeNode = viewState.document.activeNode;
+  if (!activeNode)
+    return;
+  const targetId = getAdjacentSiblingNode(columns, activeNode, direction);
+  if (!targetId)
+    return;
+  maybeEnableEditMode2(view);
+  view.viewStore.dispatch({
+    type: "view/set-active-node/mouse",
+    payload: { id: targetId }
+  });
+};
+var selectBranchRoot = (view) => {
+  const viewState = view.viewStore.getValue();
+  const activeNode = viewState.document.activeNode;
+  if (!activeNode)
+    return;
+  const rootId = getBranchRootId(
+    viewState.document.activeBranch.sortedParentNodes,
+    activeNode
+  );
+  if (rootId === activeNode)
+    return;
+  maybeEnableEditMode2(view);
+  view.viewStore.dispatch({
+    type: "view/set-active-node/mouse",
+    payload: { id: rootId }
   });
 };
 var navigateCommands = () => {
@@ -24549,6 +25926,55 @@ var navigateCommands = () => {
         spatialNavigation(view, "left");
       },
       hotkeys: [{ key: "G", modifiers: [], editorState: "editor-off" }]
+    },
+    {
+      name: "go_to_branch_root",
+      callback: (view, event) => {
+        event.preventDefault();
+        selectBranchRoot(view);
+      },
+      hotkeys: [
+        { key: "G", modifiers: ["Shift"], editorState: "editor-off" }
+      ]
+    },
+    {
+      name: "select_previous_branch",
+      callback: (view, event) => {
+        event.preventDefault();
+        selectAdjacentBranch(view, "previous");
+      },
+      hotkeys: [
+        {
+          key: "ArrowUp",
+          modifiers: ["Alt"],
+          editorState: "editor-off"
+        }
+      ]
+    },
+    {
+      name: "select_next_branch",
+      callback: (view, event) => {
+        event.preventDefault();
+        selectAdjacentBranch(view, "next");
+      },
+      hotkeys: [
+        {
+          key: "ArrowDown",
+          modifiers: ["Alt"],
+          editorState: "editor-off"
+        }
+      ]
+    },
+    {
+      name: "open_branch_switcher",
+      callback: (view, event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        openBranchSwitcherModal(view);
+      },
+      hotkeys: [
+        { key: "B", modifiers: ["Alt"], editorState: "editor-off" }
+      ]
     },
     {
       name: "navigate_to_next_node",
@@ -25234,7 +26660,7 @@ var cutNode = async (view) => {
 };
 
 // src/view/actions/keyboard-shortcuts/helpers/commands/commands/helpers/paste-node.ts
-var import_obsidian19 = require("obsidian");
+var import_obsidian22 = require("obsidian");
 var pasteNode = async (view) => {
   const viewState = view.viewStore.getValue();
   const clipboardItems = await navigator.clipboard.read();
@@ -25246,7 +26672,7 @@ var pasteNode = async (view) => {
     }
   }
   if (containsImage) {
-    new import_obsidian19.Notice(lang.error_cant_paste);
+    new import_obsidian22.Notice(lang.error_cant_paste);
   } else {
     const text2 = (await navigator.clipboard.readText()).replace(
       /\r\n/g,
@@ -25585,3806 +27011,8 @@ var scrollCommands = () => {
   ];
 };
 
-// src/view/actions/keyboard-shortcuts/helpers/commands/default-view-hotkeys.ts
-var defaultViewHotkeys = () => [
-  ...navigateCommands(),
-  ...editCommands(),
-  ...createCommands(),
-  ...moveCommands(),
-  ...mergeCommands(),
-  ...clipboardCommands(),
-  ...historyCommands(),
-  ...selectionCommands(),
-  ...scrollCommands(),
-  {
-    name: "delete_card",
-    callback: (view, e) => {
-      const document2 = view.viewStore.getValue().document;
-      e.preventDefault();
-      e.stopPropagation();
-      deleteNode(view, document2.activeNode, true);
-    },
-    hotkeys: [
-      { key: "Backspace", modifiers: ["Mod"], editorState: "editor-off" }
-    ]
-  },
-  {
-    name: "toggle_search_input",
-    callback: (view, e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      view.viewStore.dispatch({ type: "view/search/toggle-input" });
-    },
-    hotkeys: [
-      { key: "/", modifiers: [], editorState: "editor-off" },
-      { key: "f", modifiers: ["Alt"], editorState: "both" }
-    ]
-  },
-  {
-    name: "zoom_in",
-    callback: (view, e) => {
-      e.preventDefault();
-      view.plugin.settings.dispatch({
-        type: "settings/view/set-zoom-level",
-        payload: { direction: "in" }
-      });
-    },
-    hotkeys: [{ key: "=", modifiers: ["Mod"], editorState: "both" }]
-  },
-  {
-    name: "zoom_out",
-    callback: (view, e) => {
-      e.preventDefault();
-      view.plugin.settings.dispatch({
-        type: "settings/view/set-zoom-level",
-        payload: { direction: "out" }
-      });
-    },
-    hotkeys: [{ key: "-", modifiers: ["Mod"], editorState: "both" }]
-  },
-  {
-    name: "zoom_reset",
-    callback: (view, e) => {
-      e.preventDefault();
-      view.plugin.settings.dispatch({
-        type: "settings/view/set-zoom-level",
-        payload: { value: 1 }
-      });
-    },
-    hotkeys: [{ key: "0", modifiers: ["Mod"], editorState: "both" }]
-  },
-  {
-    name: "toggle_outline_mode",
-    callback: (view) => {
-      view.plugin.settings.dispatch({
-        type: "settings/view/modes/toggle-outline-mode"
-      });
-    },
-    hotkeys: [{ key: "o", modifiers: ["Alt"], editorState: "both" }]
-  },
-  {
-    name: "toggle_focus_mode",
-    callback: (view) => {
-      view.plugin.settings.dispatch({
-        type: "settings/view/toggle-focus-mode"
-      });
-    },
-    hotkeys: [{ key: "O", modifiers: ["Mod", "Shift"], editorState: "both" }]
-  },
-  {
-    name: "edit_in_large_editor",
-    callback: (view, e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      openCardEditorModal(view);
-    },
-    hotkeys: [{ key: "E", modifiers: ["Mod", "Shift"], editorState: "both" }]
-  },
-  {
-    name: "split_section",
-    callback: (view, e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      openSplitNodeModal(view);
-    },
-    hotkeys: [{ key: "S", modifiers: ["Mod", "Shift"], editorState: "both" }]
-  },
-  {
-    name: "toggle_task_done",
-    callback: (view, e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      if (isEditing(view)) {
-        saveNodeContent(view);
-        setTimeout(() => {
-          toggleActiveTask(view);
-        }, 120);
-      } else {
-        toggleActiveTask(view);
-      }
-    },
-    hotkeys: [{ key: "T", modifiers: ["Mod", "Shift"], editorState: "both" }]
-  },
-  {
-    name: "choose_theme",
-    callback: (view, e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      openThemePickerModal(view.plugin);
-    },
-    hotkeys: [{ key: "Y", modifiers: ["Mod", "Shift"], editorState: "both" }]
-  },
-  {
-    name: "toggle_collapse",
-    callback: (view, e) => {
-      e.preventDefault();
-      if (!get_store_value(singleColumnStore(view)))
-        return;
-      view.viewStore.dispatch({
-        type: "view/outline/toggle-collapse-node",
-        payload: {
-          id: view.viewStore.getValue().document.activeNode
-        }
-      });
-    },
-    hotkeys: [{ key: "=", modifiers: ["Alt"], editorState: "both" }]
-  },
-  {
-    name: "toggle_collapse_all",
-    callback: (view, e) => {
-      e.preventDefault();
-      if (!get_store_value(singleColumnStore(view)))
-        return;
-      view.viewStore.dispatch({
-        type: "view/outline/toggle-collapse-all"
-      });
-    },
-    hotkeys: [{ key: "=", modifiers: ["Alt", "Mod"], editorState: "both" }]
-  }
-];
-
-// src/lang/hotkey-groups.ts
-var hotkeyGroups = {
-  [lang.hkg_create_nodes]: /* @__PURE__ */ new Set([
-    "add_child",
-    "add_below",
-    "add_above",
-    "add_parent_sibling",
-    "add_child_and_split",
-    "add_below_and_split",
-    "add_above_and_split"
-  ]),
-  [lang.hkg_edit_nodes]: /* @__PURE__ */ new Set([
-    "enable_edit_mode",
-    "enable_edit_mode_and_place_cursor_at_start",
-    "enable_edit_mode_and_place_cursor_at_end",
-    "disable_edit_mode",
-    "save_changes_and_exit_card"
-  ]),
-  [lang.hkg_move_nodes]: /* @__PURE__ */ new Set([
-    "move_node_up",
-    "move_node_down",
-    "move_node_right",
-    "move_node_left"
-  ]),
-  [lang.hkg_merge_nodes]: /* @__PURE__ */ new Set([
-    "merge_with_node_above",
-    "merge_with_node_below"
-  ]),
-  [lang.hkg_delete_nodes]: /* @__PURE__ */ new Set(["delete_card"]),
-  [lang.hkg_navigation]: /* @__PURE__ */ new Set([
-    "go_up",
-    "go_down",
-    "go_right",
-    "go_left",
-    "go_to_beginning_of_group",
-    "go_to_end_of_group",
-    "go_to_beginning_of_column",
-    "go_to_end_of_column",
-    "navigate_back",
-    "navigate_forward",
-    "navigate_to_previous_node",
-    "navigate_to_next_node",
-    "select_parent"
-  ]),
-  [lang.hkg_selection]: /* @__PURE__ */ new Set([
-    "extend_select_up",
-    "extend_select_down",
-    "extend_select_to_start_of_group",
-    "extend_select_to_end_of_group",
-    "extend_select_to_start_of_column",
-    "extend_select_to_end_of_column",
-    "select_all_nodes"
-  ]),
-  [lang.hkg_history]: /* @__PURE__ */ new Set(["undo_change", "redo_change"]),
-  [lang.hkg_search]: /* @__PURE__ */ new Set(["toggle_search_input"]),
-  [lang.hkg_clipboard]: /* @__PURE__ */ new Set([
-    "copy_node",
-    "copy_node_unformatted",
-    "copy_node_without_subitems",
-    "cut_node",
-    "paste_node"
-  ]),
-  [lang.hkg_scrolling]: /* @__PURE__ */ new Set([
-    "scroll_left",
-    "scroll_right",
-    "scroll_up",
-    "scroll_down",
-    "align_branch"
-  ]),
-  [lang.hkg_zoom]: /* @__PURE__ */ new Set(["zoom_in", "zoom_out", "zoom_reset"]),
-  [lang.hkg_outline]: /* @__PURE__ */ new Set([
-    "toggle_outline_mode",
-    "toggle_collapse",
-    "toggle_collapse_all"
-  ]),
-  [lang.hkg_tools]: /* @__PURE__ */ new Set([
-    "toggle_focus_mode",
-    "edit_in_large_editor",
-    "split_section",
-    "toggle_task_done",
-    "choose_theme"
-  ])
-};
-var hotkeysGroups = Object.fromEntries(
-  Object.entries(hotkeyGroups).map(([group, commands]) => Array.from(commands).map((c) => [c, group])).flat()
-);
-
-// src/stores/view/derived/hotkeys-store.ts
-var ConflictingHotkeys = (view) => derived2(view.viewStore, (state2) => state2.hotkeys.conflictingHotkeys);
-var HotkeysSearchTerm = (view) => derived2(view.viewStore, (state2) => state2.hotkeys.searchTerm);
-
-// src/helpers/array-helpers/group-array-by-property.ts
-var groupArrayByProperty = (array, property, grouped = {}) => {
-  for (const item of array) {
-    const key = String(item[property]);
-    if (!grouped[key]) {
-      grouped[key] = [];
-    }
-    grouped[key].push(item);
-  }
-  for (const key of Object.keys(grouped)) {
-    if (grouped[key].length === 0) {
-      delete grouped[key];
-    }
-  }
-  return grouped;
-};
-
-// src/stores/settings/derived/view-hotkeys-store.ts
-var CustomHotkeysStore = (plugin) => derived(plugin.settings, (state2) => state2.hotkeys.customHotkeys);
-var ViewHotkeysStore = (plugin) => derived([CustomHotkeysStore(plugin)], ([customHotkeys]) => {
-  const viewHotkeys2 = [];
-  for (const defaultViewHotkey of defaultViewHotkeys()) {
-    const customHotkey = customHotkeys[defaultViewHotkey.name];
-    const hotkeys = defaultViewHotkey.hotkeys.map(
-      (hotkey, i) => {
-        let isCustom = false;
-        const persistedHotkey = i === 0 && customHotkey?.primary ? customHotkey.primary : i === 1 && customHotkey?.secondary ? customHotkey?.secondary : null;
-        if (persistedHotkey) {
-          if ("key" in persistedHotkey) {
-            isCustom = persistedHotkey.key.length > 0 && (hotkey.key !== persistedHotkey.key || hotkey.modifiers.join("") !== persistedHotkey.modifiers.join(""));
-            hotkey.key = persistedHotkey.key;
-            hotkey.modifiers = persistedHotkey.modifiers;
-          }
-          if ("editorState" in persistedHotkey) {
-            isCustom = persistedHotkey.editorState !== hotkey.editorState;
-            hotkey.editorState = persistedHotkey.editorState;
-          }
-        }
-        return {
-          ...hotkey,
-          string_representation: hotkeyToString(hotkey),
-          isCustom
-        };
-      }
-    );
-    viewHotkeys2.push({
-      ...defaultViewHotkey,
-      hotkeys,
-      group: hotkeysGroups[defaultViewHotkey.name]
-    });
-  }
-  return viewHotkeys2;
-});
-var ConflictLabeledHotkeysStore = (view) => derived(
-  [ViewHotkeysStore(view.plugin), ConflictingHotkeys(view)],
-  ([hotkeys, conflicts]) => {
-    let numberOfConflictingHotkeys = 0;
-    const groupedByHotkey = /* @__PURE__ */ new Map();
-    for (const viewHotkey of hotkeys) {
-      for (const hotkey of viewHotkey.hotkeys) {
-        delete hotkey.obsidianConflict;
-        delete hotkey.pluginConflict;
-        const conflict = conflicts.get(
-          hotkey.string_representation
-        );
-        if (conflict) {
-          hotkey.obsidianConflict = conflict;
-          numberOfConflictingHotkeys++;
-        } else {
-          let set = groupedByHotkey.get(
-            hotkey.string_representation
-          );
-          if (!set) {
-            set = /* @__PURE__ */ new Set();
-            groupedByHotkey.set(
-              hotkey.string_representation,
-              set
-            );
-          }
-          set.add(viewHotkey);
-        }
-      }
-    }
-    const conflicting = [...groupedByHotkey.entries()].filter(
-      (v) => v[1].size > 1
-    );
-    for (const [string_representation, hotkeys2] of conflicting) {
-      const conflicting2 = Array.from(hotkeys2).map((h) => h.name).join(", ");
-      for (const pluginHotkey of hotkeys2) {
-        for (const hotkey of pluginHotkey.hotkeys) {
-          if (!hotkey.key)
-            continue;
-          if (hotkey.string_representation === string_representation) {
-            hotkey.pluginConflict = conflicting2;
-            numberOfConflictingHotkeys++;
-          }
-        }
-      }
-    }
-    return {
-      hotkeys: [...hotkeys],
-      numberOfConflictingHotkeys
-    };
-  }
-);
-var FilteredHotkeysStore = (view) => derived(
-  [
-    ConflictLabeledHotkeysStore(view),
-    HotkeysSearchTerm(view),
-    OutlineModeStore(view)
-  ],
-  ([hotkeys, searchTerm, outlineMode]) => {
-    let array = [];
-    if (searchTerm) {
-      array = hotkeys.hotkeys.filter((c) => {
-        const fullName = getDynamicLabel(
-          c.name,
-          outlineMode
-        ).toLowerCase();
-        return fullName.includes(searchTerm) || c.group.toLowerCase().includes(searchTerm);
-      });
-    } else
-      array = hotkeys.hotkeys;
-    return {
-      hotkeys: groupArrayByProperty(array, "group", {
-        [lang.hkg_create_nodes]: [],
-        [lang.hkg_edit_nodes]: [],
-        [lang.hkg_move_nodes]: [],
-        [lang.hkg_merge_nodes]: [],
-        [lang.hkg_delete_nodes]: [],
-        [lang.hkg_clipboard]: [],
-        [lang.hkg_navigation]: [],
-        [lang.hkg_selection]: [],
-        [lang.hkg_scrolling]: [],
-        [lang.hkg_history]: [],
-        [lang.hkg_search]: [],
-        [lang.hkg_zoom]: [],
-        [lang.hkg_outline]: []
-      }),
-      numberOfConflictingHotkeys: hotkeys.numberOfConflictingHotkeys
-    };
-  }
-);
-
-// src/view/components/container/modals/hotkeys/hotkeys.svelte
-function add_css35(target) {
-  append_styles(target, "svelte-1kffelc", ".groups.svelte-1kffelc{width:500px;display:flex;flex-direction:column;gap:var(--size-4-2);overflow-y:auto;flex:1\n    }@media(max-width: 720px){.groups.svelte-1kffelc{width:fit-content}}");
-}
-function get_each_context14(ctx, list, i) {
-  const child_ctx = ctx.slice();
-  child_ctx[6] = list[i][0];
-  child_ctx[7] = list[i][1];
-  return child_ctx;
-}
-function create_each_block14(key_1, ctx) {
-  let first;
-  let group_1;
-  let current;
-  group_1 = new group_default2({
-    props: {
-      groupName: (
-        /*groupName*/
-        ctx[6]
-      ),
-      group: (
-        /*group*/
-        ctx[7]
-      ),
-      labelState: (
-        /*labelState*/
-        ctx[0]
-      )
-    }
-  });
-  return {
-    key: key_1,
-    first: null,
-    c() {
-      first = empty();
-      create_component(group_1.$$.fragment);
-      this.first = first;
-    },
-    m(target, anchor) {
-      insert(target, first, anchor);
-      mount_component(group_1, target, anchor);
-      current = true;
-    },
-    p(new_ctx, dirty) {
-      ctx = new_ctx;
-      const group_1_changes = {};
-      if (dirty & /*$store*/
-      2)
-        group_1_changes.groupName = /*groupName*/
-        ctx[6];
-      if (dirty & /*$store*/
-      2)
-        group_1_changes.group = /*group*/
-        ctx[7];
-      if (dirty & /*labelState*/
-      1)
-        group_1_changes.labelState = /*labelState*/
-        ctx[0];
-      group_1.$set(group_1_changes);
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(group_1.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(group_1.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(first);
-      }
-      destroy_component(group_1, detaching);
-    }
-  };
-}
-function create_fragment97(ctx) {
-  let div1;
-  let front;
-  let t0;
-  let div0;
-  let each_blocks = [];
-  let each_1_lookup = /* @__PURE__ */ new Map();
-  let t1;
-  let numberofconflicts;
-  let current;
-  front = new front_default({});
-  let each_value = ensure_array_like(Object.entries(
-    /*$store*/
-    ctx[1].hotkeys
-  ));
-  const get_key = (ctx2) => (
-    /*groupName*/
-    ctx2[6]
-  );
-  for (let i = 0; i < each_value.length; i += 1) {
-    let child_ctx = get_each_context14(ctx, each_value, i);
-    let key = get_key(child_ctx);
-    each_1_lookup.set(key, each_blocks[i] = create_each_block14(key, child_ctx));
-  }
-  numberofconflicts = new status_bar_default({
-    props: {
-      conflicts: (
-        /*$store*/
-        ctx[1].numberOfConflictingHotkeys
-      )
-    }
-  });
-  return {
-    c() {
-      div1 = element("div");
-      create_component(front.$$.fragment);
-      t0 = space();
-      div0 = element("div");
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        each_blocks[i].c();
-      }
-      t1 = space();
-      create_component(numberofconflicts.$$.fragment);
-      attr(div0, "class", "groups svelte-1kffelc");
-      attr(div1, "class", "lineage-modal lineage-modal--full-height");
-    },
-    m(target, anchor) {
-      insert(target, div1, anchor);
-      mount_component(front, div1, null);
-      append(div1, t0);
-      append(div1, div0);
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        if (each_blocks[i]) {
-          each_blocks[i].m(div0, null);
-        }
-      }
-      append(div1, t1);
-      mount_component(numberofconflicts, div1, null);
-      current = true;
-    },
-    p(ctx2, [dirty]) {
-      if (dirty & /*Object, $store, labelState*/
-      3) {
-        each_value = ensure_array_like(Object.entries(
-          /*$store*/
-          ctx2[1].hotkeys
-        ));
-        group_outros();
-        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value, each_1_lookup, div0, outro_and_destroy_block, create_each_block14, null, get_each_context14);
-        check_outros();
-      }
-      const numberofconflicts_changes = {};
-      if (dirty & /*$store*/
-      2)
-        numberofconflicts_changes.conflicts = /*$store*/
-        ctx2[1].numberOfConflictingHotkeys;
-      numberofconflicts.$set(numberofconflicts_changes);
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(front.$$.fragment, local);
-      for (let i = 0; i < each_value.length; i += 1) {
-        transition_in(each_blocks[i]);
-      }
-      transition_in(numberofconflicts.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(front.$$.fragment, local);
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        transition_out(each_blocks[i]);
-      }
-      transition_out(numberofconflicts.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(div1);
-      }
-      destroy_component(front);
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        each_blocks[i].d();
-      }
-      destroy_component(numberofconflicts);
-    }
-  };
-}
-function instance95($$self, $$props, $$invalidate) {
-  let $outlineMode;
-  let $store;
-  const view = getView();
-  const store = FilteredHotkeysStore(view);
-  component_subscribe($$self, store, (value) => $$invalidate(1, $store = value));
-  const outlineMode = OutlineModeStore(view);
-  component_subscribe($$self, outlineMode, (value) => $$invalidate(4, $outlineMode = value));
-  let labelState;
-  $$self.$$.update = () => {
-    if ($$self.$$.dirty & /*$outlineMode*/
-    16) {
-      $: {
-        $$invalidate(0, labelState = { outlineMode: $outlineMode });
-      }
-    }
-  };
-  return [labelState, $store, store, outlineMode, $outlineMode];
-}
-var Hotkeys = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance95, create_fragment97, safe_not_equal, {}, add_css35);
-  }
-};
-var hotkeys_default = Hotkeys;
-
-// src/view/actions/keyboard-shortcuts/helpers/keyboard-events/event-to-string.ts
-var eventToString = (event) => {
-  let string = event.key.toUpperCase();
-  if (event.altKey)
-    string += "Alt" /* Alt */;
-  if (isMacLike) {
-    if (event.ctrlKey)
-      string += "Ctrl" /* Ctrl */;
-    if (event.metaKey)
-      string += "Mod" /* Mod */;
-  } else {
-    if (event.ctrlKey)
-      string += "Mod" /* Mod */;
-  }
-  if (event.shiftKey)
-    string += "Shift" /* Shift */;
-  return string;
-};
-
-// src/view/actions/on-escape/helpers/handle-escape-key.ts
-var handleEscapeKey = (view) => {
-  const viewStore = view.viewStore;
-  const value = viewStore.getValue();
-  const search2 = value.search;
-  const controls = value.ui.controls;
-  const selection = value.document.selectedNodes;
-  if (controls.showHelpSidebar || controls.showHistorySidebar || controls.showSettingsSidebar || controls.showStyleRulesModal) {
-    viewStore.dispatch({
-      type: "view/close-modals",
-      payload: {
-        closeAllModals: true
-      }
-    });
-    return true;
-  } else if (value.document.pendingConfirmation.deleteNode.size > 0) {
-    viewStore.dispatch({
-      type: "view/delete-node/reset-confirmation"
-    });
-    return true;
-  } else if (selection.size > 0) {
-    viewStore.dispatch({
-      type: "view/selection/clear-selection"
-    });
-    return true;
-  } else if (search2.query) {
-    viewStore.dispatch({
-      type: "view/search/set-query",
-      payload: {
-        query: ""
-      }
-    });
-    return true;
-  } else if (search2.showInput) {
-    viewStore.dispatch({
-      type: "view/search/toggle-input"
-    });
-    return true;
-  }
-};
-
-// src/lib/errors/errors.ts
-var SilentError = class extends Error {
-};
-
-// src/lib/store/on-plugin-error.ts
-var import_obsidian20 = require("obsidian");
-
-// src/helpers/logger.ts
-var __dev__ = false;
-var createLogger = () => {
-  const debug = (...message) => {
-    if (__dev__) {
-      console.log(`[DEBUG]: `, ...message);
-    }
-  };
-  const info = (...message) => {
-    if (__dev__) {
-      console.log(`[INFO]: `, ...message);
-    }
-  };
-  const warn = (...message) => {
-    if (__dev__) {
-      console.warn(`[WARN]: `, ...message);
-    }
-  };
-  const error = (...message) => {
-    console.error(`[ERROR]: `, ...message);
-  };
-  return { debug, info, warn, error };
-};
-var logger = createLogger();
-
-// src/lib/store/on-plugin-error.ts
-var onPluginError = (error, location, action) => {
-  if (error instanceof SilentError && !__dev__) {
-    return;
-  }
-  console.error(`[${location}] action: `, action);
-  console.error(`[${location}]`, error);
-  const message = error.message.replace(/Invariant failed(: )?/, "");
-  if (message)
-    new import_obsidian20.Notice(message);
-  else
-    new import_obsidian20.Notice(lang.error_generic);
-};
-
-// src/view/actions/keyboard-shortcuts/view-hotkeys-action.ts
-var viewHotkeysAction = (target, {
-  view
-}) => {
-  const state2 = {
-    shift: false
-  };
-  const keyboardEventHandler = (event) => {
-    if (event.key === "Escape") {
-      const contain = handleEscapeKey(view);
-      if (contain)
-        return;
-    }
-    if (event.target.localName === "input")
-      return;
-    const command = viewHotkeys.current[eventToString(event)];
-    if (command) {
-      const allow = command.editorState === "editor-on" ? isEditing(view) : command.editorState === "editor-off" ? !isEditing(view) : true;
-      if (allow) {
-        try {
-          command.callback(view, event);
-        } catch (error) {
-          onPluginError(error, "command", command);
-        }
-      }
-    }
-    if (event.shiftKey !== state2.shift) {
-      state2.shift = event.shiftKey;
-      view.viewStore.dispatch({
-        type: event.shiftKey ? "view/keyboard/shift/down" : "view/keyboard/shift/up"
-      });
-    }
-  };
-  const onKeyup = (event) => {
-    if (event.shiftKey !== state2.shift) {
-      state2.shift = event.shiftKey;
-      view.viewStore.dispatch({
-        type: event.shiftKey ? "view/keyboard/shift/down" : "view/keyboard/shift/up"
-      });
-    }
-  };
-  target.addEventListener("keydown", keyboardEventHandler, true);
-  target.addEventListener("keyup", onKeyup);
-  return {
-    destroy: () => {
-      target.removeEventListener("keydown", keyboardEventHandler, true);
-      target.removeEventListener("keyup", onKeyup);
-    }
-  };
-};
-
-// src/view/actions/mouse-wheel-zoom.ts
-var mouseWheelZoom = (element2, view) => {
-  const listener = (e) => {
-    const modKey2 = isMacLike ? e.metaKey : e.ctrlKey;
-    if (!modKey2)
-      return;
-    const delta = e.deltaY;
-    view.plugin.settings.dispatch({
-      type: "settings/view/set-zoom-level",
-      payload: {
-        direction: delta < 0 ? "in" : "out"
-      }
-    });
-  };
-  element2.addEventListener("wheel", listener);
-  return {
-    destroy: () => {
-      element2.removeEventListener("wheel", listener);
-    }
-  };
-};
-
-// src/stores/minimap/subscriptions/effects/minimap-canvas/worker/consts/constants.ts
-var CANVAS_WIDTH_DPX = 176;
-var CANVAS_WIDTH_CPX = CANVAS_WIDTH_DPX * 2;
-var CHAR_WIDTH_CPX = 6;
-var LINE_HEIGHT_CPX = 10;
-var N_CHARS_PER_LINE = CANVAS_WIDTH_CPX / CHAR_WIDTH_CPX;
-var INDENT_BLOCK_WIDTH_CPX = CHAR_WIDTH_CPX;
-var INDENT_BLOCK_SPACE_WIDTH_CPX = CHAR_WIDTH_CPX;
-var INDENT_BLOCK_TOTAL_WIDTH_CPX = INDENT_BLOCK_WIDTH_CPX + INDENT_BLOCK_SPACE_WIDTH_CPX;
-
-// src/view/components/container/minimap/event-handlers/helpers/find-card-at-position.ts
-var findCardAtPosition = (y, ranges, margin = LINE_HEIGHT_CPX) => {
-  const result = Object.values(ranges).find(
-    (range) => y >= range.y_start - margin && y <= range.y_end + margin
-  );
-  return result?.cardId;
-};
-
-// src/view/components/container/minimap/event-handlers/on-canvas-click.ts
-var dpx_to_cpx = (px) => px * (CANVAS_WIDTH_CPX / CANVAS_WIDTH_DPX);
-var cpx_to_dpx = (px) => px * (CANVAS_WIDTH_DPX / CANVAS_WIDTH_CPX);
-var LINE_HEIGHT_DPX = cpx_to_dpx(LINE_HEIGHT_CPX);
-var onCanvasClick = (e, view) => {
-  const minimapStore = view.getMinimapStore();
-  const dom = view.getMinimapDom();
-  const rect = dom.canvasContainer.getBoundingClientRect();
-  const domY = e.clientY - rect.top;
-  const minimapState = minimapStore.getValue();
-  const y = dpx_to_cpx(domY);
-  const ranges = minimapState.ranges.cards;
-  const cardId = findCardAtPosition(y, ranges);
-  if (cardId) {
-    view.viewStore.dispatch({
-      type: "view/set-active-node/mouse",
-      payload: {
-        id: cardId
-      }
-    });
-    focusContainer(view);
-  }
-};
-
-// src/stores/minimap/derived/minimap-ranges.ts
-var MinimapRangesStore = (view) => derived2(view.getMinimapStore(), (state2) => state2.ranges.cards);
-
-// src/view/components/container/minimap/components/indicators.svelte
-function add_css36(target) {
-  append_styles(target, "svelte-1be7f7d", ".active-card-indicator.svelte-1be7f7d{left:-3px;width:180px;position:absolute;background-color:var(--color-base-70);opacity:0.3;mix-blend-mode:lighten}.search-result-indicator.svelte-1be7f7d{left:-3px;width:180px;position:absolute;background-color:var(--color-yellow);opacity:0.3}");
-}
-function get_each_context15(ctx, list, i) {
-  const child_ctx = ctx.slice();
-  child_ctx[8] = list[i];
-  return child_ctx;
-}
-function create_each_block15(ctx) {
-  let div;
-  let div_style_value;
-  return {
-    c() {
-      div = element("div");
-      attr(div, "class", "search-result-indicator svelte-1be7f7d");
-      attr(div, "style", div_style_value = `top:${/*searchResultRange*/
-      ctx[8].y_start}px; height:${/*searchResultRange*/
-      ctx[8].height}px`);
-    },
-    m(target, anchor) {
-      insert(target, div, anchor);
-    },
-    p(ctx2, dirty) {
-      if (dirty & /*$searchResultsRanges*/
-      2 && div_style_value !== (div_style_value = `top:${/*searchResultRange*/
-      ctx2[8].y_start}px; height:${/*searchResultRange*/
-      ctx2[8].height}px`)) {
-        attr(div, "style", div_style_value);
-      }
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(div);
-      }
-    }
-  };
-}
-function create_fragment98(ctx) {
-  let div1;
-  let div0;
-  let div0_style_value;
-  let t;
-  let each_value = ensure_array_like(
-    /*$searchResultsRanges*/
-    ctx[1]
-  );
-  let each_blocks = [];
-  for (let i = 0; i < each_value.length; i += 1) {
-    each_blocks[i] = create_each_block15(get_each_context15(ctx, each_value, i));
-  }
-  return {
-    c() {
-      div1 = element("div");
-      div0 = element("div");
-      t = space();
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        each_blocks[i].c();
-      }
-      attr(div0, "class", "active-card-indicator svelte-1be7f7d");
-      attr(div0, "style", div0_style_value = `top:${/*$activeCardRange*/
-      ctx[0].y_start}px; height:${/*$activeCardRange*/
-      ctx[0].height}px`);
-      attr(div1, "id", "indicators-container");
-    },
-    m(target, anchor) {
-      insert(target, div1, anchor);
-      append(div1, div0);
-      append(div1, t);
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        if (each_blocks[i]) {
-          each_blocks[i].m(div1, null);
-        }
-      }
-    },
-    p(ctx2, [dirty]) {
-      if (dirty & /*$activeCardRange*/
-      1 && div0_style_value !== (div0_style_value = `top:${/*$activeCardRange*/
-      ctx2[0].y_start}px; height:${/*$activeCardRange*/
-      ctx2[0].height}px`)) {
-        attr(div0, "style", div0_style_value);
-      }
-      if (dirty & /*$searchResultsRanges*/
-      2) {
-        each_value = ensure_array_like(
-          /*$searchResultsRanges*/
-          ctx2[1]
-        );
-        let i;
-        for (i = 0; i < each_value.length; i += 1) {
-          const child_ctx = get_each_context15(ctx2, each_value, i);
-          if (each_blocks[i]) {
-            each_blocks[i].p(child_ctx, dirty);
-          } else {
-            each_blocks[i] = create_each_block15(child_ctx);
-            each_blocks[i].c();
-            each_blocks[i].m(div1, null);
-          }
-        }
-        for (; i < each_blocks.length; i += 1) {
-          each_blocks[i].d(1);
-        }
-        each_blocks.length = each_value.length;
-      }
-    },
-    i: noop,
-    o: noop,
-    d(detaching) {
-      if (detaching) {
-        detach(div1);
-      }
-      destroy_each(each_blocks, detaching);
-    }
-  };
-}
-function instance96($$self, $$props, $$invalidate) {
-  let $activeCardRange;
-  let $searchResultsRanges;
-  const view = getView();
-  const activeCard = activeNodeStore(view);
-  const searchResults = searchStore(view);
-  const ranges = MinimapRangesStore(view);
-  const activeCardRange = derived([activeCard, ranges], ([activeCard2, ranges2]) => {
-    if (activeCard2) {
-      const range = ranges2 === null || ranges2 === void 0 ? void 0 : ranges2[activeCard2];
-      if (range) {
-        const y_start = cpx_to_dpx(range.y_start);
-        const y_end = cpx_to_dpx(range.y_end);
-        return {
-          y_start: y_start + 2 - LINE_HEIGHT_DPX,
-          height: LINE_HEIGHT_DPX + (y_end - y_start) - 1
-        };
-      }
-    }
-    return { y_start: 0, height: 0 };
-  });
-  component_subscribe($$self, activeCardRange, (value) => $$invalidate(0, $activeCardRange = value));
-  const searchResultsRanges = derived([searchResults, ranges], ([searchResults2, ranges2]) => {
-    if (searchResults2) {
-      const searchResultsRanges2 = Array.from(searchResults2.results.keys()).map((searchResult) => {
-        const range = ranges2 === null || ranges2 === void 0 ? void 0 : ranges2[searchResult];
-        if (range) {
-          const y_start = cpx_to_dpx(range.y_start);
-          const y_end = cpx_to_dpx(range.y_end);
-          return {
-            y_start: y_start + 2 - LINE_HEIGHT_DPX,
-            height: LINE_HEIGHT_DPX + (y_end - y_start) - 1
-          };
-        }
-      }).filter((x) => x);
-      return searchResultsRanges2;
-    }
-    return [];
-  });
-  component_subscribe($$self, searchResultsRanges, (value) => $$invalidate(1, $searchResultsRanges = value));
-  return [$activeCardRange, $searchResultsRanges, activeCardRange, searchResultsRanges];
-}
-var Indicators = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance96, create_fragment98, safe_not_equal, {}, add_css36);
-  }
-};
-var indicators_default = Indicators;
-
-// src/view/components/container/minimap/event-handlers/on-canvas-wheel.ts
-var onCanvasWheel = (e, view) => {
-  e.preventDefault();
-  view.getMinimapStore().dispatch({
-    type: "minimap/mouse-wheel-scroll",
-    payload: {
-      delta_y_dpx: e.deltaY
-    }
-  });
-};
-
-// src/view/components/container/minimap/event-handlers/create-on-canvas-mousemove.ts
-var import_obsidian21 = require("obsidian");
-var createOnCanvasMousemove = (view) => {
-  let lastActiveCardId = null;
-  let minimapStore;
-  let dom;
-  const hoverHandler = (0, import_obsidian21.debounce)((e) => {
-    if (!(e.buttons === 1 || (isMacLike ? e.metaKey : e.ctrlKey)))
-      return;
-    if (!minimapStore) {
-      minimapStore = view.getMinimapStore();
-      dom = view.getMinimapDom();
-    }
-    const rect = dom.canvas.getBoundingClientRect();
-    const domY = e.clientY - rect.top;
-    const y = dpx_to_cpx(domY);
-    const ranges = minimapStore.getValue().ranges.cards;
-    const cardId = findCardAtPosition(y, ranges, 0);
-    if (cardId && cardId !== lastActiveCardId) {
-      lastActiveCardId = cardId;
-      view.viewStore.dispatch({
-        type: "view/set-active-node/mouse",
-        payload: {
-          id: cardId
-        }
-      });
-      focusContainer(view);
-    }
-  }, 100);
-  return (e) => hoverHandler(e);
-};
-
-// src/lib/store/store.ts
-var NO_UPDATE = Symbol("NO_UPDATE");
-var Store = class {
-  constructor(initialValue, reducer, onError, context) {
-    this.subscribers = /* @__PURE__ */ new Set();
-    this.isProcessing = false;
-    this.actionQueue = [];
-    this.reducer = () => this.value;
-    // eslint-disable-next-line no-console
-    this.onError = (error) => console.error(error);
-    this.setContext = (context) => {
-      this.context = context;
-    };
-    this.value = initialValue;
-    if (reducer)
-      this.reducer = reducer;
-    if (onError)
-      this.onError = onError;
-    if (context)
-      this.context = context;
-  }
-  getValue() {
-    return this.value;
-  }
-  dispatch(action) {
-    this.actionQueue.push(action);
-    if (!this.isProcessing) {
-      this.processActionQueue();
-    }
-  }
-  set(value) {
-    this.value = value;
-    this.notifySubscribers();
-  }
-  subscribe(run2) {
-    this.subscribers.add(run2);
-    try {
-      run2(this.value, void 0, true);
-    } catch (error) {
-      this.onError(error, "subscriber");
-    }
-    return () => {
-      this.subscribers.delete(run2);
-    };
-  }
-  update(updater) {
-    this.value = updater(this.value);
-    this.notifySubscribers();
-  }
-  processActionQueue() {
-    this.isProcessing = true;
-    while (this.actionQueue.length > 0) {
-      const action = this.actionQueue.shift();
-      try {
-        const newValue = this.reducer(
-          this.value,
-          action,
-          this.context
-        );
-        if (newValue !== NO_UPDATE) {
-          this.value = newValue;
-          this.notifySubscribers(action);
-        }
-      } catch (error) {
-        this.onError(error, "reducer", action);
-      }
-    }
-    this.isProcessing = false;
-  }
-  notifySubscribers(action) {
-    for (const subscriber of this.subscribers) {
-      try {
-        subscriber(this.value, action);
-      } catch (error) {
-        this.onError(error, "subscriber", action);
-      }
-    }
-  }
-};
-
-// src/stores/minimap/default-minimap-state.ts
-var defaultMinimapState = () => ({
-  canvasId: id.canvas(),
-  activeCardId: "",
-  scrollbar: {
-    totalDrawnHeight_cpx: 0,
-    scrollPosition_cpx: 0,
-    containerHeight_cpx: 0
-  },
-  ranges: {
-    cards: {}
-  }
-});
-
-// src/stores/minimap/reducers/update-scroll-position.ts
-var updateScrollPosition = (state2, delta_y_dpx) => {
-  const delta_y_cpx = dpx_to_cpx(delta_y_dpx);
-  if (state2.scrollbar.containerHeight_cpx === 0)
-    return;
-  state2.scrollbar.scrollPosition_cpx = Math.max(
-    0,
-    Math.min(
-      state2.scrollbar.totalDrawnHeight_cpx - state2.scrollbar.containerHeight_cpx,
-      state2.scrollbar.scrollPosition_cpx + delta_y_cpx
-    )
-  );
-};
-
-// src/stores/minimap/subscriptions/actions/set-scrollbar-position/calculate-scroll-delta-to-active-card.ts
-var calculateScrollDeltaToActiveCard = (y_start_cpx, y_end_cpx, totalDrawnHeight_cpx, scrollPosition_cpx, containerHeight_cpx) => {
-  const contentFitsContainer = totalDrawnHeight_cpx <= containerHeight_cpx;
-  if (contentFitsContainer) {
-    return null;
-  }
-  const currentScroll_cpx = scrollPosition_cpx;
-  const visibleStart_cpx = currentScroll_cpx;
-  const visibleEnd_cpx = currentScroll_cpx + containerHeight_cpx;
-  const startIsVisible = y_start_cpx > visibleStart_cpx && y_start_cpx < visibleEnd_cpx;
-  const endIsVisible = y_end_cpx > visibleStart_cpx && y_end_cpx < visibleEnd_cpx;
-  if (startIsVisible && endIsVisible) {
-    return null;
-  }
-  let newScroll_cpx = 0;
-  const range_height_cpx = y_end_cpx - y_start_cpx;
-  const rangeIsTallerThanContainer = range_height_cpx > containerHeight_cpx;
-  if (rangeIsTallerThanContainer) {
-    newScroll_cpx = y_start_cpx;
-  } else {
-    if (!startIsVisible) {
-      newScroll_cpx = y_start_cpx - 10;
-    } else if (!endIsVisible) {
-      newScroll_cpx = y_end_cpx - containerHeight_cpx + 10;
-    }
-  }
-  const maxScroll_cpx = totalDrawnHeight_cpx - containerHeight_cpx;
-  newScroll_cpx = Math.max(0, Math.min(newScroll_cpx, maxScroll_cpx));
-  return newScroll_cpx;
-};
-
-// src/stores/minimap/reducers/derive-scroll-position.ts
-var deriveScrollPosition = (state2) => {
-  const activeCardRange = state2.ranges.cards[state2.activeCardId];
-  if (!activeCardRange)
-    return;
-  const delta_cpx = calculateScrollDeltaToActiveCard(
-    activeCardRange.y_start,
-    activeCardRange.y_end,
-    state2.scrollbar.totalDrawnHeight_cpx,
-    state2.scrollbar.scrollPosition_cpx,
-    state2.scrollbar.containerHeight_cpx
-  );
-  if (typeof delta_cpx === "number") {
-    state2.scrollbar.scrollPosition_cpx = delta_cpx;
-  }
-};
-
-// src/stores/minimap/minimap-reducer.ts
-var updateDocumentState = (state2, action) => {
-  if (action.type === "minimap/set-card-ranges") {
-    state2.ranges.cards = action.payload.ranges;
-    const newDocumentHeight = state2.scrollbar.totalDrawnHeight_cpx !== action.payload.height_cpx;
-    if (newDocumentHeight) {
-      state2.scrollbar.scrollPosition_cpx = 0;
-    }
-    state2.scrollbar.totalDrawnHeight_cpx = action.payload.height_cpx;
-    deriveScrollPosition(state2);
-  } else if (action.type === "minimap/set-active-node") {
-    state2.activeCardId = action.payload.id;
-    deriveScrollPosition(state2);
-  } else if (action.type === "minimap/set-container-height") {
-    state2.scrollbar.containerHeight_cpx = action.payload.height_cpx;
-    deriveScrollPosition(state2);
-  } else if (action.type === "minimap/mouse-wheel-scroll") {
-    updateScrollPosition(state2, action.payload.delta_y_dpx);
-  }
-};
-var minimapReducer = (store, action) => {
-  updateDocumentState(store, action);
-  return store;
-};
-
-// src/stores/minimap/subscriptions/effects/minimap-canvas/worker/shapes/helpers/chunk-positions-cache.ts
-var ChunkPositionsCache = class {
-  constructor() {
-    this.caches = {};
-    this.getCachedResult = (canvasId, nodeId, content, availableLineCharacters) => {
-      const cache = this.caches[canvasId];
-      if (!cache)
-        return;
-      const cached = cache.get(nodeId);
-      if (cached) {
-        const valid = cached.availableLineCharacters === availableLineCharacters && cached.content === content;
-        if (valid) {
-          return cached.result;
-        } else {
-          cache.delete(nodeId);
-        }
-      }
-    };
-    this.cacheResult = (canvasId, nodeId, content, availableLineCharacters, result) => {
-      if (!this.caches[canvasId]) {
-        this.caches[canvasId] = /* @__PURE__ */ new Map();
-      }
-      const cache = this.caches[canvasId];
-      cache.set(nodeId, { availableLineCharacters, content, result });
-    };
-    this.deleteCanvasCache = (canvasId) => {
-      delete this.caches[canvasId];
-    };
-  }
-};
-var chunkPositionsCache = new ChunkPositionsCache();
-
-// src/stores/minimap/subscriptions/effects/minimap-canvas/worker/consts/minimap-theme.ts
-var themes = {
-  dark: {
-    isLightTheme: false,
-    card_active: "#a9a9a9a",
-    card_searchResult: "#e0de7177",
-    wordBlock: "#99999966",
-    indentLine: "#ffffff55",
-    chars: {
-      ["highlight" /* highlight */]: "#e0de7177",
-      // brighter yellow
-      ["wikilink" /* wikilink */]: "#027aff77",
-      // brighter blue
-      ["bold_italic" /* bold_italic */]: "#fb464c66",
-      // brighter red
-      ["heading" /* heading */]: "#44cf6e77",
-      // brighter green
-      ["bullet" /* bullet */]: "#E3BFD466",
-      // brighter pink
-      ["tag" /* tag */]: "#e9973f77",
-      // brighter orange
-      ["period" /* period */]: "#ffffff88",
-      // white
-      ["strikethrough" /* strikethrough */]: "#a882ff66",
-      // brighter purple
-      ["task" /* task */]: "#17e7e077",
-      // brighter cyan
-      ["comma" /* comma */]: "#17e7e088"
-      // white
-    }
-  },
-  light: {
-    isLightTheme: true,
-    wordBlock: "#70707088",
-    card_active: "#aaaaaa",
-    card_searchResult: "#e0ac0077",
-    indentLine: "#777777aa",
-    chars: {
-      ["highlight" /* highlight */]: "#e0ac0077",
-      // brighter yellow
-      ["wikilink" /* wikilink */]: "#086ddd77",
-      // brighter blue
-      ["bold_italic" /* bold_italic */]: "#e9314777",
-      // brighter red
-      ["heading" /* heading */]: "#08b94e77",
-      // brighter green
-      ["bullet" /* bullet */]: "#E77EB277",
-      // brighter pink
-      ["tag" /* tag */]: "#ec750077",
-      // brighter orange
-      ["period" /* period */]: "#777777ee",
-      // original gray
-      ["strikethrough" /* strikethrough */]: "#7852ee77",
-      // brighter purple
-      ["task" /* task */]: "#17e7e077",
-      // brighter cyan
-      ["comma" /* comma */]: "#11b3b3"
-      //  brighter cyan
-    }
-  }
-};
-var minimapTheme = {
-  current: themes.dark
-};
-var refreshMinimapTheme = () => {
-  minimapTheme.current = themes[getTheme()];
-};
-
-// src/stores/minimap/subscriptions/effects/set-minimap-dom.ts
-var setMinimapDom = (view) => {
-  const minimapContainer = view.contentEl.querySelector(
-    ".minimap-container"
-  );
-  if (!minimapContainer)
-    throw new SilentError("minimapContainer is undefined");
-  const canvasContainer = minimapContainer.querySelector(
-    ".canvas-container"
-  );
-  invariant(canvasContainer);
-  const scrollIndicator = minimapContainer.querySelector(
-    "#scrollIndicator"
-  );
-  const canvas = minimapContainer.querySelector("canvas");
-  invariant(scrollIndicator);
-  invariant(canvas);
-  canvas.width = CANVAS_WIDTH_CPX;
-  const offscreen = canvas.transferControlToOffscreen();
-  const dom = {
-    offscreen,
-    canvas,
-    scrollIndicator,
-    canvasContainer
-  };
-  view.setMinimapDom(dom);
-};
-
-// inline-worker:__inline-worker
-function inlineWorker(scriptText) {
-  let blob = new Blob([scriptText], { type: "text/javascript" });
-  let url = URL.createObjectURL(blob);
-  let worker = new Worker(url);
-  URL.revokeObjectURL(url);
-  return worker;
-}
-
-// src/stores/minimap/subscriptions/effects/minimap-canvas/worker/minimap-renderer.worker.ts
-function Worker2() {
-  return inlineWorker('var K=(a,t,n)=>{if(!t.has(a))throw TypeError("Cannot "+n)};var h=(a,t,n)=>(K(a,t,"read from private field"),n?n.call(a):t.get(a)),x=(a,t,n)=>{if(t.has(a))throw TypeError("Cannot add the same private member more than once");t instanceof WeakSet?t.add(a):t.set(a,n)},N=(a,t,n,i)=>(K(a,t,"write to private field"),i?i.call(a,n):t.set(a,n),n);var w=class{constructor(){this.caches={};this.getCachedResult=(t,n,i,s)=>{let l=this.caches[t];if(!l)return;let r=l.get(n);if(r){if(r.availableLineCharacters===s&&r.content===i)return r.result;l.delete(n)}};this.cacheResult=(t,n,i,s,l)=>{this.caches[t]||(this.caches[t]=new Map),this.caches[t].set(n,{availableLineCharacters:s,content:i,result:l})};this.deleteCanvasCache=t=>{delete this.caches[t]}}},k=new w;var se={"#":"heading","-":"bullet",".":"period","=":"highlight","*":"bold_italic",_:"bold_italic","[":"wikilink","]":"wikilink","~":"strikethrough",",":"comma"},re=/\\b(dr|mr|mrs|ms|e\\.g|e\\.i|sr|jr|st|ave|rd|no|vs|etc|vol|ed|pp)\\b/i,le=new Set(["^",".","!","`","*","%","?",\'"\',"~","@","\'","(",")","!","{","}","[","]","^","%","$","+","=","\\\\"]),F=(a,t,n,i)=>{var o,C,B,O,X,W;let s=k.getCachedResult(i,n,a,t);if(s)return s;let l=!a.trim();l&&(a="empty");let r=[],e={element:{chunk:"",length_chars:-1,line:0,type:null,x_chars:0},elementMeta:null,parentElementMeta:null,closingTagLength:0,x:0,lineNumber:0};for(let c=0;c<a.length;c++){let m=a[c];if(m===`\n`){e.lineNumber++,e.x=0,e.elementMeta&&e.elementMeta.scope==="multi_line"||(e.elementMeta=null);continue}else if(m===" ")(o=e.elementMeta)!=null&&o.noSpaces&&(e.elementMeta=null);else if(!e.elementMeta||e.elementMeta.scope!=="full_line"){let _=se[m];if(_){let d=a[c+1],ne=a[c+2];if(m==="#"&&e.x===0&&(d===" "||d==="#"))e.elementMeta={elementName:_,scope:"full_line"};else if(m==="#"&&!le.has(d)&&(!e.elementMeta||e.elementMeta.canBeParent||e.elementMeta.elementName===_))(C=e.elementMeta)!=null&&C.canBeParent&&(e.parentElementMeta=e.elementMeta),e.elementMeta={elementName:"tag",scope:"block",noSpaces:!0};else if(m==="-"&&e.x===0)d===" "&&a[c+2]==="["&&a[c+4]==="]"?e.elementMeta={elementName:"task",scope:"block",canBeParent:!0}:e.elementMeta={elementName:"bullet",scope:"block",canBeParent:!0};else if(m==="."&&(!e.elementMeta||e.elementMeta.elementName==="tag")){let f=(a[c-3]||"")+a[c-2]+a[c-1],u=a[c+1];!(u&&u.match(/[A-Z\\d]/))&&a[c-1]&&!a[c-1].match(/[.!?]/)&&!re.test(f)&&!(a[c-1]==="e"&&u==="g")&&!(a[c-1]==="i"&&u==="e")&&(e.elementMeta={elementName:"period",scope:"character"})}else if(m===","&&(!e.elementMeta||e.elementMeta.elementName==="tag")){let f=a[c-1]||"",u=a[c+1]||"";(!f.match(/\\d/)||!u.match(/\\d/))&&(e.elementMeta={elementName:"comma",scope:"character"})}else if(!e.elementMeta||e.elementMeta.canBeParent||e.elementMeta.elementName===_){let f=m==="=",u=f&&d==="="||m==="~"&&d==="~"||m==="["&&d==="["||m==="]"&&d==="]"||m==="*"&&d==="*";if(u||m==="*"&&a[c-1]!=="*"||m==="_"){let V=((B=e.elementMeta)==null?void 0:B.elementName)===_,ie=V?!1:u?ne===" ":d===" ";if(V)e.closingTagLength=u?2:1;else if(!ie){let G=f?"multi_line":"block";(O=e.elementMeta)!=null&&O.canBeParent&&G==="block"&&(e.parentElementMeta=e.elementMeta),e.elementMeta={elementName:_,scope:G,canBeParent:f}}}}}}e.x+1>t?(e.lineNumber++,e.x=0):e.closingTagLength===0&&!e.elementMeta&&e.parentElementMeta&&(e.elementMeta=e.parentElementMeta,e.parentElementMeta=null),e.lineNumber!==e.element.line?(e.element.length_chars=e.element.chunk.length,e.element.length_chars>0&&r.push(e.element),e.element={chunk:m,line:e.lineNumber,x_chars:0,length_chars:-1,type:e.elementMeta?e.elementMeta.elementName:null}):m===" "&&(!e.elementMeta||(X=e.elementMeta)!=null&&X.noSpaces)?(e.element.length_chars=e.element.chunk.length,e.element.length_chars>0&&r.push(e.element),e.element={chunk:"",line:e.lineNumber,x_chars:e.x+1,length_chars:-1,type:null},e.elementMeta=null):((W=e.elementMeta)==null?void 0:W.scope)==="character"?(e.element.length_chars=e.element.chunk.length,e.element.length_chars>0&&r.push(e.element),r.push({chunk:m,line:e.lineNumber,x_chars:e.x,length_chars:1,type:e.elementMeta.elementName}),e.elementMeta=null,e.element={chunk:"",line:e.lineNumber,x_chars:e.x+1,length_chars:-1,type:null}):e.elementMeta&&e.elementMeta.elementName!==e.element.type?(e.element.length_chars=e.element.chunk.length,e.element.length_chars>0&&r.push(e.element),e.element={chunk:m,line:e.lineNumber,x_chars:e.x,length_chars:-1,type:e.elementMeta.elementName}):e.element.chunk+=m,e.closingTagLength>0&&(e.closingTagLength--,e.closingTagLength===0&&(e.parentElementMeta?(e.elementMeta=e.parentElementMeta,e.parentElementMeta=null):e.elementMeta=null)),e.x++}e.element.length_chars=e.element.chunk.length,e.element.length_chars>0&&r.push(e.element);let p={chunks:r,totalLines:e.lineNumber+1,empty:l};return k.cacheResult(i,n,a,t,p),p};var Y=58.666666666666664,z=2;var D=6,oe=6,L=D+oe,S=3100;var me=1,$=(a,t,n)=>{var p;let i=Y-t.depth*z,s=F(a.content,i,a.id,n),l={indentationLines:[],lineNumber:t.nextLineOffset,wordBlocks:[],depth:t.depth,nodeId:a.id,y_px:10*t.nextLineOffset};t.lines.push(l);let r=((p=s.chunks[0])==null?void 0:p.line)||0;for(let o of s.chunks){let C=t.nextLineOffset+o.line;o.line>r&&(l={indentationLines:[],lineNumber:C,wordBlocks:[],depth:t.depth,nodeId:a.id,y_px:10*C},t.lines.push(l),r=o.line),l.wordBlocks.push({width_px:o.length_chars*6,x_px:t.depth*L+o.x_chars*6,empty:s.empty,chunkType:o.type})}t.nextLineOffset=t.nextLineOffset+s.totalLines+1;let e=t.depth;t.depth=e+1;for(let o of a.children)$(o,t,n);t.depth=e},j=(a,t)=>{let n={nextLineOffset:me,depth:0,lines:[]};for(let i of a)$(i,n,t);return{lines:n.lines,totalLines:n.nextLineOffset+1}};var Z=a=>{for(let t=0;t<a.length;t++){let n=a[t],i=n.depth,s=a[t+1],l=!0;s&&s.nodeId===n.nodeId&&(l=!1);for(let r=0;r<i;r++){let e=r*L;n.indentationLines.push({x_px:e,height_px:10-(l?4:0)})}}};var q=(a,t="")=>({id:a,content:t.trim(),children:[]}),Q=(a,t)=>{var s;let n={};for(let l of a)for(let r of l.groups)for(let e of r.nodes){let p=q(e,(s=t[e])==null?void 0:s.content),o=n[r.parentId];o||(o=q(r.parentId),n[r.parentId]=o),o.children.push(p),n[e]=p}let i=[];if(a[0])for(let l of a[0].groups)for(let r of l.nodes){let e=n[r];if(e)i.push(e);else throw new Error(`could not find node ${r}`)}return i};var U=a=>{let t={};for(let n of a){let i=n.y_px,s=n.y_px+10;t[n.nodeId]?t[n.nodeId]={y_start:Math.min(i,t[n.nodeId].y_start),y_end:Math.max(s,t[n.nodeId].y_end),cardId:n.nodeId}:t[n.nodeId]={y_start:i,y_end:s,cardId:n.nodeId}}return t};var M,T,b,y,v=class{constructor(){x(this,M,[]);x(this,T,!0);x(this,b,0);x(this,y,{})}calculateDocument(t,n){let i=Q(t.columns,t.content),s=j(i,n);return N(this,M,s.lines),N(this,b,s.totalLines),Z(s.lines),N(this,T,s.lines.length===0||s.lines.every(l=>l.wordBlocks.length===1&&l.wordBlocks[0].empty)),N(this,y,U(h(this,M))),{totalLines:h(this,b),totalDrawnHeight_cpx:h(this,b)*10,cardRanges:h(this,y)}}get lines(){return h(this,M)}get isEmpty(){return h(this,T)}};M=new WeakMap,T=new WeakMap,b=new WeakMap,y=new WeakMap;var ce=6,ee=(a,t,n,i)=>{let s="",l="";for(let r=0;r<=t.length-1;r++){let e=t[r],p=e.y_px;if(!(p<i.start_cpx)){if(p>i.end_cpx)break;i.start_cpx>0&&(p=p-i.start_cpx);for(let o of e.wordBlocks)o.empty||(l=o.chunkType?n.chars[o.chunkType]:n.wordBlock,l!==s&&(s=l,a.fillStyle=l),a.fillRect(o.x_px,p,o.width_px,ce));s="",a.fillStyle=n.indentLine;for(let o of e.indentationLines)a.fillRect(o.x_px,p,D,o.height_px)}}};var I=class{constructor(t,n,i){this.drawDocument=(t,n)=>{this.canvas.height=n.end_cpx-n.start_cpx,this.shapes.isEmpty?this.ctx.clearRect(0,0,this.ctx.canvas.width,this.ctx.canvas.height):ee(this.ctx,this.shapes.lines,t,n)};this.ctx=t,this.canvas=n,this.shapes=i}};var pe={dark:{isLightTheme:!1,card_active:"#a9a9a9a",card_searchResult:"#e0de7177",wordBlock:"#99999966",indentLine:"#ffffff55",chars:{highlight:"#e0de7177",wikilink:"#027aff77",bold_italic:"#fb464c66",heading:"#44cf6e77",bullet:"#E3BFD466",tag:"#e9973f77",period:"#ffffff88",strikethrough:"#a882ff66",task:"#17e7e077",comma:"#17e7e088"}},light:{isLightTheme:!0,wordBlock:"#70707088",card_active:"#aaaaaa",card_searchResult:"#e0ac0077",indentLine:"#777777aa",chars:{highlight:"#e0ac0077",wikilink:"#086ddd77",bold_italic:"#e9314777",heading:"#08b94e77",bullet:"#E77EB277",tag:"#ec750077",period:"#777777ee",strikethrough:"#7852ee77",task:"#17e7e077",comma:"#11b3b3"}}},te={current:pe.dark};var E,R=class{constructor(t){x(this,E,void 0);this.canvas_height_cpx=t,this.calculateRenderedRange(0)}updateScrollPosition(t){let n=t,i=t+this.canvas_height_cpx;return n<h(this,E).start_cpx||i>h(this,E).end_cpx?(this.calculateRenderedRange(t),!0):!1}calculateRenderedRange(t){let n=Math.max(0,t-S),i=t+this.canvas_height_cpx+S;N(this,E,{start_cpx:n,end_cpx:i})}get visibleRange(){return h(this,E)}};E=new WeakMap;var P=class{constructor(t,n,i,s){this.state={theme:te.current};this.setTheme=t=>{this.state.theme=t};this.setDocument=(t,n)=>{let i=this.shapes.calculateDocument(t,n);return this.renderer.drawDocument(this.state.theme,this.range.visibleRange),{totalDrawnHeight_cpx:i.totalDrawnHeight_cpx,cardRanges:i.cardRanges}};this.drawDocument=()=>{this.renderer.drawDocument(this.state.theme,this.range.visibleRange)};this.setScrollPosition=t=>this.range.updateScrollPosition(t)?this.range.visibleRange:null;this.shapes=new v,this.renderer=new I(t,n,this.shapes),this.range=new R(s),this.state.theme=i}};var A={canvases:{}};self.onmessage=a=>{let t=a.data.payload,n=null;if(t.type==="worker/initialize"){let i=t.payload.canvas.getContext("2d");i&&(A.canvases[t.payload.canvasId]={minimap:new P(i,t.payload.canvas,t.payload.theme,t.payload.canvas_height_cpx)})}else if(t.type==="worker/destroy")delete A.canvases[t.payload.canvasId],k.deleteCanvasCache(t.payload.canvasId);else{let i=A.canvases[t.payload.canvasId];if(!i)throw new Error("no canvas context");t.type==="minimap/update-theme"?i.minimap.setTheme(t.payload.theme):t.type==="minimap/set/document"?n=i.minimap.setDocument(t.payload.document,t.payload.canvasId):t.type==="minimap/set/scroll-position"?n=i.minimap.setScrollPosition(t.payload.scroll_position_cpx):t.type==="minimap/draw-document"&&i.minimap.drawDocument()}self.postMessage({id:a.data.id,payload:n})};\n');
-}
-
-// src/stores/view/subscriptions/effects/style-rules/workers/style-rules.worker.ts
-function Worker3() {
-  return inlineWorker('var l=(o,u)=>{for(let e of o)for(let t of e.groups)if(t.parentId===u)return t};var S=(o,u)=>{var e,t;return(t=(e=l(o,u))==null?void 0:e.nodes.length)!=null?t:0};var R=o=>o.split(`\n`).filter(u=>u.trim().length>0).length;var N=/(?:[0-9]+(?:(?:,|.)[0-9]+)*|[-\'\u2019A-Za-z\\u00AA\\u00B5\\u00BA\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02C1\\u02C6-\\u02D1\\u02E0-\\u02E4\\u02EC\\u02EE\\u0370-\\u0374\\u0376\\u0377\\u037A-\\u037D\\u037F\\u0386\\u0388-\\u038A\\u038C\\u038E-\\u03A1\\u03A3-\\u03F5\\u03F7-\\u0481\\u048A-\\u052F\\u0531-\\u0556\\u0559\\u0561-\\u0587\\u05D0-\\u05EA\\u05F0-\\u05F2\\u0620-\\u064A\\u066E\\u066F\\u0671-\\u06D3\\u06D5\\u06E5\\u06E6\\u06EE\\u06EF\\u06FA-\\u06FC\\u06FF\\u0710\\u0712-\\u072F\\u074D-\\u07A5\\u07B1\\u07CA-\\u07EA\\u07F4\\u07F5\\u07FA\\u0800-\\u0815\\u081A\\u0824\\u0828\\u0840-\\u0858\\u08A0-\\u08B4\\u0904-\\u0939\\u093D\\u0950\\u0958-\\u0961\\u0971-\\u0980\\u0985-\\u098C\\u098F\\u0990\\u0993-\\u09A8\\u09AA-\\u09B0\\u09B2\\u09B6-\\u09B9\\u09BD\\u09CE\\u09DC\\u09DD\\u09DF-\\u09E1\\u09F0\\u09F1\\u0A05-\\u0A0A\\u0A0F\\u0A10\\u0A13-\\u0A28\\u0A2A-\\u0A30\\u0A32\\u0A33\\u0A35\\u0A36\\u0A38\\u0A39\\u0A59-\\u0A5C\\u0A5E\\u0A72-\\u0A74\\u0A85-\\u0A8D\\u0A8F-\\u0A91\\u0A93-\\u0AA8\\u0AAA-\\u0AB0\\u0AB2\\u0AB3\\u0AB5-\\u0AB9\\u0ABD\\u0AD0\\u0AE0\\u0AE1\\u0AF9\\u0B05-\\u0B0C\\u0B0F\\u0B10\\u0B13-\\u0B28\\u0B2A-\\u0B30\\u0B32\\u0B33\\u0B35-\\u0B39\\u0B3D\\u0B5C\\u0B5D\\u0B5F-\\u0B61\\u0B71\\u0B83\\u0B85-\\u0B8A\\u0B8E-\\u0B90\\u0B92-\\u0B95\\u0B99\\u0B9A\\u0B9C\\u0B9E\\u0B9F\\u0BA3\\u0BA4\\u0BA8-\\u0BAA\\u0BAE-\\u0BB9\\u0BD0\\u0C05-\\u0C0C\\u0C0E-\\u0C10\\u0C12-\\u0C28\\u0C2A-\\u0C39\\u0C3D\\u0C58-\\u0C5A\\u0C60\\u0C61\\u0C85-\\u0C8C\\u0C8E-\\u0C90\\u0C92-\\u0CA8\\u0CAA-\\u0CB3\\u0CB5-\\u0CB9\\u0CBD\\u0CDE\\u0CE0\\u0CE1\\u0CF1\\u0CF2\\u0D05-\\u0D0C\\u0D0E-\\u0D10\\u0D12-\\u0D3A\\u0D3D\\u0D4E\\u0D5F-\\u0D61\\u0D7A-\\u0D7F\\u0D85-\\u0D96\\u0D9A-\\u0DB1\\u0DB3-\\u0DBB\\u0DBD\\u0DC0-\\u0DC6\\u0E01-\\u0E30\\u0E32\\u0E33\\u0E40-\\u0E46\\u0E81\\u0E82\\u0E84\\u0E87\\u0E88\\u0E8A\\u0E8D\\u0E94-\\u0E97\\u0E99-\\u0E9F\\u0EA1-\\u0EA3\\u0EA5\\u0EA7\\u0EAA\\u0EAB\\u0EAD-\\u0EB0\\u0EB2\\u0EB3\\u0EBD\\u0EC0-\\u0EC4\\u0EC6\\u0EDC-\\u0EDF\\u1000-\\u102A\\u103F\\u1050-\\u1055\\u105A-\\u105D\\u1061\\u1065\\u1066\\u106E-\\u1070\\u1075-\\u1081\\u108E\\u10A0-\\u10C5\\u10C7\\u10CD\\u10D0-\\u10FA\\u10FC-\\u1248\\u124A-\\u124D\\u1250-\\u1256\\u1258\\u125A-\\u125D\\u1260-\\u1288\\u128A-\\u128D\\u1290-\\u12B0\\u12B2-\\u12B5\\u12B8-\\u12BE\\u12C0\\u12C2-\\u12C5\\u12C8-\\u12D6\\u12D8-\\u1310\\u1312-\\u1315\\u1318-\\u135A\\u1380-\\u138F\\u13A0-\\u13F5\\u13F8-\\u13FD\\u1401-\\u166C\\u166F-\\u167F\\u1681-\\u169A\\u16A0-\\u16EA\\u16F1-\\u16F8\\u1700-\\u170C\\u170E-\\u1711\\u1720-\\u1731\\u1740-\\u1751\\u1760-\\u176C\\u176E-\\u1770\\u1780-\\u17B3\\u17D7\\u17DC\\u1820-\\u1877\\u1880-\\u18A8\\u18AA\\u18B0-\\u18F5\\u1900-\\u191E\\u1950-\\u196D\\u1970-\\u1974\\u1980-\\u19AB\\u19B0-\\u19C9\\u1A00-\\u1A16\\u1A20-\\u1A54\\u1AA7\\u1B05-\\u1B33\\u1B45-\\u1B4B\\u1B83-\\u1BA0\\u1BAE\\u1BAF\\u1BBA-\\u1BE5\\u1C00-\\u1C23\\u1C4D-\\u1C4F\\u1C5A-\\u1C7D\\u1CE9-\\u1CEC\\u1CEE-\\u1CF1\\u1CF5\\u1CF6\\u1D00-\\u1DBF\\u1E00-\\u1F15\\u1F18-\\u1F1D\\u1F20-\\u1F45\\u1F48-\\u1F4D\\u1F50-\\u1F57\\u1F59\\u1F5B\\u1F5D\\u1F5F-\\u1F7D\\u1F80-\\u1FB4\\u1FB6-\\u1FBC\\u1FBE\\u1FC2-\\u1FC4\\u1FC6-\\u1FCC\\u1FD0-\\u1FD3\\u1FD6-\\u1FDB\\u1FE0-\\u1FEC\\u1FF2-\\u1FF4\\u1FF6-\\u1FFC\\u2071\\u207F\\u2090-\\u209C\\u2102\\u2107\\u210A-\\u2113\\u2115\\u2119-\\u211D\\u2124\\u2126\\u2128\\u212A-\\u212D\\u212F-\\u2139\\u213C-\\u213F\\u2145-\\u2149\\u214E\\u2183\\u2184\\u2C00-\\u2C2E\\u2C30-\\u2C5E\\u2C60-\\u2CE4\\u2CEB-\\u2CEE\\u2CF2\\u2CF3\\u2D00-\\u2D25\\u2D27\\u2D2D\\u2D30-\\u2D67\\u2D6F\\u2D80-\\u2D96\\u2DA0-\\u2DA6\\u2DA8-\\u2DAE\\u2DB0-\\u2DB6\\u2DB8-\\u2DBE\\u2DC0-\\u2DC6\\u2DC8-\\u2DCE\\u2DD0-\\u2DD6\\u2DD8-\\u2DDE\\u2E2F\\u3005\\u3006\\u3031-\\u3035\\u303B\\u303C\\u3105-\\u312D\\u3131-\\u318E\\u31A0-\\u31BA\\u31F0-\\u31FF\\u3400-\\u4DB5\\uA000-\\uA48C\\uA4D0-\\uA4FD\\uA500-\\uA60C\\uA610-\\uA61F\\uA62A\\uA62B\\uA640-\\uA66E\\uA67F-\\uA69D\\uA6A0-\\uA6E5\\uA717-\\uA71F\\uA722-\\uA788\\uA78B-\\uA7AD\\uA7B0-\\uA7B7\\uA7F7-\\uA801\\uA803-\\uA805\\uA807-\\uA80A\\uA80C-\\uA822\\uA840-\\uA873\\uA882-\\uA8B3\\uA8F2-\\uA8F7\\uA8FB\\uA8FD\\uA90A-\\uA925\\uA930-\\uA946\\uA984-\\uA9B2\\uA9CF\\uA9E0-\\uA9E4\\uA9E6-\\uA9EF\\uA9FA-\\uA9FE\\uAA00-\\uAA28\\uAA40-\\uAA42\\uAA44-\\uAA4B\\uAA60-\\uAA76\\uAA7A\\uAA7E-\\uAAAF\\uAAB1\\uAAB5\\uAAB6\\uAAB9-\\uAABD\\uAAC0\\uAAC2\\uAADB-\\uAADD\\uAAE0-\\uAAEA\\uAAF2-\\uAAF4\\uAB01-\\uAB06\\uAB09-\\uAB0E\\uAB11-\\uAB16\\uAB20-\\uAB26\\uAB28-\\uAB2E\\uAB30-\\uAB5A\\uAB5C-\\uAB65\\uAB70-\\uABE2\\uD7CB-\\uD7FB\\uF900-\\uFA6D\\uFA70-\\uFAD9\\uFB00-\\uFB06\\uFB13-\\uFB17\\uFB1D\\uFB1F-\\uFB28\\uFB2A-\\uFB36\\uFB38-\\uFB3C\\uFB3E\\uFB40\\uFB41\\uFB43\\uFB44\\uFB46-\\uFBB1\\uFBD3-\\uFD3D\\uFD50-\\uFD8F\\uFD92-\\uFDC7\\uFDF0-\\uFDFB\\uFE70-\\uFE74\\uFE76-\\uFEFC\\uFF21-\\uFF3A\\uFF41-\\uFF5A\\uFF66-\\uFFBE\\uFFC2-\\uFFC7\\uFFCA-\\uFFCF\\uFFD2-\\uFFD7\\uFFDA-\\uFFDC\u0B80-\u0BFF\uAC00-\uD7A3\uA960-\uA97C\uD7B0-\uD7C6])+|[\\u0F00\\u0F40-\\u0F47\\u0F49-\\u0F6C\\u0F88-\\u0F8C\\u3041-\\u3096\\u309D-\\u309F\\u30A1-\\u30FA\\u30FC-\\u30FF\\u4E00-\\u9FD5\\uAC00-\\uD7A3\\uA960-\\uA97C\\uD7B0-\\uD7C6]/g,y=o=>{N.lastIndex=0;let u=o.match(N);return u?u.length:0};var G=/(?:[0-9]+(?:(?:,|.)[0-9]+)*|[-\'\u2019A-Za-z\\u00AA\\u00B5\\u00BA\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02C1\\u02C6-\\u02D1\\u02E0-\\u02E4\\u02EC\\u02EE\\u0370-\\u0374\\u0376\\u0377\\u037A-\\u037D\\u037F\\u0386\\u0388-\\u038A\\u038C\\u038E-\\u03A1\\u03A3-\\u03F5\\u03F7-\\u0481\\u048A-\\u052F\\u0531-\\u0556\\u0559\\u0561-\\u0587\\u05D0-\\u05EA\\u05F0-\\u05F2\\u0620-\\u064A\\u066E\\u066F\\u0671-\\u06D3\\u06D5\\u06E5\\u06E6\\u06EE\\u06EF\\u06FA-\\u06FC\\u06FF\\u0710\\u0712-\\u072F\\u074D-\\u07A5\\u07B1\\u07CA-\\u07EA\\u07F4\\u07F5\\u07FA\\u0800-\\u0815\\u081A\\u0824\\u0828\\u0840-\\u0858\\u08A0-\\u08B4\\u0904-\\u0939\\u093D\\u0950\\u0958-\\u0961\\u0971-\\u0980\\u0985-\\u098C\\u098F\\u0990\\u0993-\\u09A8\\u09AA-\\u09B0\\u09B2\\u09B6-\\u09B9\\u09BD\\u09CE\\u09DC\\u09DD\\u09DF-\\u09E1\\u09F0\\u09F1\\u0A05-\\u0A0A\\u0A0F\\u0A10\\u0A13-\\u0A28\\u0A2A-\\u0A30\\u0A32\\u0A33\\u0A35\\u0A36\\u0A38\\u0A39\\u0A59-\\u0A5C\\u0A5E\\u0A72-\\u0A74\\u0A85-\\u0A8D\\u0A8F-\\u0A91\\u0A93-\\u0AA8\\u0AAA-\\u0AB0\\u0AB2\\u0AB3\\u0AB5-\\u0AB9\\u0ABD\\u0AD0\\u0AE0\\u0AE1\\u0AF9\\u0B05-\\u0B0C\\u0B0F\\u0B10\\u0B13-\\u0B28\\u0B2A-\\u0B30\\u0B32\\u0B33\\u0B35-\\u0B39\\u0B3D\\u0B5C\\u0B5D\\u0B5F-\\u0B61\\u0B71\\u0B83\\u0B85-\\u0B8A\\u0B8E-\\u0B90\\u0B92-\\u0B95\\u0B99\\u0B9A\\u0B9C\\u0B9E\\u0B9F\\u0BA3\\u0BA4\\u0BA8-\\u0BAA\\u0BAE-\\u0BB9\\u0BD0\\u0C05-\\u0C0C\\u0C0E-\\u0C10\\u0C12-\\u0C28\\u0C2A-\\u0C39\\u0C3D\\u0C58-\\u0C5A\\u0C60\\u0C61\\u0C85-\\u0C8C\\u0C8E-\\u0C90\\u0C92-\\u0CA8\\u0CAA-\\u0CB3\\u0CB5-\\u0CB9\\u0CBD\\u0CDE\\u0CE0\\u0CE1\\u0CF1\\u0CF2\\u0D05-\\u0D0C\\u0D0E-\\u0D10\\u0D12-\\u0D3A\\u0D3D\\u0D4E\\u0D5F-\\u0D61\\u0D7A-\\u0D7F\\u0D85-\\u0D96\\u0D9A-\\u0DB1\\u0DB3-\\u0DBB\\u0DBD\\u0DC0-\\u0DC6\\u0E01-\\u0E30\\u0E32\\u0E33\\u0E40-\\u0E46\\u0E81\\u0E82\\u0E84\\u0E87\\u0E88\\u0E8A\\u0E8D\\u0E94-\\u0E97\\u0E99-\\u0E9F\\u0EA1-\\u0EA3\\u0EA5\\u0EA7\\u0EAA\\u0EAB\\u0EAD-\\u0EB0\\u0EB2\\u0EB3\\u0EBD\\u0EC0-\\u0EC4\\u0EC6\\u0EDC-\\u0EDF\\u1000-\\u102A\\u103F\\u1050-\\u1055\\u105A-\\u105D\\u1061\\u1065\\u1066\\u106E-\\u1070\\u1075-\\u1081\\u108E\\u10A0-\\u10C5\\u10C7\\u10CD\\u10D0-\\u10FA\\u10FC-\\u1248\\u124A-\\u124D\\u1250-\\u1256\\u1258\\u125A-\\u125D\\u1260-\\u1288\\u128A-\\u128D\\u1290-\\u12B0\\u12B2-\\u12B5\\u12B8-\\u12BE\\u12C0\\u12C2-\\u12C5\\u12C8-\\u12D6\\u12D8-\\u1310\\u1312-\\u1315\\u1318-\\u135A\\u1380-\\u138F\\u13A0-\\u13F5\\u13F8-\\u13FD\\u1401-\\u166C\\u166F-\\u167F\\u1681-\\u169A\\u16A0-\\u16EA\\u16F1-\\u16F8\\u1700-\\u170C\\u170E-\\u1711\\u1720-\\u1731\\u1740-\\u1751\\u1760-\\u176C\\u176E-\\u1770\\u1780-\\u17B3\\u17D7\\u17DC\\u1820-\\u1877\\u1880-\\u18A8\\u18AA\\u18B0-\\u18F5\\u1900-\\u191E\\u1950-\\u196D\\u1970-\\u1974\\u1980-\\u19AB\\u19B0-\\u19C9\\u1A00-\\u1A16\\u1A20-\\u1A54\\u1AA7\\u1B05-\\u1B33\\u1B45-\\u1B4B\\u1B83-\\u1BA0\\u1BAE\\u1BAF\\u1BBA-\\u1BE5\\u1C00-\\u1C23\\u1C4D-\\u1C4F\\u1C5A-\\u1C7D\\u1CE9-\\u1CEC\\u1CEE-\\u1CF1\\u1CF5\\u1CF6\\u1D00-\\u1DBF\\u1E00-\\u1F15\\u1F18-\\u1F1D\\u1F20-\\u1F45\\u1F48-\\u1F4D\\u1F50-\\u1F57\\u1F59\\u1F5B\\u1F5D\\u1F5F-\\u1F7D\\u1F80-\\u1FB4\\u1FB6-\\u1FBC\\u1FBE\\u1FC2-\\u1FC4\\u1FC6-\\u1FCC\\u1FD0-\\u1FD3\\u1FD6-\\u1FDB\\u1FE0-\\u1FEC\\u1FF2-\\u1FF4\\u1FF6-\\u1FFC\\u2071\\u207F\\u2090-\\u209C\\u2102\\u2107\\u210A-\\u2113\\u2115\\u2119-\\u211D\\u2124\\u2126\\u2128\\u212A-\\u212D\\u212F-\\u2139\\u213C-\\u213F\\u2145-\\u2149\\u214E\\u2183\\u2184\\u2C00-\\u2C2E\\u2C30-\\u2C5E\\u2C60-\\u2CE4\\u2CEB-\\u2CEE\\u2CF2\\u2CF3\\u2D00-\\u2D25\\u2D27\\u2D2D\\u2D30-\\u2D67\\u2D6F\\u2D80-\\u2D96\\u2DA0-\\u2DA6\\u2DA8-\\u2DAE\\u2DB0-\\u2DB6\\u2DB8-\\u2DBE\\u2DC0-\\u2DC6\\u2DC8-\\u2DCE\\u2DD0-\\u2DD6\\u2DD8-\\u2DDE\\u2E2F\\u3005\\u3006\\u3031-\\u3035\\u303B\\u303C\\u3105-\\u312D\\u3131-\\u318E\\u31A0-\\u31BA\\u31F0-\\u31FF\\u3400-\\u4DB5\\uA000-\\uA48C\\uA4D0-\\uA4FD\\uA500-\\uA60C\\uA610-\\uA61F\\uA62A\\uA62B\\uA640-\\uA66E\\uA67F-\\uA69D\\uA6A0-\\uA6E5\\uA717-\\uA71F\\uA722-\\uA788\\uA78B-\\uA7AD\\uA7B0-\\uA7B7\\uA7F7-\\uA801\\uA803-\\uA805\\uA807-\\uA80A\\uA80C-\\uA822\\uA840-\\uA873\\uA882-\\uA8B3\\uA8F2-\\uA8F7\\uA8FB\\uA8FD\\uA90A-\\uA925\\uA930-\\uA946\\uA984-\\uA9B2\\uA9CF\\uA9E0-\\uA9E4\\uA9E6-\\uA9EF\\uA9FA-\\uA9FE\\uAA00-\\uAA28\\uAA40-\\uAA42\\uAA44-\\uAA4B\\uAA60-\\uAA76\\uAA7A\\uAA7E-\\uAAAF\\uAAB1\\uAAB5\\uAAB6\\uAAB9-\\uAABD\\uAAC0\\uAAC2\\uAADB-\\uAADD\\uAAE0-\\uAAEA\\uAAF2-\\uAAF4\\uAB01-\\uAB06\\uAB09-\\uAB0E\\uAB11-\\uAB16\\uAB20-\\uAB26\\uAB28-\\uAB2E\\uAB30-\\uAB5A\\uAB5C-\\uAB65\\uAB70-\\uABE2\\uD7CB-\\uD7FB\\uF900-\\uFA6D\\uFA70-\\uFAD9\\uFB00-\\uFB06\\uFB13-\\uFB17\\uFB1D\\uFB1F-\\uFB28\\uFB2A-\\uFB36\\uFB38-\\uFB3C\\uFB3E\\uFB40\\uFB41\\uFB43\\uFB44\\uFB46-\\uFBB1\\uFBD3-\\uFD3D\\uFD50-\\uFD8F\\uFD92-\\uFDC7\\uFDF0-\\uFDFB\\uFE70-\\uFE74\\uFE76-\\uFEFC\\uFF21-\\uFF3A\\uFF41-\\uFF5A\\uFF66-\\uFFBE\\uFFC2-\\uFFC7\\uFFCA-\\uFFCF\\uFFD2-\\uFFD7\\uFFDA-\\uFFDC\u0B80-\u0BFF\uAC00-\uD7A3\uA960-\uA97C\uD7B0-\uD7C6])+|[\\u0F00\\u0F40-\\u0F47\\u0F49-\\u0F6C\\u0F88-\\u0F8C\\u3041-\\u3096\\u309D-\\u309F\\u30A1-\\u30FA\\u30FC-\\u30FF\\u4E00-\\u9FD5\\uAC00-\\uD7A3\\uA960-\\uA97C\\uD7B0-\\uD7C6]/g,b=o=>o.length-o.replace(/--/g,"##").replace(G,"").length;var C=(o,u)=>{for(let e=0;e<o.length;e++){let t=o[e];for(let r of t.groups)if(r.nodes.find(A=>A===u))return e}return-1};var F=(o,u)=>{let e=C(o,u),t=new Set([u]);for(let r=e+1;r<o.length;r++){let A=o[r];for(let n of A.groups)if(t.has(n.parentId))for(let s of n.nodes)t.add(s)}return t.delete(u),Array.from(t)};var v=(o,u)=>F(o,u).length;var x=o=>{var e;return((e=o.match(/^#{1,6} .*/gm))!=null?e:[]).map(t=>t.replace(/^#{1,6} /,""))};var _={"document/update-node-content":{content:!0},"document/format-headings":{content:!0},"document/add-node":{createOrDelete:!0},"document/delete-node":{createOrDelete:!0},"document/merge-node":{createOrDelete:!0},"document/file/load-from-disk":{createOrDelete:!0},"document/extract-node":{createOrDelete:!0},"document/split-node":{createOrDelete:!0},"document/drop-node":{dropOrMove:!0},"document/move-node":{dropOrMove:!0},"document/sort-direct-child-nodes":{dropOrMove:!0},"document/history/select-next-snapshot":{changeHistory:!0},"document/history/select-previous-snapshot":{changeHistory:!0},"document/history/select-snapshot":{changeHistory:!0},"document/paste-node":{clipboard:!0},"document/cut-node":{clipboard:!0}},Q=new Map(Object.entries(_));var d=new Set(["document/history/select-next-snapshot","document/history/select-previous-snapshot","document/history/select-snapshot","document/file/load-from-disk","document/merge-node","document/split-node","document/delete-node","document/extract-node","document/cut-node"]);var D=new Set(["document/drop-node","document/move-node","document/add-node","document/paste-node","document/sort-direct-child-nodes"]);var w=()=>({headings:{},content:{},"line-count":{},"character-count":{},"word-count":{},"headings-word-count":{},"direct-children-count":{},"total-children-count":{},depth:{}}),B=class{constructor(u,e){this.isEmpty=!0;this.resetCache=(u,e,t)=>{this.columns=e,this.content=t,!this.isEmpty&&(d.has(u.type)?(this.cache=w(),this.isEmpty=!0):D.has(u.type)?(this.cache.depth={},this.cache["direct-children-count"]={},this.cache["total-children-count"]={}):u.type==="document/update-node-content"?(delete this.cache.headings[u.payload.nodeId],delete this.cache.content[u.payload.nodeId],delete this.cache["line-count"][u.payload.nodeId],delete this.cache["character-count"][u.payload.nodeId],delete this.cache["word-count"][u.payload.nodeId],delete this.cache["headings-word-count"][u.payload.nodeId]):u.type==="document/format-headings"&&(this.cache.headings={},this.cache.content={},this.cache["line-count"]={},this.cache["character-count"]={},this.cache["word-count"]={},this.cache["headings-word-count"]={}))};this.columns=u,this.content=e,this.cache=w()}cacheResult(u,e,t){this.isEmpty&&(this.isEmpty=!1),this.cache[e][u]=t}getProperty(u,e){var r,A,n,s;if(this.cache[e][u]!==void 0)return this.cache[e][u];let t;switch(e){case"direct-children-count":t=S(this.columns,u);break;case"total-children-count":t=v(this.columns,u);break;case"line-count":t=R((r=this.content[u])==null?void 0:r.content);break;case"word-count":t=y((A=this.content[u])==null?void 0:A.content);break;case"character-count":t=b((n=this.content[u])==null?void 0:n.content);break;case"depth":t=C(this.columns,u)+1;break;case"headings":t=x((s=this.content[u])==null?void 0:s.content).join(" ").toLowerCase();break;case"headings-word-count":t=y(this.getProperty(u,"headings"));break;default:throw new Error(`Unsupported property: ${e}`)}return this.cacheResult(u,e,t),t}};var f=(o,u)=>{for(let e of o)for(let t of e.groups)for(let r of t.nodes)if(r===u)return t};var T=(o,u)=>{for(let e=0;e<o.length;e++){let t=o[e];for(let r of t.groups)for(let A of r.nodes)if(A===u)return[e,r.parentId]}return null};var g=(o,u)=>{let e=[],t=T(o,u);if(!t)return e;let r=t[1],A=t[0];for(let n=A-1;n>=0&&r;n--){e.push(r);let s;for(let c of o[n].groups){for(let i of c.nodes)if(i===r){s=c.parentId;break}if(s)break}r=s}return e};var O=()=>({self:{},"direct-parent":{},"any-parent":{},"direct-children":{},"any-children":{},"self-or-any-parent":{},"self-or-direct-parent":{},"self-or-any-children":{},"self-or-direct-children":{}}),m=class{constructor(u){this.isEmpty=!0;this.resetCache=(u,e)=>{this.columns=e,!this.isEmpty&&(d.has(u.type)||D.has(u.type))&&(this.cache=O(),this.isEmpty=!0)};this.columns=u,this.cache=O()}cacheResult(u,e,t){this.isEmpty&&(this.isEmpty=!1),this.cache[e][u]=t}getTargetNodes(u,e){if(this.cache[u][e]!==void 0)return this.cache[u][e];let t;switch(u){case"self":t=[e];break;case"direct-parent":{let r=f(this.columns,e);t=r?[r.parentId]:[];break}case"self-or-direct-parent":{let r=f(this.columns,e);t=r?[r.parentId,e]:[e];break}case"any-parent":{t=g(this.columns,e);break}case"self-or-any-parent":{t=[...g(this.columns,e),e];break}case"direct-children":{let r=l(this.columns,e);t=r?r.nodes:[];break}case"self-or-direct-children":{let r=l(this.columns,e);t=r?[e,...r.nodes]:[e];break}case"any-children":{t=F(this.columns,e);break}case"self-or-any-children":{t=[e,...F(this.columns,e)];break}}return this.cacheResult(e,u,t),t}};var P=new Set(["equals","not-equals","empty","not-empty"]);var k=(o,u,e)=>{switch(u){case"equals":return o===e;case"not-equals":return o!==e;case"empty":return!o;case"not-empty":return!!o;case"contains":return o.includes(e);case"not-contains":return!o.includes(e);case"starts-with":return o.startsWith(e);case"not-starts-with":return!o.startsWith(e);case"ends-with":return o.endsWith(e);case"not-ends-with":return!o.endsWith(e);case"matches-regex":return new RegExp(e).test(o);case"not-matches-regex":return!new RegExp(e).test(o);default:return!1}};var L=(o,u,e,t)=>{switch(u){case"equals":return o===e;case"not-equals":return o!==e;case"empty":return o===0;case"not-empty":return o!==0;case"greater-than":return o>e;case"less-than":return o<e;case"between":return t!==void 0&&o>=e&&o<=t;case"not-between":return t!==void 0&&(o<e||o>t);default:return!1}};var M=(o,u,e,t,r)=>{var n,s;if(!u.enabled)return!1;let A=t.getTargetNodes(u.scope,o);for(let c of A){let i=(s=(n=e[c])==null?void 0:n.content)!=null?s:"";if("value"in u){let p=!1;if(u.property==="content"||u.property==="headings"){let a=u.property==="content"?i.toLowerCase():r.getProperty(o,"headings");p=k(a,u.operator,u.value.toLowerCase())}else{let a=r.getProperty(c,u.property);if(a===null)throw new Error("Value is null:"+u.property+" - "+c);p=L(a,u.operator,u.value,u.valueB)}if(p)return!0}}return!1};var U=(o,u,e,t)=>{let r={nodeStyles:new Map,allMatches:new Map},A=[...u].sort((n,s)=>n.global&&!s.global?1:n.priority-s.priority);for(let n of o.columns)for(let s of n.groups)for(let c of s.nodes)for(let i of A){if(!i.enabled||typeof i.condition.value=="string"&&i.condition.value.length===0&&!P.has(i.condition.operator))continue;if(M(c,i.condition,o.content,t,e)){r.nodeStyles.has(c)||r.nodeStyles.set(c,i.style);let a=r.allMatches.get(i.id);a||(a=[],r.allMatches.set(i.id,a)),a.push(c)}}return r};var E=class{constructor(){this.processStyleRules=(u,e,t)=>(!this.propertyResolver||!this.targetResolver?this.initialize(u):t&&this.resetResolversCache(u,t),U(u,e,this.propertyResolver,this.targetResolver));this.resetResolversCache=(u,e)=>{this.targetResolver.resetCache(e,u.columns),this.propertyResolver.resetCache(e,u.columns,u.content)};this.initialize=u=>{this.targetResolver=new m(u.columns),this.propertyResolver=new B(u.columns,u.content)}}};var h={};self.onmessage=o=>{let u=o.data,{id:e,payload:t}=u,r=null;switch(t.type){case"destroy":{delete h[t.payload.viewId];break}case"process-rules":{h[t.payload.viewId]||(h[t.payload.viewId]=new E),r=h[t.payload.viewId].processStyleRules(t.payload.document,t.payload.rules,t.payload.action);break}default:throw new Error(`Unhandled event type: ${t.type}`)}self.postMessage({id:e,payload:r})};\n');
-}
-
-// src/helpers/worker-promise.ts
-var WorkerPromise = class {
-  constructor(worker) {
-    this.id = 0;
-    this.resolvers = {};
-    this.run = (payload, shared) => {
-      return new Promise((resolve) => {
-        if (this.id === 1e3)
-          this.id = 0;
-        const id2 = this.id++;
-        this.resolvers[id2] = resolve;
-        if (shared) {
-          this.worker.postMessage({ id: id2, payload }, [shared]);
-        } else
-          this.worker.postMessage({ id: id2, payload });
-      });
-    };
-    this.terminate = () => {
-      this.worker.terminate();
-    };
-    this.onMessage = (message) => {
-      const id2 = message.data.id;
-      const resolver = this.resolvers[id2];
-      if (resolver) {
-        resolver(message.data.payload);
-        delete this.resolvers[id2];
-      }
-    };
-    this.worker = worker;
-    this.worker.addEventListener("message", this.onMessage);
-  }
-};
-
-// src/obsidian/status-bar/helpers/status-bar.worker.ts
-function Worker4() {
-  return inlineWorker('var i=(e,t="")=>({id:e,content:t.trim(),children:[]}),p=(e,t)=>{var r;let o={};for(let c of e)for(let s of c.groups)for(let d of s.nodes){let l=i(d,(r=t[d])==null?void 0:r.content),u=o[s.parentId];u||(u=i(s.parentId),o[s.parentId]=u),u.children.push(l),o[d]=l}let n=[];if(e[0])for(let c of e[0].groups)for(let s of c.nodes){let d=o[s];if(d)n.push(d);else throw new Error(`could not find node ${s}`)}return n};var a=(e,t=[])=>{for(let o of e)t.push(o),o.children.length>0&&a(o.children,t);return t},m=e=>e.reduce((t,o)=>t+o.content.length,0),f=e=>{let t=p(e.document.columns,e.document.content),o=a(t),n=m(o);if(n===0)return 0;let r=o.findIndex(d=>d.id===e.activeNode);if(r===-1)return 0;let c=o.slice(0,r+1),s=m(c);return Math.round(s/n*100)};var g=(e,t)=>{for(let o=0;o<e.length;o++){let n=e[o];for(let r of n.groups)if(r.nodes.find(c=>c===t))return o}return-1};var h=(e,t)=>{let o=g(e,t),n=new Set([t]);for(let r=o+1;r<e.length;r++){let c=e[r];for(let s of c.groups)if(n.has(s.parentId))for(let d of s.nodes)n.add(d)}return n.delete(t),Array.from(n)};var C=(e,t)=>h(e,t).length;self.onmessage=e=>{let t=e.data.payload,o=f(t),r={totalChildCount:C(t.document.columns,t.activeNode),progress:o};self.postMessage({id:e.data.id,payload:r})};\n');
-}
-
-// src/workers/worker-instances.ts
-var minimapWorker = new WorkerPromise(new Worker2());
-var rulesWorker = new WorkerPromise(new Worker3());
-var statusBarWorker = new WorkerPromise(new Worker4());
-
-// src/stores/minimap/subscriptions/effects/initialize-minimap-worker.ts
-var initializeMinimapWorker = async (view) => {
-  const canvasContainer = view.getMinimapDom().canvasContainer.parentElement;
-  const canvas_height_cpx = dpx_to_cpx(
-    canvasContainer.getBoundingClientRect().height
-  );
-  await minimapWorker.run(
-    {
-      type: "worker/initialize",
-      payload: {
-        canvas: view.getMinimapDom().offscreen,
-        canvasId: view.getMinimapStore().getValue().canvasId,
-        theme: minimapTheme.current,
-        canvas_height_cpx
-      }
-    },
-    view.getMinimapDom().offscreen
-  );
-};
-
-// src/stores/minimap/subscriptions/actions/set-minimap-active-node.ts
-var setMinimapActiveNode = (view) => {
-  view.getMinimapStore().dispatch({
-    type: "minimap/set-active-node",
-    payload: {
-      id: view.viewStore.getValue().document.activeNode
-    }
-  });
-};
-
-// src/stores/minimap/subscriptions/effects/draw-document.ts
-var drawDocument = async (view) => {
-  const minimapStore = view.getMinimapStore();
-  const state2 = minimapStore.getValue();
-  const lineageDocument = view.documentStore.getValue().document;
-  const canvasId = state2.canvasId;
-  const activeCardId = state2.activeCardId;
-  const payload = await minimapWorker.run({
-    type: "minimap/set/document",
-    payload: {
-      document: lineageDocument,
-      canvasId,
-      activeNodeId: activeCardId
-    }
-  });
-  invariant(payload);
-  if ("cardRanges" in payload) {
-    minimapStore.dispatch({
-      type: "minimap/set-card-ranges",
-      payload: {
-        ranges: payload.cardRanges,
-        height_cpx: payload.totalDrawnHeight_cpx
-      }
-    });
-  }
-};
-
-// src/stores/minimap/subscriptions/actions/set-client-height.ts
-var getActiveView = async (view) => {
-  for (let i = 0; i < 10; i++) {
-    const activeView = view.plugin.app.workspace.getActiveViewOfType(LineageView);
-    if (activeView) {
-      return activeView;
-    } else {
-      await delay(500);
-    }
-  }
-};
-var setClientHeight = async (view) => {
-  const activeView = await getActiveView(view);
-  if (!activeView)
-    return;
-  const minimapContainer = activeView.getMinimapDom().scrollIndicator.parentElement;
-  invariant(minimapContainer);
-  const containerHeight = minimapContainer.clientHeight;
-  view.getMinimapStore().dispatch({
-    type: "minimap/set-container-height",
-    payload: { height_cpx: dpx_to_cpx(containerHeight) }
-  });
-};
-
-// src/stores/minimap/subscriptions/on-minimap-mount.ts
-var onMinimapMount = async (view) => {
-  const minimapStore = view.minimapStore;
-  invariant(minimapStore);
-  refreshMinimapTheme();
-  setMinimapDom(view);
-  initializeMinimapWorker(view);
-  setMinimapActiveNode(view);
-  setClientHeight(view);
-  await drawDocument(view);
-};
-
-// src/stores/minimap/subscriptions/on-minimap-state-update.ts
-var onMinimapStateUpdate = (view, action, state2, localState) => {
-  const minimapStore = view.minimapStore;
-  invariant(minimapStore);
-  if (action.type === "minimap/set-active-node" || action.type === "minimap/set-container-height" || action.type === "minimap/mouse-wheel-scroll" || action.type === "minimap/set-card-ranges") {
-    const scrollPosition = state2.scrollbar.scrollPosition_cpx;
-    if (scrollPosition !== localState.previousScrollPosition) {
-      localState.previousScrollPosition = scrollPosition;
-      view.minimapEffects.updateVisibleRange(view);
-    }
-  }
-};
-
-// src/stores/minimap/subscriptions/minimap-subscriptions.ts
-var minimapSubscriptions = (view) => {
-  const localState = {
-    previousScrollPosition: 0
-  };
-  const unsub = view.minimapStore.subscribe(
-    (viewState, action, initialRun) => {
-      if (initialRun) {
-        onMinimapMount(view);
-      } else if (action) {
-        onMinimapStateUpdate(view, action, viewState, localState);
-      }
-    }
-  );
-  return () => {
-    unsub();
-    minimapWorker.run({
-      type: "worker/destroy",
-      payload: { canvasId: view.minimapStore.getValue().canvasId }
-    });
-    view.minimapStore = null;
-  };
-};
-
-// src/stores/minimap/derived/scrollbar-stores.ts
-var calculateThumbHeightDpx = (state2) => {
-  const isScrollIndicatorHidden = state2.totalDrawnHeight_cpx <= state2.containerHeight_cpx;
-  if (isScrollIndicatorHidden)
-    return 0;
-  const indicatorHeight_cpx = state2.containerHeight_cpx / state2.totalDrawnHeight_cpx * state2.containerHeight_cpx;
-  return cpx_to_dpx(indicatorHeight_cpx);
-};
-var ScrollThumbHeightStore = (view) => {
-  return derived2(view.getMinimapStore(), (state2) => {
-    return calculateThumbHeightDpx(state2.scrollbar);
-  });
-};
-var ScrollThumbPositionStore = (view) => {
-  return derived2(view.getMinimapStore(), (_state) => {
-    const state2 = _state.scrollbar;
-    const indicatorHeight_dpx = calculateThumbHeightDpx(state2);
-    if (indicatorHeight_dpx === 0)
-      return 0;
-    const maxScroll_cpx = state2.totalDrawnHeight_cpx - state2.containerHeight_cpx;
-    const scrollPercent = state2.scrollPosition_cpx / maxScroll_cpx;
-    const containerHeight_dpx = cpx_to_dpx(state2.containerHeight_cpx);
-    return scrollPercent * (containerHeight_dpx - indicatorHeight_dpx);
-  });
-};
-var MinimapScrollOffsetStore = (view) => derived2(view.getMinimapStore(), (state2) => {
-  const offset = cpx_to_dpx(state2.scrollbar.scrollPosition_cpx);
-  return offset > 0 ? -1 * offset : offset;
-});
-
-// src/view/components/container/minimap/minimap.svelte
-function add_css37(target) {
-  append_styles(target, "svelte-lp1si7", ":root{--scroll-indicator-color:rgba(255, 255, 255, 0.2)}.minimap-container.svelte-lp1si7{position:relative;height:100%;width:184px;padding:4px;background:var(--background-primary);overflow:hidden;flex:0 0 auto}canvas.svelte-lp1si7{width:176px;margin-right:4px}.canvas-container.svelte-lp1si7{transition:transform 0.1s ease-out;width:176px}.scroll-indicator.svelte-lp1si7{position:absolute;right:0;top:0;width:4px;background:var(--color-base-50);border-radius:2px;transition:transform 0.1s ease-out}");
-}
-function create_fragment99(ctx) {
-  let div2;
-  let div0;
-  let indicators;
-  let t0;
-  let canvas;
-  let div0_style_value;
-  let t1;
-  let div1;
-  let div1_style_value;
-  let current;
-  let mounted;
-  let dispose;
-  indicators = new indicators_default({});
-  return {
-    c() {
-      div2 = element("div");
-      div0 = element("div");
-      create_component(indicators.$$.fragment);
-      t0 = space();
-      canvas = element("canvas");
-      t1 = space();
-      div1 = element("div");
-      attr(canvas, "id", "minimap");
-      attr(canvas, "class", "svelte-lp1si7");
-      attr(div0, "class", "canvas-container svelte-lp1si7");
-      attr(div0, "style", div0_style_value = `transform: translateY(${/*$containerOffset*/
-      ctx[0]}px)`);
-      attr(div1, "class", "scroll-indicator svelte-lp1si7");
-      attr(div1, "id", "scrollIndicator");
-      attr(div1, "style", div1_style_value = `height: ${/*$thumbHeight*/
-      ctx[1]}px; transform: translateY(${/*$thumbPosition*/
-      ctx[2]}px)`);
-      attr(div2, "class", "minimap-container svelte-lp1si7");
-    },
-    m(target, anchor) {
-      insert(target, div2, anchor);
-      append(div2, div0);
-      mount_component(indicators, div0, null);
-      append(div0, t0);
-      append(div0, canvas);
-      append(div2, t1);
-      append(div2, div1);
-      current = true;
-      if (!mounted) {
-        dispose = [
-          listen(
-            div0,
-            "click",
-            /*onClick*/
-            ctx[3]
-          ),
-          listen(
-            div0,
-            "mousemove",
-            /*onMousemove*/
-            ctx[5]
-          ),
-          listen(
-            div2,
-            "wheel",
-            /*onWheel*/
-            ctx[4]
-          )
-        ];
-        mounted = true;
-      }
-    },
-    p(ctx2, [dirty]) {
-      if (!current || dirty & /*$containerOffset*/
-      1 && div0_style_value !== (div0_style_value = `transform: translateY(${/*$containerOffset*/
-      ctx2[0]}px)`)) {
-        attr(div0, "style", div0_style_value);
-      }
-      if (!current || dirty & /*$thumbHeight, $thumbPosition*/
-      6 && div1_style_value !== (div1_style_value = `height: ${/*$thumbHeight*/
-      ctx2[1]}px; transform: translateY(${/*$thumbPosition*/
-      ctx2[2]}px)`)) {
-        attr(div1, "style", div1_style_value);
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(indicators.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(indicators.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(div2);
-      }
-      destroy_component(indicators);
-      mounted = false;
-      run_all(dispose);
-    }
-  };
-}
-function instance97($$self, $$props, $$invalidate) {
-  let $containerOffset;
-  let $thumbHeight;
-  let $thumbPosition;
-  const view = getView();
-  view.minimapStore = new Store(defaultMinimapState(), minimapReducer, this.onViewStoreError);
-  const onClick = (e) => onCanvasClick(e, view);
-  const onWheel = (e) => onCanvasWheel(e, view);
-  const onMousemove = createOnCanvasMousemove(view);
-  onMount(() => {
-    let unsub = null;
-    setTimeout(
-      () => {
-        unsub = minimapSubscriptions(view);
-      },
-      300
-    );
-    return () => {
-      if (unsub)
-        unsub();
-    };
-  });
-  const thumbHeight = ScrollThumbHeightStore(view);
-  component_subscribe($$self, thumbHeight, (value) => $$invalidate(1, $thumbHeight = value));
-  const thumbPosition = ScrollThumbPositionStore(view);
-  component_subscribe($$self, thumbPosition, (value) => $$invalidate(2, $thumbPosition = value));
-  const containerOffset = MinimapScrollOffsetStore(view);
-  component_subscribe($$self, containerOffset, (value) => $$invalidate(0, $containerOffset = value));
-  return [
-    $containerOffset,
-    $thumbHeight,
-    $thumbPosition,
-    onClick,
-    onWheel,
-    onMousemove,
-    thumbHeight,
-    thumbPosition,
-    containerOffset
-  ];
-}
-var Minimap = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance97, create_fragment99, safe_not_equal, {}, add_css37);
-  }
-};
-var minimap_default = Minimap;
-
-// src/view/components/container/right-sidebar/right-sidebar.svelte
-function add_css38(target) {
-  append_styles(target, "svelte-wtyjlq", ".lineage-right-sidebar.svelte-wtyjlq{--node-width:calc(var(--sidebar-width) - 40px);flex:0 0 auto;width:var(--animated-sidebar-width);position:relative;overflow:hidden;transition:width 0.3s ease}");
-}
-function create_if_block23(ctx) {
-  let minimap;
-  let current;
-  minimap = new minimap_default({});
-  return {
-    c() {
-      create_component(minimap.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(minimap, target, anchor);
-      current = true;
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(minimap.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(minimap.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(minimap, detaching);
-    }
-  };
-}
-function create_fragment100(ctx) {
-  let div;
-  let div_class_value;
-  let div_style_value;
-  let current;
-  let if_block = (
-    /*showMinimap*/
-    ctx[2] && create_if_block23(ctx)
-  );
-  return {
-    c() {
-      div = element("div");
-      if (if_block)
-        if_block.c();
-      attr(div, "class", div_class_value = null_to_empty("lineage-right-sidebar") + " svelte-wtyjlq");
-      attr(div, "style", div_style_value = "--animated-sidebar-width: " + /*animatedSidebarWidth*/
-      ctx[0] + "px; --sidebar-width: " + /*sidebarWidth*/
-      ctx[1] + "px; }");
-    },
-    m(target, anchor) {
-      insert(target, div, anchor);
-      if (if_block)
-        if_block.m(div, null);
-      current = true;
-    },
-    p(ctx2, [dirty]) {
-      if (
-        /*showMinimap*/
-        ctx2[2]
-      ) {
-        if (if_block) {
-          if (dirty & /*showMinimap*/
-          4) {
-            transition_in(if_block, 1);
-          }
-        } else {
-          if_block = create_if_block23(ctx2);
-          if_block.c();
-          transition_in(if_block, 1);
-          if_block.m(div, null);
-        }
-      } else if (if_block) {
-        group_outros();
-        transition_out(if_block, 1, 1, () => {
-          if_block = null;
-        });
-        check_outros();
-      }
-      if (!current || dirty & /*animatedSidebarWidth, sidebarWidth*/
-      3 && div_style_value !== (div_style_value = "--animated-sidebar-width: " + /*animatedSidebarWidth*/
-      ctx2[0] + "px; --sidebar-width: " + /*sidebarWidth*/
-      ctx2[1] + "px; }")) {
-        attr(div, "style", div_style_value);
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(if_block);
-      current = true;
-    },
-    o(local) {
-      transition_out(if_block);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(div);
-      }
-      if (if_block)
-        if_block.d();
-    }
-  };
-}
-var MIN_WIDTH = 184;
-function instance98($$self, $$props, $$invalidate) {
-  let $showSidebarStore;
-  let animatedSidebarWidth = 0;
-  let sidebarWidth = MIN_WIDTH;
-  let showMinimap = false;
-  let showMinimapTimeout = null;
-  const view = getView();
-  const showSidebarStore = showMinimapStore(view);
-  component_subscribe($$self, showSidebarStore, (value) => $$invalidate(5, $showSidebarStore = value));
-  const toggleMinimap = (on) => {
-    if (on) {
-      $$invalidate(2, showMinimap = true);
-      $$invalidate(4, showMinimapTimeout = setTimeout(
-        () => {
-          view.contentEl.addClass("lineage-view__content-el--minimap-on");
-        },
-        150
-      ));
-    } else {
-      setTimeout(
-        () => {
-          view.contentEl.removeClass("lineage-view__content-el--minimap-on");
-        },
-        150
-      );
-      $$invalidate(4, showMinimapTimeout = setTimeout(
-        () => {
-          $$invalidate(2, showMinimap = false);
-        },
-        400
-      ));
-    }
-  };
-  $$self.$$.update = () => {
-    if ($$self.$$.dirty & /*showMinimapTimeout, $showSidebarStore*/
-    48) {
-      $: {
-        if (showMinimapTimeout)
-          clearTimeout(showMinimapTimeout);
-        if ($showSidebarStore) {
-          $$invalidate(0, animatedSidebarWidth = MIN_WIDTH);
-          $$invalidate(1, sidebarWidth = MIN_WIDTH);
-          toggleMinimap(true);
-        } else {
-          $$invalidate(0, animatedSidebarWidth = 0);
-          toggleMinimap(false);
-        }
-      }
-    }
-  };
-  return [
-    animatedSidebarWidth,
-    sidebarWidth,
-    showMinimap,
-    showSidebarStore,
-    showMinimapTimeout,
-    $showSidebarStore
-  ];
-}
-var Right_sidebar = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance98, create_fragment100, safe_not_equal, {}, add_css38);
-  }
-};
-var right_sidebar_default = Right_sidebar;
-
-// src/view/actions/click-and-drag/click-and-drag.ts
-var clickAndDrag = (element2, view) => {
-  let pressed = false;
-  let initializedValues = false;
-  let container_startX = 0;
-  let container_scrollLeft = 0;
-  let container_rectLeft = 0;
-  let zoomLevel = 1;
-  const columns_startY = [];
-  const columns_scrollTop = [];
-  const columns_rectTop = [];
-  let columns = [];
-  const onMouseMove = (e) => {
-    if (!pressed || e.buttons !== 1)
-      return;
-    if (!initializedValues) {
-      const rect = view.container.getBoundingClientRect();
-      container_rectLeft = rect.left;
-      container_startX = e.clientX - container_rectLeft;
-      container_scrollLeft = view.container.scrollLeft;
-      columns = Array.from(view.container.querySelectorAll(".column"));
-      for (let i = 0; i < columns.length; i++) {
-        const column = columns[i];
-        const rect2 = column.getBoundingClientRect();
-        columns_scrollTop[i] = column.scrollTop;
-        columns_startY[i] = e.clientY - rect2.top;
-        columns_rectTop[i] = rect2.top;
-      }
-      zoomLevel = view.plugin.settings.getValue().view.zoomLevel;
-      initializedValues = true;
-    }
-    const _columns_rectTop = Array.from(columns_rectTop);
-    const _columns_scrollTop = Array.from(columns_scrollTop);
-    const _columns_startY = Array.from(columns_startY);
-    requestAnimationFrame(() => {
-      const dx = e.clientX - container_rectLeft - container_startX;
-      view.container.scrollLeft = container_scrollLeft - dx;
-      for (let i = 0; i < columns.length; i++) {
-        const dy = e.clientY - _columns_rectTop[i] - _columns_startY[i];
-        const column = columns[i];
-        column.scrollTop = _columns_scrollTop[i] - dy / zoomLevel;
-      }
-    });
-  };
-  const onKeyDown = (e) => {
-    if (e.key === " " && !pressed) {
-      const enabled = !isEditing(view) && e.target.tagName !== "INPUT";
-      if (enabled) {
-        pressed = true;
-        view.container.style.cursor = "grab";
-        e.preventDefault();
-      }
-    }
-  };
-  const onKeyUp = (e) => {
-    if (e.key === " " && pressed) {
-      pressed = false;
-      initializedValues = false;
-      setTimeout(() => {
-        view.container.style.cursor = "initial";
-      }, 50);
-    }
-  };
-  const onMouseDown = (e) => {
-    if (pressed) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  };
-  const onMouseUp = (e) => {
-    if (pressed) {
-      initializedValues = false;
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  };
-  const hookEvents = () => {
-    element2.addEventListener("mousemove", onMouseMove);
-    element2.addEventListener("keydown", onKeyDown);
-    element2.addEventListener("keyup", onKeyUp);
-    element2.addEventListener("mouseup", onMouseUp);
-    element2.addEventListener("mousedown", onMouseDown);
-  };
-  const unhookEvents = () => {
-    element2.removeEventListener("mousemove", onMouseMove);
-    element2.removeEventListener("keydown", onKeyDown);
-    element2.removeEventListener("keyup", onKeyUp);
-    element2.removeEventListener("mouseup", onMouseUp);
-    element2.removeEventListener("mousedown", onMouseDown);
-  };
-  hookEvents();
-  return {
-    destroy: () => {
-      unhookEvents();
-    }
-  };
-};
-
-// src/view/components/container/left-sidebar/components/tab-header/components/clickable-icon.svelte
-function add_css39(target) {
-  append_styles(target, "svelte-1scmxe1", ".lineage-view .clickable-icon.svelte-1scmxe1{cursor:pointer}.theme-dark{& .lineage-view .sidebar-tabs-header .clickable-icon {\n            color: var(--color-base-60);\n        };& .lineage-view .sidebar-tabs-header .clickable-icon:active {\n            color: var(--icon-color-active);\n        }}.theme-light{& .lineage-view .sidebar-tabs-header .clickable-icon {\n            color: var(--color-base-10);\n        };& .lineage-view .sidebar-tabs-header .clickable-icon:active {\n            color: var(--color-base-10);\n        }}.clickable-icon--active.svelte-1scmxe1{color:var(--icon-color-active);background-color:rgba(0, 0, 0, 0.3);background-blend-mode:multiply}");
-}
-function create_fragment101(ctx) {
-  let button;
-  let button_class_value;
-  let current;
-  let mounted;
-  let dispose;
-  const default_slot_template = (
-    /*#slots*/
-    ctx[4].default
-  );
-  const default_slot = create_slot(
-    default_slot_template,
-    ctx,
-    /*$$scope*/
-    ctx[3],
-    null
-  );
-  return {
-    c() {
-      button = element("button");
-      if (default_slot)
-        default_slot.c();
-      attr(
-        button,
-        "aria-label",
-        /*label*/
-        ctx[1]
-      );
-      attr(button, "class", button_class_value = null_to_empty("clickable-icon nav-action-button " + /*isActive*/
-      (ctx[2] ? "clickable-icon--active " : "")) + " svelte-1scmxe1");
-      set_style(button, "position", "relative");
-    },
-    m(target, anchor) {
-      insert(target, button, anchor);
-      if (default_slot) {
-        default_slot.m(button, null);
-      }
-      current = true;
-      if (!mounted) {
-        dispose = listen(button, "click", function() {
-          if (is_function(
-            /*onClick*/
-            ctx[0]
-          ))
-            ctx[0].apply(this, arguments);
-        });
-        mounted = true;
-      }
-    },
-    p(new_ctx, [dirty]) {
-      ctx = new_ctx;
-      if (default_slot) {
-        if (default_slot.p && (!current || dirty & /*$$scope*/
-        8)) {
-          update_slot_base(
-            default_slot,
-            default_slot_template,
-            ctx,
-            /*$$scope*/
-            ctx[3],
-            !current ? get_all_dirty_from_scope(
-              /*$$scope*/
-              ctx[3]
-            ) : get_slot_changes(
-              default_slot_template,
-              /*$$scope*/
-              ctx[3],
-              dirty,
-              null
-            ),
-            null
-          );
-        }
-      }
-      if (!current || dirty & /*label*/
-      2) {
-        attr(
-          button,
-          "aria-label",
-          /*label*/
-          ctx[1]
-        );
-      }
-      if (!current || dirty & /*isActive*/
-      4 && button_class_value !== (button_class_value = null_to_empty("clickable-icon nav-action-button " + /*isActive*/
-      (ctx[2] ? "clickable-icon--active " : "")) + " svelte-1scmxe1")) {
-        attr(button, "class", button_class_value);
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(default_slot, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(default_slot, local);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(button);
-      }
-      if (default_slot)
-        default_slot.d(detaching);
-      mounted = false;
-      dispose();
-    }
-  };
-}
-function instance99($$self, $$props, $$invalidate) {
-  let { $$slots: slots = {}, $$scope } = $$props;
-  let { onClick } = $$props;
-  let { label } = $$props;
-  let { isActive = false } = $$props;
-  $$self.$$set = ($$props2) => {
-    if ("onClick" in $$props2)
-      $$invalidate(0, onClick = $$props2.onClick);
-    if ("label" in $$props2)
-      $$invalidate(1, label = $$props2.label);
-    if ("isActive" in $$props2)
-      $$invalidate(2, isActive = $$props2.isActive);
-    if ("$$scope" in $$props2)
-      $$invalidate(3, $$scope = $$props2.$$scope);
-  };
-  return [onClick, label, isActive, $$scope, slots];
-}
-var Clickable_icon = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance99, create_fragment101, safe_not_equal, { onClick: 0, label: 1, isActive: 2 }, add_css39);
-  }
-};
-var clickable_icon_default = Clickable_icon;
-
-// src/view/components/container/left-sidebar/components/tab-header/tab-header.svelte
-function add_css40(target) {
-  append_styles(target, "svelte-rqh5hd", ".sidebar-tabs-header.svelte-rqh5hd{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;align-self:center;justify-self:center;box-sizing:border-box;height:auto}.tab-header-buttons.svelte-rqh5hd{display:flex;align-items:center;justify-content:center;gap:5px}");
-}
-function create_default_slot_15(ctx) {
-  let pin;
-  let current;
-  pin = new pin_default({ props: { class: "svg-icon" } });
-  return {
-    c() {
-      create_component(pin.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(pin, target, anchor);
-      current = true;
-    },
-    p: noop,
-    i(local) {
-      if (current)
-        return;
-      transition_in(pin.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(pin.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(pin, detaching);
-    }
-  };
-}
-function create_default_slot64(ctx) {
-  let clock;
-  let current;
-  clock = new clock_default({ props: { class: "svg-icon" } });
-  return {
-    c() {
-      create_component(clock.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(clock, target, anchor);
-      current = true;
-    },
-    p: noop,
-    i(local) {
-      if (current)
-        return;
-      transition_in(clock.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(clock.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(clock, detaching);
-    }
-  };
-}
-function create_fragment102(ctx) {
-  let div1;
-  let div0;
-  let clickableicon0;
-  let t;
-  let clickableicon1;
-  let current;
-  clickableicon0 = new clickable_icon_default({
-    props: {
-      isActive: (
-        /*$activeTab*/
-        ctx[0] === "pinned-cards"
-      ),
-      label: lang.sidebar_tab_pinned_nodes,
-      onClick: (
-        /*func*/
-        ctx[3]
-      ),
-      $$slots: { default: [create_default_slot_15] },
-      $$scope: { ctx }
-    }
-  });
-  clickableicon1 = new clickable_icon_default({
-    props: {
-      isActive: (
-        /*$activeTab*/
-        ctx[0] === "recent-cards"
-      ),
-      label: lang.sidebar_tab_recent_nodes,
-      onClick: (
-        /*func_1*/
-        ctx[4]
-      ),
-      $$slots: { default: [create_default_slot64] },
-      $$scope: { ctx }
-    }
-  });
-  return {
-    c() {
-      div1 = element("div");
-      div0 = element("div");
-      create_component(clickableicon0.$$.fragment);
-      t = space();
-      create_component(clickableicon1.$$.fragment);
-      attr(div0, "class", "tab-header-buttons svelte-rqh5hd");
-      attr(div1, "class", "sidebar-tabs-header svelte-rqh5hd");
-    },
-    m(target, anchor) {
-      insert(target, div1, anchor);
-      append(div1, div0);
-      mount_component(clickableicon0, div0, null);
-      append(div0, t);
-      mount_component(clickableicon1, div0, null);
-      current = true;
-    },
-    p(ctx2, [dirty]) {
-      const clickableicon0_changes = {};
-      if (dirty & /*$activeTab*/
-      1)
-        clickableicon0_changes.isActive = /*$activeTab*/
-        ctx2[0] === "pinned-cards";
-      if (dirty & /*$$scope*/
-      64) {
-        clickableicon0_changes.$$scope = { dirty, ctx: ctx2 };
-      }
-      clickableicon0.$set(clickableicon0_changes);
-      const clickableicon1_changes = {};
-      if (dirty & /*$activeTab*/
-      1)
-        clickableicon1_changes.isActive = /*$activeTab*/
-        ctx2[0] === "recent-cards";
-      if (dirty & /*$$scope*/
-      64) {
-        clickableicon1_changes.$$scope = { dirty, ctx: ctx2 };
-      }
-      clickableicon1.$set(clickableicon1_changes);
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(clickableicon0.$$.fragment, local);
-      transition_in(clickableicon1.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(clickableicon0.$$.fragment, local);
-      transition_out(clickableicon1.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(div1);
-      }
-      destroy_component(clickableicon0);
-      destroy_component(clickableicon1);
-    }
-  };
-}
-function instance100($$self, $$props, $$invalidate) {
-  let $activeTab;
-  const view = getView();
-  const activeTab = LeftSidebarActiveTabStore(view);
-  component_subscribe($$self, activeTab, (value) => $$invalidate(0, $activeTab = value));
-  const setActiveTab = (tab) => {
-    view.plugin.settings.dispatch({
-      type: "view/left-sidebar/set-active-tab",
-      payload: { tab }
-    });
-  };
-  const func2 = () => setActiveTab("pinned-cards");
-  const func_1 = () => setActiveTab("recent-cards");
-  return [$activeTab, activeTab, setActiveTab, func2, func_1];
-}
-var Tab_header = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance100, create_fragment102, safe_not_equal, {}, add_css40);
-  }
-};
-var tab_header_default = Tab_header;
-
-// src/stores/view/derived/pinned-cards-sidebar.ts
-var ActivePinnedCardStore = (view) => derived2(view.viewStore, (state2) => state2.pinnedNodes.activeNode);
-
-// src/view/components/container/left-sidebar/components/no-items/no-items.svelte
-function create_fragment103(ctx) {
-  let div;
-  let t_value = (
-    /*variant*/
-    (ctx[0] === "pinned" ? lang.sidebar_no_pinned_nodes : lang.sidebar_no_recent_nodes) + ""
-  );
-  let t;
-  return {
-    c() {
-      div = element("div");
-      t = text(t_value);
-      attr(div, "class", "pane-empty");
-    },
-    m(target, anchor) {
-      insert(target, div, anchor);
-      append(div, t);
-    },
-    p(ctx2, [dirty]) {
-      if (dirty & /*variant*/
-      1 && t_value !== (t_value = /*variant*/
-      (ctx2[0] === "pinned" ? lang.sidebar_no_pinned_nodes : lang.sidebar_no_recent_nodes) + ""))
-        set_data(t, t_value);
-    },
-    i: noop,
-    o: noop,
-    d(detaching) {
-      if (detaching) {
-        detach(div);
-      }
-    }
-  };
-}
-function instance101($$self, $$props, $$invalidate) {
-  let { variant } = $$props;
-  $$self.$$set = ($$props2) => {
-    if ("variant" in $$props2)
-      $$invalidate(0, variant = $$props2.variant);
-  };
-  return [variant];
-}
-var No_items = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance101, create_fragment103, safe_not_equal, { variant: 0 });
-  }
-};
-var no_items_default = No_items;
-
-// src/view/components/container/left-sidebar/components/recent-cards/helpers/scroll-card-into-view.ts
-var scrollCardIntoView = (container, activeNodeId) => {
-  const activeCard = container.querySelector(
-    `#${activeNodeId}`
-  );
-  if (activeCard) {
-    activeCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
-};
-
-// src/view/components/container/left-sidebar/components/pinned-cards/actions/scroll-active-pinned-node.ts
-var scrollActivePinnedNode = (containerRef) => {
-  const view = getView();
-  let timeout = null;
-  const activePinnedCardStore = ActivePinnedCardStore(view);
-  const activePinnedNodeSub = activePinnedCardStore.subscribe(
-    (activeNodeId) => {
-      if (timeout)
-        clearTimeout(timeout);
-      timeout = setTimeout(() => {
-        if (!containerRef)
-          return;
-        if (!activeNodeId)
-          return;
-        scrollCardIntoView(containerRef, activeNodeId);
-      }, 200);
-    }
-  );
-  const pinnedNodesStore = PinnedNodesStore(view);
-  const pinnedNodesSub = pinnedNodesStore.subscribe(() => {
-    if (timeout)
-      clearTimeout(timeout);
-    timeout = setTimeout(() => {
-      if (!containerRef)
-        return;
-      const activeNodeId = view.viewStore.getValue().pinnedNodes.activeNode;
-      if (!activeNodeId)
-        return;
-      scrollCardIntoView(containerRef, activeNodeId);
-    }, 200);
-  });
-  return {
-    destroy: () => {
-      activePinnedNodeSub();
-      pinnedNodesSub();
-    }
-  };
-};
-
-// src/view/components/container/left-sidebar/components/pinned-cards/pinned-cards-sidebar.svelte
-function add_css41(target) {
-  append_styles(target, "svelte-1ymcixr", ".pinned-cards-container.svelte-1ymcixr{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;gap:20px;flex:1 1 auto;padding-bottom:10px;overflow-y:auto}");
-}
-function get_each_context16(ctx, list, i) {
-  const child_ctx = ctx.slice();
-  child_ctx[13] = list[i];
-  return child_ctx;
-}
-function create_else_block11(ctx) {
-  let noitems;
-  let current;
-  noitems = new no_items_default({ props: { variant: "pinned" } });
-  return {
-    c() {
-      create_component(noitems.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(noitems, target, anchor);
-      current = true;
-    },
-    p: noop,
-    i(local) {
-      if (current)
-        return;
-      transition_in(noitems.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(noitems.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(noitems, detaching);
-    }
-  };
-}
-function create_if_block24(ctx) {
-  let each_blocks = [];
-  let each_1_lookup = /* @__PURE__ */ new Map();
-  let each_1_anchor;
-  let current;
-  let each_value = ensure_array_like(
-    /*$pinnedNodesArray*/
-    ctx[0]
-  );
-  const get_key = (ctx2) => (
-    /*node*/
-    ctx2[13]
-  );
-  for (let i = 0; i < each_value.length; i += 1) {
-    let child_ctx = get_each_context16(ctx, each_value, i);
-    let key = get_key(child_ctx);
-    each_1_lookup.set(key, each_blocks[i] = create_each_block16(key, child_ctx));
-  }
-  return {
-    c() {
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        each_blocks[i].c();
-      }
-      each_1_anchor = empty();
-    },
-    m(target, anchor) {
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        if (each_blocks[i]) {
-          each_blocks[i].m(target, anchor);
-        }
-      }
-      insert(target, each_1_anchor, anchor);
-      current = true;
-    },
-    p(ctx2, dirty) {
-      if (dirty & /*$pinnedNodesArray, $activePinnedCard, $editingStateStore, $pendingConfirmation, $idSection, $styleRules*/
-      63) {
-        each_value = ensure_array_like(
-          /*$pinnedNodesArray*/
-          ctx2[0]
-        );
-        group_outros();
-        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value, each_1_lookup, each_1_anchor.parentNode, outro_and_destroy_block, create_each_block16, each_1_anchor, get_each_context16);
-        check_outros();
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      for (let i = 0; i < each_value.length; i += 1) {
-        transition_in(each_blocks[i]);
-      }
-      current = true;
-    },
-    o(local) {
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        transition_out(each_blocks[i]);
-      }
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(each_1_anchor);
-      }
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        each_blocks[i].d(detaching);
-      }
-    }
-  };
-}
-function create_each_block16(key_1, ctx) {
-  let first;
-  let node_1;
-  let current;
-  node_1 = new card_default({
-    props: {
-      node: (
-        /*node*/
-        ctx[13]
-      ),
-      active: (
-        /*$activePinnedCard*/
-        ctx[1] === /*node*/
-        ctx[13] ? "node" /* node */ : "sibling" /* sibling */
-      ),
-      editing: (
-        /*$editingStateStore*/
-        ctx[2].activeNodeId === /*node*/
-        ctx[13] && /*$editingStateStore*/
-        ctx[2].isInSidebar === true
-      ),
-      confirmDisableEdit: (
-        /*$editingStateStore*/
-        ctx[2].activeNodeId === /*node*/
-        ctx[13] && /*$pendingConfirmation*/
-        ctx[3].disableEdit === /*node*/
-        ctx[13] && /*$editingStateStore*/
-        ctx[2].isInSidebar === true
-      ),
-      confirmDelete: (
-        /*$pendingConfirmation*/
-        ctx[3].deleteNode.has(
-          /*node*/
-          ctx[13]
-        )
-      ),
-      isInSidebar: true,
-      firstColumn: true,
-      section: (
-        /*$idSection*/
-        ctx[4][
-          /*node*/
-          ctx[13]
-        ]
-      ),
-      hasActiveChildren: false,
-      hasChildren: false,
-      selected: false,
-      pinned: false,
-      style: (
-        /*$styleRules*/
-        ctx[5].get(
-          /*node*/
-          ctx[13]
-        )
-      ),
-      outlineMode: false,
-      collapsed: false,
-      hidden: false,
-      alwaysShowCardButtons: true
-    }
-  });
-  return {
-    key: key_1,
-    first: null,
-    c() {
-      first = empty();
-      create_component(node_1.$$.fragment);
-      this.first = first;
-    },
-    m(target, anchor) {
-      insert(target, first, anchor);
-      mount_component(node_1, target, anchor);
-      current = true;
-    },
-    p(new_ctx, dirty) {
-      ctx = new_ctx;
-      const node_1_changes = {};
-      if (dirty & /*$pinnedNodesArray*/
-      1)
-        node_1_changes.node = /*node*/
-        ctx[13];
-      if (dirty & /*$activePinnedCard, $pinnedNodesArray*/
-      3)
-        node_1_changes.active = /*$activePinnedCard*/
-        ctx[1] === /*node*/
-        ctx[13] ? "node" /* node */ : "sibling" /* sibling */;
-      if (dirty & /*$editingStateStore, $pinnedNodesArray*/
-      5)
-        node_1_changes.editing = /*$editingStateStore*/
-        ctx[2].activeNodeId === /*node*/
-        ctx[13] && /*$editingStateStore*/
-        ctx[2].isInSidebar === true;
-      if (dirty & /*$editingStateStore, $pinnedNodesArray, $pendingConfirmation*/
-      13)
-        node_1_changes.confirmDisableEdit = /*$editingStateStore*/
-        ctx[2].activeNodeId === /*node*/
-        ctx[13] && /*$pendingConfirmation*/
-        ctx[3].disableEdit === /*node*/
-        ctx[13] && /*$editingStateStore*/
-        ctx[2].isInSidebar === true;
-      if (dirty & /*$pendingConfirmation, $pinnedNodesArray*/
-      9)
-        node_1_changes.confirmDelete = /*$pendingConfirmation*/
-        ctx[3].deleteNode.has(
-          /*node*/
-          ctx[13]
-        );
-      if (dirty & /*$idSection, $pinnedNodesArray*/
-      17)
-        node_1_changes.section = /*$idSection*/
-        ctx[4][
-          /*node*/
-          ctx[13]
-        ];
-      if (dirty & /*$styleRules, $pinnedNodesArray*/
-      33)
-        node_1_changes.style = /*$styleRules*/
-        ctx[5].get(
-          /*node*/
-          ctx[13]
-        );
-      node_1.$set(node_1_changes);
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(node_1.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(node_1.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(first);
-      }
-      destroy_component(node_1, detaching);
-    }
-  };
-}
-function create_fragment104(ctx) {
-  let div;
-  let current_block_type_index;
-  let if_block;
-  let scrollActivePinnedNode_action;
-  let current;
-  let mounted;
-  let dispose;
-  const if_block_creators = [create_if_block24, create_else_block11];
-  const if_blocks = [];
-  function select_block_type(ctx2, dirty) {
-    if (
-      /*$pinnedNodesArray*/
-      ctx2[0].length > 0
-    )
-      return 0;
-    return 1;
-  }
-  current_block_type_index = select_block_type(ctx, -1);
-  if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
-  return {
-    c() {
-      div = element("div");
-      if_block.c();
-      attr(div, "class", "pinned-cards-container svelte-1ymcixr");
-    },
-    m(target, anchor) {
-      insert(target, div, anchor);
-      if_blocks[current_block_type_index].m(div, null);
-      current = true;
-      if (!mounted) {
-        dispose = action_destroyer(scrollActivePinnedNode_action = scrollActivePinnedNode.call(null, div));
-        mounted = true;
-      }
-    },
-    p(ctx2, [dirty]) {
-      let previous_block_index = current_block_type_index;
-      current_block_type_index = select_block_type(ctx2, dirty);
-      if (current_block_type_index === previous_block_index) {
-        if_blocks[current_block_type_index].p(ctx2, dirty);
-      } else {
-        group_outros();
-        transition_out(if_blocks[previous_block_index], 1, 1, () => {
-          if_blocks[previous_block_index] = null;
-        });
-        check_outros();
-        if_block = if_blocks[current_block_type_index];
-        if (!if_block) {
-          if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx2);
-          if_block.c();
-        } else {
-          if_block.p(ctx2, dirty);
-        }
-        transition_in(if_block, 1);
-        if_block.m(div, null);
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(if_block);
-      current = true;
-    },
-    o(local) {
-      transition_out(if_block);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(div);
-      }
-      if_blocks[current_block_type_index].d();
-      mounted = false;
-      dispose();
-    }
-  };
-}
-function instance102($$self, $$props, $$invalidate) {
-  let $pinnedNodesArray;
-  let $activePinnedCard;
-  let $editingStateStore;
-  let $pendingConfirmation;
-  let $idSection;
-  let $styleRules;
-  const view = getView();
-  const pinnedNodesArray = PinnedNodesStore(view);
-  component_subscribe($$self, pinnedNodesArray, (value) => $$invalidate(0, $pinnedNodesArray = value));
-  const idSection = IdSectionStore(view);
-  component_subscribe($$self, idSection, (value) => $$invalidate(4, $idSection = value));
-  const editingStateStore = documentStateStore(view);
-  component_subscribe($$self, editingStateStore, (value) => $$invalidate(2, $editingStateStore = value));
-  const activePinnedCard = ActivePinnedCardStore(view);
-  component_subscribe($$self, activePinnedCard, (value) => $$invalidate(1, $activePinnedCard = value));
-  const pendingConfirmation = PendingConfirmationStore(view);
-  component_subscribe($$self, pendingConfirmation, (value) => $$invalidate(3, $pendingConfirmation = value));
-  const styleRules = NodeStylesStore(view);
-  component_subscribe($$self, styleRules, (value) => $$invalidate(5, $styleRules = value));
-  return [
-    $pinnedNodesArray,
-    $activePinnedCard,
-    $editingStateStore,
-    $pendingConfirmation,
-    $idSection,
-    $styleRules,
-    pinnedNodesArray,
-    idSection,
-    editingStateStore,
-    activePinnedCard,
-    pendingConfirmation,
-    styleRules
-  ];
-}
-var Pinned_cards_sidebar = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance102, create_fragment104, safe_not_equal, {}, add_css41);
-  }
-};
-var pinned_cards_sidebar_default = Pinned_cards_sidebar;
-
-// src/stores/view/derived/recent-nodes.ts
-var ActiveRecentNodeStore = (view) => derived2(view.viewStore, (state2) => state2.recentNodes.activeNode);
-
-// src/helpers/array-helpers/remove-duplicates-from-array.ts
-var removeDuplicatesFromArray = (array, reverse = false) => {
-  const uniqueItems = /* @__PURE__ */ new Set();
-  const newArray = [];
-  for (let i = array.length - 1; i >= 0; i--) {
-    const item = array[i];
-    if (!uniqueItems.has(item)) {
-      newArray.push(item);
-      uniqueItems.add(item);
-    }
-  }
-  return reverse ? newArray : newArray.reverse();
-};
-
-// src/view/components/container/left-sidebar/components/recent-cards/recent-cards.svelte
-function add_css42(target) {
-  append_styles(target, "svelte-gdogae", ".recent-cards-container.svelte-gdogae{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;gap:20px;flex:1 1 auto;padding-bottom:10px;overflow-y:auto}");
-}
-function get_each_context17(ctx, list, i) {
-  const child_ctx = ctx.slice();
-  child_ctx[15] = list[i];
-  return child_ctx;
-}
-function create_else_block12(ctx) {
-  let noitems;
-  let current;
-  noitems = new no_items_default({ props: { variant: "recent" } });
-  return {
-    c() {
-      create_component(noitems.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(noitems, target, anchor);
-      current = true;
-    },
-    p: noop,
-    i(local) {
-      if (current)
-        return;
-      transition_in(noitems.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(noitems.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(noitems, detaching);
-    }
-  };
-}
-function create_if_block25(ctx) {
-  let each_blocks = [];
-  let each_1_lookup = /* @__PURE__ */ new Map();
-  let each_1_anchor;
-  let current;
-  let each_value = ensure_array_like(
-    /*recentNodes*/
-    ctx[0]
-  );
-  const get_key = (ctx2) => (
-    /*node*/
-    ctx2[15]
-  );
-  for (let i = 0; i < each_value.length; i += 1) {
-    let child_ctx = get_each_context17(ctx, each_value, i);
-    let key = get_key(child_ctx);
-    each_1_lookup.set(key, each_blocks[i] = create_each_block17(key, child_ctx));
-  }
-  return {
-    c() {
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        each_blocks[i].c();
-      }
-      each_1_anchor = empty();
-    },
-    m(target, anchor) {
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        if (each_blocks[i]) {
-          each_blocks[i].m(target, anchor);
-        }
-      }
-      insert(target, each_1_anchor, anchor);
-      current = true;
-    },
-    p(ctx2, dirty) {
-      if (dirty & /*recentNodes, $activeRecentCard, $editingStateStore, $pendingConfirmation, $idSection, $styleRules*/
-      125) {
-        each_value = ensure_array_like(
-          /*recentNodes*/
-          ctx2[0]
-        );
-        group_outros();
-        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value, each_1_lookup, each_1_anchor.parentNode, outro_and_destroy_block, create_each_block17, each_1_anchor, get_each_context17);
-        check_outros();
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      for (let i = 0; i < each_value.length; i += 1) {
-        transition_in(each_blocks[i]);
-      }
-      current = true;
-    },
-    o(local) {
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        transition_out(each_blocks[i]);
-      }
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(each_1_anchor);
-      }
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        each_blocks[i].d(detaching);
-      }
-    }
-  };
-}
-function create_each_block17(key_1, ctx) {
-  let first;
-  let node_1;
-  let current;
-  node_1 = new card_default({
-    props: {
-      node: (
-        /*node*/
-        ctx[15]
-      ),
-      active: (
-        /*$activeRecentCard*/
-        ctx[2] === /*node*/
-        ctx[15] ? "node" /* node */ : "sibling" /* sibling */
-      ),
-      editing: (
-        /*$editingStateStore*/
-        ctx[3].activeNodeId === /*node*/
-        ctx[15] && /*$editingStateStore*/
-        ctx[3].isInSidebar === true
-      ),
-      confirmDisableEdit: (
-        /*$editingStateStore*/
-        ctx[3].activeNodeId === /*node*/
-        ctx[15] && /*$pendingConfirmation*/
-        ctx[4].disableEdit === /*node*/
-        ctx[15] && /*$editingStateStore*/
-        ctx[3].isInSidebar === true
-      ),
-      confirmDelete: (
-        /*$pendingConfirmation*/
-        ctx[4].deleteNode.has(
-          /*node*/
-          ctx[15]
-        )
-      ),
-      isInSidebar: true,
-      firstColumn: true,
-      section: (
-        /*$idSection*/
-        ctx[5][
-          /*node*/
-          ctx[15]
-        ]
-      ),
-      hasActiveChildren: false,
-      hasChildren: false,
-      selected: false,
-      pinned: false,
-      style: (
-        /*$styleRules*/
-        ctx[6].get(
-          /*node*/
-          ctx[15]
-        )
-      ),
-      outlineMode: false,
-      collapsed: false,
-      hidden: false,
-      alwaysShowCardButtons: true
-    }
-  });
-  return {
-    key: key_1,
-    first: null,
-    c() {
-      first = empty();
-      create_component(node_1.$$.fragment);
-      this.first = first;
-    },
-    m(target, anchor) {
-      insert(target, first, anchor);
-      mount_component(node_1, target, anchor);
-      current = true;
-    },
-    p(new_ctx, dirty) {
-      ctx = new_ctx;
-      const node_1_changes = {};
-      if (dirty & /*recentNodes*/
-      1)
-        node_1_changes.node = /*node*/
-        ctx[15];
-      if (dirty & /*$activeRecentCard, recentNodes*/
-      5)
-        node_1_changes.active = /*$activeRecentCard*/
-        ctx[2] === /*node*/
-        ctx[15] ? "node" /* node */ : "sibling" /* sibling */;
-      if (dirty & /*$editingStateStore, recentNodes*/
-      9)
-        node_1_changes.editing = /*$editingStateStore*/
-        ctx[3].activeNodeId === /*node*/
-        ctx[15] && /*$editingStateStore*/
-        ctx[3].isInSidebar === true;
-      if (dirty & /*$editingStateStore, recentNodes, $pendingConfirmation*/
-      25)
-        node_1_changes.confirmDisableEdit = /*$editingStateStore*/
-        ctx[3].activeNodeId === /*node*/
-        ctx[15] && /*$pendingConfirmation*/
-        ctx[4].disableEdit === /*node*/
-        ctx[15] && /*$editingStateStore*/
-        ctx[3].isInSidebar === true;
-      if (dirty & /*$pendingConfirmation, recentNodes*/
-      17)
-        node_1_changes.confirmDelete = /*$pendingConfirmation*/
-        ctx[4].deleteNode.has(
-          /*node*/
-          ctx[15]
-        );
-      if (dirty & /*$idSection, recentNodes*/
-      33)
-        node_1_changes.section = /*$idSection*/
-        ctx[5][
-          /*node*/
-          ctx[15]
-        ];
-      if (dirty & /*$styleRules, recentNodes*/
-      65)
-        node_1_changes.style = /*$styleRules*/
-        ctx[6].get(
-          /*node*/
-          ctx[15]
-        );
-      node_1.$set(node_1_changes);
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(node_1.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(node_1.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(first);
-      }
-      destroy_component(node_1, detaching);
-    }
-  };
-}
-function create_fragment105(ctx) {
-  let div;
-  let current_block_type_index;
-  let if_block;
-  let current;
-  const if_block_creators = [create_if_block25, create_else_block12];
-  const if_blocks = [];
-  function select_block_type(ctx2, dirty) {
-    if (
-      /*recentNodes*/
-      ctx2[0].length > 0
-    )
-      return 0;
-    return 1;
-  }
-  current_block_type_index = select_block_type(ctx, -1);
-  if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
-  return {
-    c() {
-      div = element("div");
-      if_block.c();
-      attr(div, "class", "recent-cards-container svelte-gdogae");
-    },
-    m(target, anchor) {
-      insert(target, div, anchor);
-      if_blocks[current_block_type_index].m(div, null);
-      ctx[12](div);
-      current = true;
-    },
-    p(ctx2, [dirty]) {
-      let previous_block_index = current_block_type_index;
-      current_block_type_index = select_block_type(ctx2, dirty);
-      if (current_block_type_index === previous_block_index) {
-        if_blocks[current_block_type_index].p(ctx2, dirty);
-      } else {
-        group_outros();
-        transition_out(if_blocks[previous_block_index], 1, 1, () => {
-          if_blocks[previous_block_index] = null;
-        });
-        check_outros();
-        if_block = if_blocks[current_block_type_index];
-        if (!if_block) {
-          if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx2);
-          if_block.c();
-        } else {
-          if_block.p(ctx2, dirty);
-        }
-        transition_in(if_block, 1);
-        if_block.m(div, null);
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(if_block);
-      current = true;
-    },
-    o(local) {
-      transition_out(if_block);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(div);
-      }
-      if_blocks[current_block_type_index].d();
-      ctx[12](null);
-    }
-  };
-}
-var RECENT_NODES_LIMIT = 30;
-function instance103($$self, $$props, $$invalidate) {
-  let $activeRecentCard;
-  let $editingStateStore;
-  let $pendingConfirmation;
-  let $idSection;
-  let $styleRules;
-  const view = getView();
-  let recentNodes = [];
-  let containerRef = null;
-  const idSection = IdSectionStore(view);
-  component_subscribe($$self, idSection, (value) => $$invalidate(5, $idSection = value));
-  const editingStateStore = documentStateStore(view);
-  component_subscribe($$self, editingStateStore, (value) => $$invalidate(3, $editingStateStore = value));
-  const activeRecentCard = ActiveRecentNodeStore(view);
-  component_subscribe($$self, activeRecentCard, (value) => $$invalidate(2, $activeRecentCard = value));
-  const pendingConfirmation = PendingConfirmationStore(view);
-  component_subscribe($$self, pendingConfirmation, (value) => $$invalidate(4, $pendingConfirmation = value));
-  const styleRules = NodeStylesStore(view);
-  component_subscribe($$self, styleRules, (value) => $$invalidate(6, $styleRules = value));
-  const subscriptions = [];
-  subscriptions.push(ActiveRecentNodeStore(view).subscribe((activeNodeId) => {
-    setTimeout(
-      () => {
-        if (!containerRef)
-          return;
-        if (!activeNodeId)
-          return;
-        scrollCardIntoView(containerRef, activeNodeId);
-      },
-      200
-    );
-  }));
-  subscriptions.push(navigationHistoryStore(view).subscribe((state2) => {
-    const items = state2.items;
-    if (items.length > RECENT_NODES_LIMIT) {
-      const itemsToRemove = items.length - RECENT_NODES_LIMIT + 1;
-      items.splice(0, itemsToRemove);
-    }
-    $$invalidate(0, recentNodes = removeDuplicatesFromArray(items, true));
-  }));
-  onDestroy(() => {
-    for (const unsub of subscriptions) {
-      unsub();
-    }
-  });
-  function div_binding($$value) {
-    binding_callbacks[$$value ? "unshift" : "push"](() => {
-      containerRef = $$value;
-      $$invalidate(1, containerRef);
-    });
-  }
-  return [
-    recentNodes,
-    containerRef,
-    $activeRecentCard,
-    $editingStateStore,
-    $pendingConfirmation,
-    $idSection,
-    $styleRules,
-    idSection,
-    editingStateStore,
-    activeRecentCard,
-    pendingConfirmation,
-    styleRules,
-    div_binding
-  ];
-}
-var Recent_cards = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance103, create_fragment105, safe_not_equal, {}, add_css42);
-  }
-};
-var recent_cards_default = Recent_cards;
-
-// src/view/components/container/left-sidebar/left-sidebar.svelte
-function add_css43(target) {
-  append_styles(target, "svelte-11s0o0n", ".sidebar.svelte-11s0o0n{--node-width:calc(var(--sidebar-width) - 40px);flex:0 0 auto;width:var(--animated-sidebar-width);position:relative;overflow:hidden;background-color:rgba(0, 0, 0, 0.2);background-blend-mode:multiply;display:flex;flex-direction:column;padding:10px 0;gap:10px}.width-transition.svelte-11s0o0n{transition:width 0.3s ease}.resizer.svelte-11s0o0n{position:absolute;top:0;height:100%;bottom:0;background-color:transparent;transition:background-color 0.2s;cursor:col-resize;right:0px;width:4px}.resizer.svelte-11s0o0n:hover{background-color:var(--color-accent)}.limit-card-height.svelte-11s0o0n{& .lng-prev {\n            max-height: 65vh;\n        };& .editor-container {\n            max-height: 65vh;\n        }}");
-}
-function create_if_block_18(ctx) {
-  let recentcards;
-  let current;
-  recentcards = new recent_cards_default({});
-  return {
-    c() {
-      create_component(recentcards.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(recentcards, target, anchor);
-      current = true;
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(recentcards.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(recentcards.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(recentcards, detaching);
-    }
-  };
-}
-function create_if_block26(ctx) {
-  let pinnedcards;
-  let current;
-  pinnedcards = new pinned_cards_sidebar_default({});
-  return {
-    c() {
-      create_component(pinnedcards.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(pinnedcards, target, anchor);
-      current = true;
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(pinnedcards.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(pinnedcards.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(pinnedcards, detaching);
-    }
-  };
-}
-function create_fragment106(ctx) {
-  let div1;
-  let tabheader;
-  let t0;
-  let div0;
-  let t1;
-  let current_block_type_index;
-  let if_block;
-  let div1_class_value;
-  let div1_style_value;
-  let current;
-  let mounted;
-  let dispose;
-  tabheader = new tab_header_default({});
-  const if_block_creators = [create_if_block26, create_if_block_18];
-  const if_blocks = [];
-  function select_block_type(ctx2, dirty) {
-    if (
-      /*$activeTab*/
-      ctx2[4] === "pinned-cards"
-    )
-      return 0;
-    if (
-      /*$activeTab*/
-      ctx2[4] === "recent-cards"
-    )
-      return 1;
-    return -1;
-  }
-  if (~(current_block_type_index = select_block_type(ctx, -1))) {
-    if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
-  }
-  return {
-    c() {
-      div1 = element("div");
-      create_component(tabheader.$$.fragment);
-      t0 = space();
-      div0 = element("div");
-      t1 = space();
-      if (if_block)
-        if_block.c();
-      attr(div0, "class", "resizer svelte-11s0o0n");
-      attr(div1, "class", div1_class_value = null_to_empty("sidebar" + /*isResizing*/
-      (ctx[2] ? "" : " width-transition") + /*$limitPreviewHeight*/
-      (ctx[3] ? " limit-card-height" : "")) + " svelte-11s0o0n");
-      attr(div1, "style", div1_style_value = "--animated-sidebar-width: " + /*animatedSidebarWidth*/
-      ctx[0] + "px; --sidebar-width: " + /*sidebarWidth*/
-      ctx[1] + "px; }");
-    },
-    m(target, anchor) {
-      insert(target, div1, anchor);
-      mount_component(tabheader, div1, null);
-      append(div1, t0);
-      append(div1, div0);
-      append(div1, t1);
-      if (~current_block_type_index) {
-        if_blocks[current_block_type_index].m(div1, null);
-      }
-      current = true;
-      if (!mounted) {
-        dispose = listen(
-          div0,
-          "mousedown",
-          /*onStartResize*/
-          ctx[6]
-        );
-        mounted = true;
-      }
-    },
-    p(ctx2, [dirty]) {
-      let previous_block_index = current_block_type_index;
-      current_block_type_index = select_block_type(ctx2, dirty);
-      if (current_block_type_index !== previous_block_index) {
-        if (if_block) {
-          group_outros();
-          transition_out(if_blocks[previous_block_index], 1, 1, () => {
-            if_blocks[previous_block_index] = null;
-          });
-          check_outros();
-        }
-        if (~current_block_type_index) {
-          if_block = if_blocks[current_block_type_index];
-          if (!if_block) {
-            if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx2);
-            if_block.c();
-          } else {
-          }
-          transition_in(if_block, 1);
-          if_block.m(div1, null);
-        } else {
-          if_block = null;
-        }
-      }
-      if (!current || dirty & /*isResizing, $limitPreviewHeight*/
-      12 && div1_class_value !== (div1_class_value = null_to_empty("sidebar" + /*isResizing*/
-      (ctx2[2] ? "" : " width-transition") + /*$limitPreviewHeight*/
-      (ctx2[3] ? " limit-card-height" : "")) + " svelte-11s0o0n")) {
-        attr(div1, "class", div1_class_value);
-      }
-      if (!current || dirty & /*animatedSidebarWidth, sidebarWidth*/
-      3 && div1_style_value !== (div1_style_value = "--animated-sidebar-width: " + /*animatedSidebarWidth*/
-      ctx2[0] + "px; --sidebar-width: " + /*sidebarWidth*/
-      ctx2[1] + "px; }")) {
-        attr(div1, "style", div1_style_value);
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(tabheader.$$.fragment, local);
-      transition_in(if_block);
-      current = true;
-    },
-    o(local) {
-      transition_out(tabheader.$$.fragment, local);
-      transition_out(if_block);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(div1);
-      }
-      destroy_component(tabheader);
-      if (~current_block_type_index) {
-        if_blocks[current_block_type_index].d();
-      }
-      mounted = false;
-      dispose();
-    }
-  };
-}
-var MIN_WIDTH2 = 250;
-function instance104($$self, $$props, $$invalidate) {
-  let $limitPreviewHeight;
-  let $activeTab;
-  let animatedSidebarWidth = 0;
-  let sidebarWidth = MIN_WIDTH2;
-  let isResizing = false;
-  let startX = 0;
-  const view = getView();
-  const limitPreviewHeight = limitPreviewHeightStore(view);
-  component_subscribe($$self, limitPreviewHeight, (value) => $$invalidate(3, $limitPreviewHeight = value));
-  const showSidebarStore = ShowLeftSidebarStore(view);
-  const unsub = showSidebarStore.subscribe((show) => {
-    if (show) {
-      $$invalidate(0, animatedSidebarWidth = view.plugin.settings.getValue().view.leftSidebarWidth);
-      $$invalidate(1, sidebarWidth = animatedSidebarWidth);
-    } else {
-      $$invalidate(0, animatedSidebarWidth = 0);
-    }
-  });
-  onDestroy(() => {
-    unsub();
-  });
-  const onStartResize = (event) => {
-    $$invalidate(2, isResizing = true);
-    startX = event.clientX;
-    view.contentEl.addEventListener("mousemove", onResize);
-    view.contentEl.addEventListener("mouseup", onStopResize);
-  };
-  const onResize = (event) => {
-    if (!isResizing)
-      return;
-    const dx = event.clientX - startX;
-    $$invalidate(0, animatedSidebarWidth += dx);
-    startX = event.clientX;
-    if (animatedSidebarWidth > MIN_WIDTH2) {
-      $$invalidate(1, sidebarWidth = animatedSidebarWidth);
-    }
-  };
-  const onStopResize = () => {
-    $$invalidate(2, isResizing = false);
-    view.contentEl.removeEventListener("mousemove", onResize);
-    view.contentEl.removeEventListener("mouseup", onStopResize);
-    if (animatedSidebarWidth < MIN_WIDTH2) {
-      $$invalidate(0, animatedSidebarWidth = MIN_WIDTH2);
-    }
-    $$invalidate(1, sidebarWidth = animatedSidebarWidth);
-    view.plugin.settings.dispatch({
-      type: "view/left-sidebar/set-width",
-      payload: { width: animatedSidebarWidth }
-    });
-  };
-  const activeTab = LeftSidebarActiveTabStore(view);
-  component_subscribe($$self, activeTab, (value) => $$invalidate(4, $activeTab = value));
-  return [
-    animatedSidebarWidth,
-    sidebarWidth,
-    isResizing,
-    $limitPreviewHeight,
-    $activeTab,
-    limitPreviewHeight,
-    onStartResize,
-    activeTab
-  ];
-}
-var Left_sidebar = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance104, create_fragment106, safe_not_equal, {}, add_css43);
-  }
-};
-var left_sidebar_default = Left_sidebar;
-
-// src/view/actions/context-menu/show-context-menu.ts
-var import_obsidian27 = require("obsidian");
-
-// src/helpers/on-long-press.ts
-var onLongPress = (element2, callback, preventDefaultPredicate) => {
-  const state2 = { timer: null, longPress: false };
-  const onTouchEnd = (e) => {
-    if (state2.longPress) {
-      state2.longPress = false;
-      if (preventDefaultPredicate(e)) {
-        e.stopPropagation();
-        e.preventDefault();
-      }
-    }
-    if (state2.timer)
-      clearTimeout(state2.timer);
-  };
-  const onTouchStart = (e) => {
-    if (state2.timer)
-      clearTimeout(state2.timer);
-    state2.timer = setTimeout(() => {
-      state2.longPress = true;
-      callback(e);
-    }, 500);
-  };
-  element2.addEventListener("touchstart", onTouchStart);
-  element2.addEventListener("touchend", onTouchEnd);
-  element2.addEventListener("touchmove", onTouchEnd);
-  return () => {
-    element2.removeEventListener("touchstart", onTouchStart);
-    element2.removeEventListener("touchend", onTouchEnd);
-    element2.removeEventListener("touchmove", onTouchEnd);
-  };
-};
-
-// src/obsidian/context-menu/render-context-menu.ts
-var import_obsidian22 = require("obsidian");
-var addMenuItem = (menu, menuItem) => {
-  if ("type" in menuItem && menuItem.type === "separator") {
-    menu.addSeparator();
-  } else if ("title" in menuItem) {
-    menu.addItem((item) => {
-      item.setTitle(menuItem.title).setIcon(menuItem.icon).setDisabled(menuItem.disabled || false).setChecked(menuItem.checked || false);
-      if ("submenu" in menuItem) {
-        const subMenu = item.setSubmenu();
-        for (const subItem of menuItem.submenu) {
-          addMenuItem(subMenu, subItem);
-        }
-      } else {
-        item.onClick(menuItem.action);
-      }
-      if (menuItem.dangerous) {
-        if ("dom" in item) {
-          item.dom.classList.add("is-warning");
-        }
-      }
-    });
-  }
-};
-var renderContextMenu = (event, menuItems) => {
-  const menu = new import_obsidian22.Menu();
-  for (const menuItem of menuItems) {
-    addMenuItem(menu, menuItem);
-  }
-  menu.showAtMouseEvent(event);
-};
-
-// src/obsidian/context-menu/select-inactive-card.ts
-var selectInactiveCard = (view, closestCardElement, isInSidebar, isInRecentCardsList) => {
-  const id2 = closestCardElement?.id;
-  if (!isInSidebar) {
-    view.viewStore.dispatch({
-      type: "view/set-active-node/mouse-silent",
-      payload: {
-        id: id2
-      }
-    });
-  } else if (isInRecentCardsList) {
-    view.viewStore.dispatch({
-      type: "view/recent-nodes/set-active-node",
-      payload: {
-        id: id2
-      }
-    });
-  } else {
-    view.viewStore.dispatch({
-      type: "view/pinned-nodes/set-active-node",
-      payload: {
-        id: id2
-      }
-    });
-  }
-};
-
-// src/obsidian/events/workspace/effects/create-new-file.ts
-var import_obsidian23 = require("obsidian");
-
-// src/helpers/sanitize-file-name.ts
-var sanitizeFileName = (path, replacement = "-") => {
-  const illegalCharacters = /[*"\\/<>:|?]/g;
-  const unsafeCharactersForObsidianLinks = /[#^[\]|]/g;
-  const dotAtTheStart = /^\./g;
-  const controlRe = /[\x00-\x1f\x80-\x9f]/g;
-  const reservedRe = /^\.+$/;
-  const windowsReservedRe = /^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\..*)?$/i;
-  const windowsTrailingRe = /[. ]+$/;
-  let sanitized = path.replace(/"/g, "'").replace(illegalCharacters, replacement).replace(unsafeCharactersForObsidianLinks, replacement).replace(dotAtTheStart, replacement).replace(controlRe, replacement).replace(reservedRe, replacement).replace(windowsReservedRe, replacement).replace(windowsTrailingRe, replacement);
-  if (replacement)
-    sanitized = sanitized.replace(new RegExp(`${replacement}+`, "g"), replacement).replace(
-      new RegExp(`^${replacement}(.)|(.)${replacement}$`, "g"),
-      "$1$2"
-    );
-  return sanitized.trim();
-};
-
-// src/obsidian/events/workspace/effects/get-unique-file-name.ts
-var getUniqueFileName = (folderPath, files, basename) => {
-  basename = sanitizeFileName(basename);
-  let index = 1;
-  let newFileName = basename;
-  while (files.includes(`${newFileName}`)) {
-    newFileName = `${basename} (${index})`;
-    index++;
-  }
-  return `${folderPath}/${newFileName}`;
-};
-
-// src/obsidian/events/workspace/effects/create-new-file.ts
-var createNewFile = async (plugin, folder, data = "", basename = "Untitled") => {
-  invariant(folder);
-  const children2 = folder.children.map(
-    (c) => c instanceof import_obsidian23.TFile && c.extension === "md" ? c.basename : null
-  ).filter((f) => f);
-  const path = getUniqueFileName(folder.path, children2, basename);
-  const newFilePath = path + ".md";
-  const file = await plugin.app.vault.create(newFilePath, data);
-  invariant(file);
-  return file;
-};
-
-// src/obsidian/events/workspace/effects/open-file.ts
-var openFile = async (plugin, file, newLeaf) => {
-  const leaf = plugin.app.workspace.getLeaf(newLeaf);
-  await leaf.openFile(file);
-  return leaf;
-};
-
-// src/view/actions/context-menu/card-context-menu/helpers/export-selection.ts
-var exportSelection = async (view, includeSubItems) => {
-  const viewState = view.viewStore.getValue();
-  const isEditing2 = Boolean(viewState.document.editing.activeNodeId);
-  if (isEditing2) {
-    saveNodeContent(view);
-    setTimeout(() => {
-      exportSelection(view, includeSubItems);
-    }, 100);
-    return;
-  }
-  let text2 = "";
-  const nodes = getActiveNodes(view, false);
-  if (includeSubItems) {
-    text2 = mapBranchesToText(
-      view.documentStore.getValue().document,
-      nodes,
-      "unformatted-text"
-    );
-  } else {
-    text2 = getTextOfFlatNodes(view, nodes, false);
-  }
-  const file = view.file;
-  const newFile = await createNewFile(
-    view.plugin,
-    file.parent,
-    text2,
-    `${file.basename} - exported selection`
-  );
-  await openFile(view.plugin, newFile, "split");
-};
-
-// src/view/actions/context-menu/card-context-menu/create-multiple-nodes-context-menu.ts
-var createMultipleNodesContextMenu = (view) => {
-  const menuItems = [
-    {
-      title: lang.cm_copy,
-      icon: "documents",
-      submenu: [
-        {
-          title: lang.cm_copy_branches,
-          icon: "lineage-cards",
-          action: () => copyActiveBranchesToClipboard(view, true, false)
-        },
-        {
-          title: lang.cm_copy_branches_wo_formatting,
-          icon: "file-text",
-          action: () => copyActiveBranchesToClipboard(view, false, false)
-        },
-        {
-          title: lang.cm_copy_node_wo_subitems,
-          icon: "file-text",
-          action: () => copyActiveNodesToClipboard(view, false)
-        }
-      ]
-    },
-    {
-      title: lang.cm_cut,
-      icon: "scissors",
-      action: () => cutNode(view)
-    },
-    { type: "separator" },
-    {
-      title: lang.cm_export_selection,
-      icon: "file-text",
-      submenu: [
-        {
-          title: lang.cmd_export_branches_with_subitems,
-          icon: "file-text",
-          action: () => exportSelection(view, true)
-        },
-        {
-          title: lang.cmd_export_nodes_wo_subitems,
-          icon: "file-text",
-          action: () => exportSelection(view, false)
-        }
-      ]
-    }
-  ];
-  return menuItems;
-};
-
-// src/view/actions/context-menu/card-context-menu/helpers/insert-block-id.ts
-var getExistingBlockId = (lines) => {
-  const reversed = [...lines].reverse();
-  for (let line of reversed) {
-    line = line.trim();
-    const match = /\s+\^([a-zA-Z0-9]{4,})$/.exec(line);
-    if (match) {
-      return match[1];
-    }
-  }
-};
-var generateBlockId = () => Math.random().toString(36).substring(2, 8);
-var insertBlockId = (text2, __id__) => {
-  const lines = text2.trimEnd().split("\n");
-  const existingId = getExistingBlockId(lines);
-  if (existingId) {
-    return {
-      blockId: existingId,
-      text: text2
-    };
-  } else {
-    const lastLine = lines[lines.length - 1];
-    let blockId = null;
-    if (lastLine) {
-      blockId = __id__ || generateBlockId();
-      lines[lines.length - 1] = lines[lines.length - 1] + ` ^${blockId}`;
-      return {
-        blockId,
-        text: lines.join("\n")
-      };
-    }
-  }
-};
-
-// src/view/actions/context-menu/card-context-menu/helpers/copy-link-to-block.ts
-var import_obsidian24 = require("obsidian");
-var copyLinkToBlock = async (view, isInSidebar) => {
-  const file = view.file;
-  if (!file)
-    return;
-  const viewState = view.viewStore.getValue();
-  const activeTab = view.plugin.settings.getValue().view.leftSidebarActiveTab;
-  const activeNode = isInSidebar ? activeTab === "pinned-cards" ? viewState.pinnedNodes.activeNode : viewState.recentNodes.activeNode : viewState.document.activeNode;
-  const isEditing2 = Boolean(viewState.document.editing.activeNodeId);
-  if (isEditing2) {
-    saveNodeContent(view);
-    setTimeout(() => {
-      copyLinkToBlock(view, isInSidebar);
-    }, 100);
-    return;
-  }
-  const documentState = view.documentStore.getValue();
-  const content = documentState.document.content[activeNode];
-  const text2 = content?.content;
-  const output = insertBlockId(text2);
-  if (output) {
-    const fileName = file.basename;
-    view.documentStore.dispatch({
-      type: "document/update-node-content",
-      payload: {
-        content: output.text,
-        nodeId: activeNode
-      },
-      context: {
-        isInSidebar: viewState.document.editing.isInSidebar
-      }
-    });
-    const link = `[[${fileName}#^${output.blockId}]]`;
-    await navigator.clipboard.writeText(link);
-    new import_obsidian24.Notice("Copied");
-  } else {
-    new import_obsidian24.Notice("Could not copy link to clipboard");
-  }
-};
-
-// src/view/actions/context-menu/card-context-menu/create-sidebar-context-menu-items.ts
-var togglePinNode = (view, activeNode, isPinned, isInSidebar) => {
-  const viewState = view.viewStore.getValue();
-  const id2 = isInSidebar ? viewState.pinnedNodes.activeNode : activeNode;
-  view.documentStore.dispatch({
-    type: isPinned ? "document/pinned-nodes/unpin" : "document/pinned-nodes/pin",
-    payload: { id: id2 }
-  });
-};
-var createSidebarContextMenuItems = (view, { isPinned, activeNode, isInRecentCardsList }) => {
-  const menuItems = [
-    {
-      title: lang.cm_copy_link_to_block,
-      icon: "links-coming-in",
-      action: () => copyLinkToBlock(view, true)
-    },
-    { type: "separator" },
-    {
-      title: lang.cm_copy,
-      icon: "documents",
-      action: () => copyActiveNodesToClipboard(view, true)
-    },
-    { type: "separator" },
-    {
-      title: isPinned ? lang.cm_unpin_from_left_sidebar : lang.cm_pin_in_left_sidebar,
-      icon: isPinned ? "pin-off" : "pin",
-      action: () => togglePinNode(view, activeNode, isPinned, true),
-      disabled: isInRecentCardsList
-    },
-    { type: "separator" }
-  ];
-  return menuItems;
-};
-
-// src/view/actions/context-menu/card-context-menu/create-single-node-context-menu-items.ts
-var import_obsidian26 = require("obsidian");
-
 // src/view/modals/split-node-modal/split-node-modal.ts
-var import_obsidian25 = require("obsidian");
+var import_obsidian24 = require("obsidian");
 
 // src/view/modals/split-node-modal/helpers/get-modal-state.ts
 var getModalState = () => {
@@ -29392,10 +27020,10 @@ var getModalState = () => {
 };
 
 // src/view/modals/split-node-modal/components/components/content-preview.svelte
-function add_css44(target) {
+function add_css35(target) {
   append_styles(target, "svelte-20u69o", ".preview.svelte-20u69o{flex-grow:1;max-height:500px;overflow:auto}");
 }
-function create_if_block27(ctx) {
+function create_if_block23(ctx) {
   let p;
   return {
     c() {
@@ -29413,12 +27041,12 @@ function create_if_block27(ctx) {
     }
   };
 }
-function create_fragment107(ctx) {
+function create_fragment98(ctx) {
   let div0;
   let t;
   let div1;
   let if_block = !/*$mode*/
-  ctx[0] && create_if_block27(ctx);
+  ctx[0] && create_if_block23(ctx);
   return {
     c() {
       div0 = element("div");
@@ -29442,7 +27070,7 @@ function create_fragment107(ctx) {
       ctx2[0]) {
         if (if_block) {
         } else {
-          if_block = create_if_block27(ctx2);
+          if_block = create_if_block23(ctx2);
           if_block.c();
           if_block.m(div0, null);
         }
@@ -29469,7 +27097,7 @@ function create_fragment107(ctx) {
     }
   };
 }
-function instance105($$self, $$props, $$invalidate) {
+function instance96($$self, $$props, $$invalidate) {
   let $mode;
   let $content;
   const state2 = getModalState();
@@ -29482,7 +27110,7 @@ function instance105($$self, $$props, $$invalidate) {
 var Content_preview = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance105, create_fragment107, safe_not_equal, {}, add_css44);
+    init(this, options, instance96, create_fragment98, safe_not_equal, {}, add_css35);
   }
 };
 var content_preview_default = Content_preview;
@@ -29493,15 +27121,15 @@ var getModalProps = () => {
 };
 
 // src/view/modals/split-node-modal/components/components/modal-buttons.svelte
-function add_css45(target) {
+function add_css36(target) {
   append_styles(target, "svelte-6fani8", ".split-content-footer.svelte-6fani8{display:flex;align-items:center;justify-content:space-between}.modes-container.svelte-6fani8{height:50px;display:flex;align-items:center}.buttons-container.svelte-6fani8{display:flex;gap:5px;width:fit-content}label.svelte-6fani8{display:block;text-transform:capitalize}label[data-disabled='true'].svelte-6fani8{opacity:0.6}");
 }
-function get_each_context18(ctx, list, i) {
+function get_each_context14(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[10] = list[i];
   return child_ctx;
 }
-function create_each_block18(ctx) {
+function create_each_block14(ctx) {
   let label;
   let input;
   let input_checked_value;
@@ -29577,7 +27205,7 @@ function create_each_block18(ctx) {
     }
   };
 }
-function create_fragment108(ctx) {
+function create_fragment99(ctx) {
   let div2;
   let div0;
   let t0;
@@ -29595,7 +27223,7 @@ function create_fragment108(ctx) {
   );
   let each_blocks = [];
   for (let i = 0; i < each_value.length; i += 1) {
-    each_blocks[i] = create_each_block18(get_each_context18(ctx, each_value, i));
+    each_blocks[i] = create_each_block14(get_each_context14(ctx, each_value, i));
   }
   return {
     c() {
@@ -29661,11 +27289,11 @@ function create_fragment108(ctx) {
         );
         let i;
         for (i = 0; i < each_value.length; i += 1) {
-          const child_ctx = get_each_context18(ctx2, each_value, i);
+          const child_ctx = get_each_context14(ctx2, each_value, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
           } else {
-            each_blocks[i] = create_each_block18(child_ctx);
+            each_blocks[i] = create_each_block14(child_ctx);
             each_blocks[i].c();
             each_blocks[i].m(div0, null);
           }
@@ -29693,7 +27321,7 @@ function create_fragment108(ctx) {
     }
   };
 }
-function instance106($$self, $$props, $$invalidate) {
+function instance97($$self, $$props, $$invalidate) {
   let $mode;
   const state2 = getModalState();
   const props = getModalProps();
@@ -29722,16 +27350,16 @@ function instance106($$self, $$props, $$invalidate) {
 var Modal_buttons = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance106, create_fragment108, safe_not_equal, {}, add_css45);
+    init(this, options, instance97, create_fragment99, safe_not_equal, {}, add_css36);
   }
 };
 var modal_buttons_default = Modal_buttons;
 
 // src/view/modals/split-node-modal/components/modal-content.svelte
-function add_css46(target) {
+function add_css37(target) {
   append_styles(target, "svelte-1axt1o3", ".split-content-modal.svelte-1axt1o3{display:flex;flex-direction:column}");
 }
-function create_fragment109(ctx) {
+function create_fragment100(ctx) {
   let div;
   let content;
   let t;
@@ -29776,7 +27404,7 @@ function create_fragment109(ctx) {
     }
   };
 }
-function instance107($$self, $$props, $$invalidate) {
+function instance98($$self, $$props, $$invalidate) {
   let { state: state2 } = $$props;
   let { props } = $$props;
   setContext("modal-state", state2);
@@ -29792,7 +27420,7 @@ function instance107($$self, $$props, $$invalidate) {
 var Modal_content = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance107, create_fragment109, safe_not_equal, { state: 0, props: 1 }, add_css46);
+    init(this, options, instance98, create_fragment100, safe_not_equal, { state: 0, props: 1 }, add_css37);
   }
 };
 var modal_content_default = Modal_content;
@@ -30406,6 +28034,16 @@ var paragraphsToHtmlComment = (input) => {
   }));
   return jsonToHtmlComment(tree);
 };
+
+// src/lib/data-conversion/x-to-html-comment/outline-to-html-comment.ts
+var outlineToHtmlComment = (input) => {
+  const tree = outlineToJson(input);
+  if (tree.length === 1 && tree[0].children.length === 0)
+    return input;
+  return jsonToHtmlComment(tree);
+};
+
+// src/lineagex/split/line-paragraphs.ts
 var splitByLineParagraphs = (text2) => {
   const codeBlockRegex = /```[\s\S]*?```/g;
   const codeBlocks = [];
@@ -30430,14 +28068,7 @@ var lineParagraphsToHtmlComment = (input) => {
   }));
   return jsonToHtmlComment(tree);
 };
-
-// src/lib/data-conversion/x-to-html-comment/outline-to-html-comment.ts
-var outlineToHtmlComment = (input) => {
-  const tree = outlineToJson(input);
-  if (tree.length === 1 && tree[0].children.length === 0)
-    return input;
-  return jsonToHtmlComment(tree);
-};
+var hasNLineParagraphs = (text2, n = 2) => splitByLineParagraphs(text2).length >= n;
 
 // src/stores/document/reducers/split-node/helpers/split-text.ts
 var splitText = (text2, mode) => {
@@ -30450,6 +28081,52 @@ var splitText = (text2, mode) => {
   } else {
     return outlineToHtmlComment(text2);
   }
+};
+
+// src/lib/errors/errors.ts
+var SilentError = class extends Error {
+};
+
+// src/lib/store/on-plugin-error.ts
+var import_obsidian23 = require("obsidian");
+
+// src/helpers/logger.ts
+var __dev__ = false;
+var createLogger = () => {
+  const debug = (...message) => {
+    if (__dev__) {
+      console.log(`[DEBUG]: `, ...message);
+    }
+  };
+  const info = (...message) => {
+    if (__dev__) {
+      console.log(`[INFO]: `, ...message);
+    }
+  };
+  const warn = (...message) => {
+    if (__dev__) {
+      console.warn(`[WARN]: `, ...message);
+    }
+  };
+  const error = (...message) => {
+    console.error(`[ERROR]: `, ...message);
+  };
+  return { debug, info, warn, error };
+};
+var logger = createLogger();
+
+// src/lib/store/on-plugin-error.ts
+var onPluginError = (error, location, action) => {
+  if (error instanceof SilentError && !__dev__) {
+    return;
+  }
+  console.error(`[${location}] action: `, action);
+  console.error(`[${location}]`, error);
+  const message = error.message.replace(/Invariant failed(: )?/, "");
+  if (message)
+    new import_obsidian23.Notice(message);
+  else
+    new import_obsidian23.Notice(lang.error_generic);
 };
 
 // src/view/modals/split-node-modal/helpers/map-content.ts
@@ -30483,10 +28160,9 @@ var mapContent = (text2, mode) => {
 
 // src/lib/format-detection/has-n-paragraph.ts
 var hasNParagraph = (text2, n = 2) => splitByParagraph(text2).length >= n;
-var hasNLineParagraphs = (text2, n = 2) => splitByLineParagraphs(text2).length >= n;
 
 // src/view/modals/split-node-modal/split-node-modal.ts
-var SplitNodeModal = class extends import_obsidian25.Modal {
+var SplitNodeModal = class extends import_obsidian24.Modal {
   constructor(props) {
     super(props.plugin.app);
     this.props = props;
@@ -30598,31 +28274,10 @@ var openSplitNodeModal = async (view) => {
   await modal.open();
 };
 
-// Custom additions: Obsidian editor defaults for inline editing
-var applyObsidianEditorDefaults = (view) => {
-  const bodyStyle = getComputedStyle(document.body);
-  const containerStyle = getComputedStyle(view.containerEl);
-  const map = {
-    "--lineage-editor-font-size": "--font-text-size",
-    "--lineage-editor-font": "--font-text",
-    "--lineage-editor-line-height": "--line-height-normal",
-    "--lineage-editor-h1-size": "--h1-size",
-    "--lineage-editor-h2-size": "--h2-size",
-    "--lineage-editor-h3-size": "--h3-size",
-    "--lineage-editor-h4-size": "--h4-size",
-    "--lineage-editor-h5-size": "--h5-size",
-    "--lineage-editor-h6-size": "--h6-size"
-  };
-  for (const [target, source] of Object.entries(map)) {
-    const value = (containerStyle.getPropertyValue(source) || bodyStyle.getPropertyValue(source)).trim();
-    if (value)
-      view.containerEl.style.setProperty(target, value);
-    else
-      view.containerEl.style.removeProperty(target);
-  }
-};
+// src/lineagex/editor/task-actions.ts
+var import_obsidian25 = require("obsidian");
 
-// Custom additions: large card editor and task checkbox toggle
+// src/lineagex/tasks/toggle-task.ts
 var toggleTaskInContent = (content) => {
   const lines = content.split("\n");
   for (let i = 0; i < lines.length; i += 1) {
@@ -30637,6 +28292,8 @@ var toggleTaskInContent = (content) => {
   }
   return null;
 };
+
+// src/lineagex/editor/task-actions.ts
 var toggleActiveTask = (view) => {
   const viewState = view.viewStore.getValue();
   const activeNode = viewState.document.activeNode;
@@ -30655,1175 +28312,3773 @@ var toggleActiveTask = (view) => {
     context: { isInSidebar: viewState.document.editing.isInSidebar }
   });
 };
-// Custom addition: large card editor in a normal right-side Obsidian pane
-var LINEAGE_CARD_PAGE_VIEW_TYPE = "lineage-card-page";
-var LineageCardPageView = class extends import_obsidian25.ItemView {
-  constructor(leaf, plugin) {
-    super(leaf);
-    this.plugin = plugin;
-    this.lineageView = null;
-    this.lineageLeafId = null;
-    this.lineageFilePath = null;
-    this.nodeId = null;
-    this.pendingNodeId = null;
-    this.section = "";
-    this.markdownView = null;
-    this.markdownViewFile = null;
-    this.editorHost = null;
-    this.opened = false;
-    this.closing = false;
-    this.settingContent = false;
-    this.lastSyncedContent = "";
-    this.pendingSyncTimer = null;
-    this.pendingSwitchTimer = null;
-    this.unsubViewStore = null;
-    this.unsubDocumentStore = null;
-    this.editorChangeCleanup = null;
-    this.restoreTimer = null;
-    this.windowKeyHandler = null;
-  }
-  getViewType() {
-    return LINEAGE_CARD_PAGE_VIEW_TYPE;
-  }
-  getDisplayText() {
-    const file = this.lineageView?.file;
-    const name = file?.basename || (this.lineageFilePath ? this.lineageFilePath.split("/").pop().replace(/\.md$/i, "") : lang.modal_large_editor_title);
-    return this.section ? this.section + " · " + name : name;
-  }
-  getIcon() {
-    return "file-text";
-  }
-  getState() {
-    const state = super.getState();
-    state.lineageLeafId = this.lineageLeafId;
-    state.lineageFilePath = this.lineageFilePath;
-    state.nodeId = this.nodeId || this.pendingNodeId;
-    return state;
-  }
-  async setState(state, result) {
-    if (state) {
-      if (state.lineageLeafId)
-        this.lineageLeafId = state.lineageLeafId;
-      if (state.lineageFilePath)
-        this.lineageFilePath = state.lineageFilePath;
-      if (state.nodeId)
-        this.pendingNodeId = state.nodeId;
-    }
-    await super.setState(state, result);
-    if (this.opened)
-      await this.restoreOrAttach();
-  }
-  findLineageView() {
-    const ws = this.app.workspace;
-    if (this.lineageLeafId) {
-      let found = null;
-      ws.iterateAllLeaves((leaf) => {
-        if (!found && leaf.id === this.lineageLeafId && leaf.view instanceof LineageView)
-          found = leaf.view;
-      });
-      if (found)
-        return found;
-    }
-    if (this.lineageFilePath) {
-      const leaves = ws.getLeavesOfType(LINEAGE_VIEW_TYPE);
-      for (const leaf of leaves) {
-        if (leaf.view instanceof LineageView && leaf.view.file?.path === this.lineageFilePath) {
-          this.lineageLeafId = leaf.id;
-          return leaf.view;
-        }
-      }
-    }
-    return null;
-  }
-  async onOpen() {
-    this.opened = true;
-    this.containerEl.addClass("lineage-card-page-leaf");
-    this.contentEl.addClass("lineage-card-page-content");
-    this.contentEl.empty();
-    this.editorHost = this.contentEl.createDiv({ cls: "lineage-card-page-markdown" });
-    this.windowKeyHandler = (e) => {
-      if (!this.containerEl)
-        return;
-      const target = e.target;
-      if (target instanceof Node && target !== this.containerEl && !this.containerEl.contains(target))
-        return;
-      this.handleKeydown(e);
-    };
-    window.addEventListener("keydown", this.windowKeyHandler, true);
-    this.registerDomEvent(this.editorHost, "input", () => {
-      if (!this.settingContent)
-        this.scheduleSync();
-    }, true);
-    this.restoreTimer = setTimeout(() => {
-      this.restoreTimer = null;
-      this.restoreOrAttach();
-    }, 0);
-  }
-  async restoreOrAttach() {
-    if (!this.opened || !this.editorHost || this.closing)
-      return;
-    if (this.lineageView && this.nodeId && this.markdownView) {
-      if (!this.pendingNodeId || this.pendingNodeId === this.nodeId)
-        return;
-      const nextId = this.pendingNodeId;
-      this.pendingNodeId = null;
-      if (this.lineageView.documentStore.getValue().document.content[nextId]) {
-        await this.setTarget(this.lineageView, nextId, { focus: false });
-        return;
-      }
-    }
-    const lv = this.findLineageView();
-    if (!lv) {
-      this.showMessage("Исходная заметка Lineage не открыта");
-      return;
-    }
-    const docState = lv.documentStore.getValue();
-    const activeNode = lv.viewStore.getValue().document.activeNode;
-    let nodeId = this.pendingNodeId || activeNode;
-    if (!nodeId || !docState.document.content[nodeId])
-      nodeId = activeNode;
-    if (!nodeId || !docState.document.content[nodeId]) {
-      this.showMessage("Секция не найдена");
-      return;
-    }
-    await this.setTarget(lv, nodeId, { focus: false });
-  }
-  showMessage(text) {
-    if (!this.editorHost)
-      return;
-    this.editorHost.empty();
-    this.editorHost.createDiv({ cls: "lineage-card-page-message", text });
-  }
-  async ensureMarkdownView(lineageView) {
-    if (this.markdownView && this.markdownViewFile === lineageView.file)
-      return;
-    await this.destroyMarkdownView();
-    if (!this.editorHost)
-      return;
-    this.editorHost.empty();
-    const markdownView = new import_obsidian25.MarkdownView({
-      containerEl: this.editorHost,
-      app: this.app,
-      workspace: this.app.workspace,
-      history: { backHistory: [], forwardHistory: [] }
-    });
-    markdownView.save = async () => {};
-    markdownView.requestSave = () => {
-      if (!this.settingContent)
-        this.scheduleSync();
-    };
-    markdownView.__setViewData__ = markdownView.setViewData;
-    markdownView.setViewData = async () => {};
-    if (markdownView.getMode() === "preview") {
-      await markdownView.setState({ mode: "source" }, { history: false });
-    }
-    markdownView.file = lineageView.file;
-    await markdownView.onLoadFile(lineageView.file);
-    this.markdownView = markdownView;
-    this.markdownViewFile = lineageView.file;
-    this.hookEditorChanges(markdownView);
-  }
-  hookEditorChanges(markdownView) {
-    const cm = markdownView?.editor?.cm;
-    if (!cm || typeof cm.dispatch !== "function")
-      return;
-    const original = cm.dispatch;
-    const page = this;
-    const wrapped = function(...args) {
-      const result = original.apply(cm, args);
-      if (!page.settingContent && page.markdownView === markdownView)
-        page.scheduleSync();
-      return result;
-    };
-    try {
-      cm.dispatch = wrapped;
-      this.editorChangeCleanup = () => {
-        try {
-          if (cm.dispatch === wrapped)
-            cm.dispatch = original;
-        } catch (_) {}
-      };
-    } catch (e) {
-      console.warn("Lineage: could not hook editor changes", e);
-    }
-  }
-  setEditorContent(content) {
-    if (!this.markdownView)
-      return;
-    this.settingContent = true;
-    try {
-      if (typeof this.markdownView.__setViewData__ === "function")
-        this.markdownView.__setViewData__(content ?? "", true);
-      else if (this.markdownView.editor)
-        this.markdownView.editor.setValue(content ?? "");
-    } finally {
-      this.settingContent = false;
-    }
-  }
-  getEditorContent() {
-    try {
-      if (this.markdownView?.editor)
-        return this.markdownView.editor.getValue();
-    } catch (_) {}
-    return "";
-  }
-  moveCursorToEnd() {
-    try {
-      const ed = this.markdownView?.editor;
-      if (!ed)
-        return;
-      const lastLine = ed.lastLine();
-      ed.setCursor({ line: lastLine, ch: ed.getLine(lastLine).length });
-    } catch (_) {}
-  }
-  focusEditor() {
-    setTimeout(() => {
-      try {
-        this.markdownView?.editor?.focus();
-      } catch (_) {}
-    }, 0);
-  }
-  scheduleSync() {
-    if (this.pendingSyncTimer)
-      clearTimeout(this.pendingSyncTimer);
-    this.pendingSyncTimer = setTimeout(() => {
-      this.pendingSyncTimer = null;
-      this.syncContent();
-    }, 100);
-  }
-  syncContent() {
-    if (this.settingContent || !this.lineageView || !this.nodeId || !this.markdownView)
-      return;
-    let content;
-    try {
-      content = this.markdownView.editor.getValue();
-    } catch (_) {
-      return;
-    }
-    if (typeof content !== "string")
-      return;
-    const lv = this.lineageView;
-    const nodeId = this.nodeId;
-    const docState = lv.documentStore.getValue();
-    if (!docState.document.content[nodeId])
-      return;
-    const existing = docState.document.content[nodeId].content ?? "";
-    if (content === existing) {
-      this.lastSyncedContent = content;
-      return;
-    }
-    try {
-      const viewState = lv.viewStore.getValue();
-      lv.documentStore.dispatch({
-        type: "document/update-node-content",
-        payload: { nodeId, content },
-        context: { isInSidebar: viewState.document.editing.isInSidebar }
-      });
-      this.lastSyncedContent = content;
-    } catch (e) {
-      console.error("Lineage card page save error", e);
-    }
-  }
-  flushSync() {
-    if (this.pendingSyncTimer) {
-      clearTimeout(this.pendingSyncTimer);
-      this.pendingSyncTimer = null;
-    }
-    this.syncContent();
-  }
-  attachSubscriptions() {
-    this.detachSubscriptions();
-    const lv = this.lineageView;
-    if (!lv)
-      return;
-    this.unsubViewStore = lv.viewStore.subscribe((state) => {
-      if (!this.lineageView || this.lineageView !== lv || this.closing)
-        return;
-      const nextActive = state.document.activeNode;
-      if (!nextActive || nextActive === this.nodeId)
-        return;
-      if (this.pendingSwitchTimer)
-        clearTimeout(this.pendingSwitchTimer);
-      this.pendingSwitchTimer = setTimeout(async () => {
-        this.pendingSwitchTimer = null;
-        if (this.lineageView !== lv || this.closing)
-          return;
-        if (lv.viewStore.getValue().document.activeNode !== nextActive)
-          return;
-        if (!lv.documentStore.getValue().document.content[nextActive])
-          return;
-        await this.setTarget(lv, nextActive, { focus: false });
-      }, 0);
-    });
-    this.unsubDocumentStore = lv.documentStore.subscribe((state, action) => {
-      if (!action || !this.lineageView || this.lineageView !== lv || this.closing)
-        return;
-      const id = this.nodeId;
-      if (!id)
-        return;
-      const nodeContent = state.document.content[id];
-      if (!nodeContent)
-        return;
-      const content = nodeContent.content ?? "";
-      if (content === this.lastSyncedContent)
-        return;
-      const editorValue = this.getEditorContent();
-      if (content === editorValue) {
-        this.lastSyncedContent = content;
-        return;
-      }
-      if (this.pendingSyncTimer) {
-        clearTimeout(this.pendingSyncTimer);
-        this.pendingSyncTimer = null;
-      }
-      this.lastSyncedContent = content;
-      this.setEditorContent(content);
-    });
-  }
-  detachSubscriptions() {
-    if (this.pendingSwitchTimer) {
-      clearTimeout(this.pendingSwitchTimer);
-      this.pendingSwitchTimer = null;
-    }
-    if (this.unsubViewStore) {
-      try {
-        this.unsubViewStore();
-      } catch (_) {}
-      this.unsubViewStore = null;
-    }
-    if (this.unsubDocumentStore) {
-      try {
-        this.unsubDocumentStore();
-      } catch (_) {}
-      this.unsubDocumentStore = null;
-    }
-  }
-  async setTarget(lineageView, nodeId, opts = {}) {
-    if (!lineageView || !nodeId || this.closing)
-      return;
-    const docState = lineageView.documentStore.getValue();
-    if (!docState.document.content[nodeId])
-      return;
-    this.detachSubscriptions();
-    if (this.lineageView === lineageView && this.nodeId === nodeId && this.markdownView) {
-      this.section = docState.sections.id_section[nodeId] || "";
-      this.pendingNodeId = null;
-      this.attachSubscriptions();
-      try {
-        this.leaf?.updateHeader?.();
-      } catch (_) {}
-      if (opts.focus)
-        this.focusEditor();
-      return;
-    }
-    this.flushSync();
-    this.lineageView = lineageView;
-    this.lineageLeafId = lineageView.leaf?.id || this.lineageLeafId;
-    this.lineageFilePath = lineageView.file?.path || this.lineageFilePath;
-    this.nodeId = nodeId;
-    this.pendingNodeId = null;
-    this.section = docState.sections.id_section[nodeId] || "";
-    const content = docState.document.content[nodeId]?.content ?? "";
-    try {
-      await this.ensureMarkdownView(lineageView);
-    } catch (e) {
-      console.error("Lineage card page editor error", e);
-      this.showMessage("Не удалось открыть редактор Obsidian");
-      return;
-    }
-    if (this.closing)
-      return;
-    const latest = lineageView.documentStore.getValue();
-    const latestContent = latest.document.content[nodeId]?.content ?? content;
-    this.lastSyncedContent = latestContent;
-    this.setEditorContent(latestContent);
-    this.moveCursorToEnd();
-    this.attachSubscriptions();
-    try {
-      this.leaf?.updateHeader?.();
-    } catch (_) {}
-    if (opts.focus)
-      this.focusEditor();
-  }
-  handleKeydown(e) {
-    if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey)
-      return;
-    if (e.key === "Enter") {
+
+// src/view/actions/keyboard-shortcuts/helpers/commands/default-view-hotkeys.ts
+var defaultViewHotkeys = () => [
+  ...navigateCommands(),
+  ...editCommands(),
+  ...createCommands(),
+  ...moveCommands(),
+  ...mergeCommands(),
+  ...clipboardCommands(),
+  ...historyCommands(),
+  ...selectionCommands(),
+  ...scrollCommands(),
+  {
+    name: "delete_card",
+    callback: (view, e) => {
+      const document2 = view.viewStore.getValue().document;
       e.preventDefault();
       e.stopPropagation();
-      e.stopImmediatePropagation();
-      this.saveAndClose();
-    } else if (e.key.toLowerCase() === "s") {
+      deleteNode(view, document2.activeNode, true);
+    },
+    hotkeys: [
+      { key: "Backspace", modifiers: ["Mod"], editorState: "editor-off" }
+    ]
+  },
+  {
+    name: "toggle_search_input",
+    callback: (view, e) => {
       e.preventDefault();
       e.stopPropagation();
-      e.stopImmediatePropagation();
-      this.flushSync();
-    }
-  }
-  async saveAndClose() {
-    if (this.closing)
-      return;
-    this.flushSync();
-    this.closing = true;
-    const lv = this.lineageView;
-    const leaf = this.leaf;
-    try {
-      leaf?.detach();
-    } catch (_) {}
-    this.closing = false;
-    if (lv?.leaf && lv.plugin?.app?.workspace.getLeavesOfType(LINEAGE_VIEW_TYPE).includes(lv.leaf)) {
-      try {
-        lv.plugin.app.workspace.setActiveLeaf(lv.leaf, { focus: true });
-        requestAnimationFrame(() => {
-          try {
-            lv.contentEl?.focus?.();
-          } catch (_) {}
-        });
-      } catch (_) {}
-    }
-  }
-  async destroyMarkdownView() {
-    if (this.editorChangeCleanup) {
-      try {
-        this.editorChangeCleanup();
-      } catch (_) {}
-      this.editorChangeCleanup = null;
-    }
-    if (this.pendingSyncTimer) {
-      clearTimeout(this.pendingSyncTimer);
-      this.pendingSyncTimer = null;
-    }
-    const mv = this.markdownView;
-    this.markdownView = null;
-    this.markdownViewFile = null;
-    if (mv) {
-      try {
-        const file = mv.file;
-        mv.file = null;
-        if (file)
-          await mv.onUnloadFile(file);
-      } catch (e) {
-        console.error("Lineage card page cleanup error", e);
-      }
-    }
-    if (this.editorHost)
-      this.editorHost.empty();
-  }
-  async onClose() {
-    this.opened = false;
-    if (this.windowKeyHandler) {
-      window.removeEventListener("keydown", this.windowKeyHandler, true);
-      this.windowKeyHandler = null;
-    }
-    if (this.restoreTimer) {
-      clearTimeout(this.restoreTimer);
-      this.restoreTimer = null;
-    }
-    try {
-      this.flushSync();
-    } catch (_) {}
-    this.closing = true;
-    this.detachSubscriptions();
-    await this.destroyMarkdownView();
-    this.lineageView = null;
-    this.nodeId = null;
-    this.closing = false;
-  }
-};
-var findCardPageView = (lineageView) => {
-  const ws = lineageView.plugin.app.workspace;
-  const leaves = ws.getLeavesOfType(LINEAGE_CARD_PAGE_VIEW_TYPE);
-  const leafId = lineageView.leaf?.id;
-  const filePath = lineageView.file?.path;
-  for (const leaf of leaves) {
-    const page = leaf.view;
-    if (!(page instanceof LineageCardPageView))
-      continue;
-    if (page.lineageLeafId && leafId && page.lineageLeafId === leafId)
-      return page;
-    if (!page.lineageLeafId && filePath && page.lineageFilePath === filePath)
-      return page;
-  }
-  return null;
-};
-var closeCardEditorPagesForLineageView = (lineageView) => {
-  const ws = lineageView.plugin?.app?.workspace;
-  if (!ws)
-    return;
-  const leaves = ws.getLeavesOfType(LINEAGE_CARD_PAGE_VIEW_TYPE);
-  for (const leaf of leaves) {
-    const page = leaf.view;
-    if (!(page instanceof LineageCardPageView))
-      continue;
-    if (page.lineageView === lineageView || page.lineageLeafId && page.lineageLeafId === lineageView.leaf?.id) {
-      try {
-        page.flushSync();
-      } catch (_) {}
-      try {
-        leaf.detach();
-      } catch (_) {}
-    }
-  }
-};
-var openCardEditorModal = async (view) => {
-  const viewState = view.viewStore.getValue();
-  const activeNode = viewState.document.activeNode;
-  if (!activeNode || !view.file)
-    return;
-  if (viewState.document.editing.activeNodeId) {
-    saveNodeContent(view);
-    setTimeout(() => {
+      view.viewStore.dispatch({ type: "view/search/toggle-input" });
+    },
+    hotkeys: [
+      { key: "/", modifiers: [], editorState: "editor-off" },
+      { key: "f", modifiers: ["Alt"], editorState: "both" }
+    ]
+  },
+  {
+    name: "zoom_in",
+    callback: (view, e) => {
+      e.preventDefault();
+      view.plugin.settings.dispatch({
+        type: "settings/view/set-zoom-level",
+        payload: { direction: "in" }
+      });
+    },
+    hotkeys: [{ key: "=", modifiers: ["Mod"], editorState: "both" }]
+  },
+  {
+    name: "zoom_out",
+    callback: (view, e) => {
+      e.preventDefault();
+      view.plugin.settings.dispatch({
+        type: "settings/view/set-zoom-level",
+        payload: { direction: "out" }
+      });
+    },
+    hotkeys: [{ key: "-", modifiers: ["Mod"], editorState: "both" }]
+  },
+  {
+    name: "zoom_reset",
+    callback: (view, e) => {
+      e.preventDefault();
+      view.plugin.settings.dispatch({
+        type: "settings/view/set-zoom-level",
+        payload: { value: 1 }
+      });
+    },
+    hotkeys: [{ key: "0", modifiers: ["Mod"], editorState: "both" }]
+  },
+  {
+    name: "toggle_outline_mode",
+    callback: (view) => {
+      view.plugin.settings.dispatch({
+        type: "settings/view/modes/toggle-outline-mode"
+      });
+    },
+    hotkeys: [{ key: "o", modifiers: ["Alt"], editorState: "both" }]
+  },
+  {
+    name: "toggle_focus_mode",
+    callback: (view) => {
+      view.plugin.settings.dispatch({
+        type: "settings/view/toggle-focus-mode"
+      });
+    },
+    hotkeys: [
+      { key: "O", modifiers: ["Mod", "Shift"], editorState: "both" }
+    ]
+  },
+  {
+    name: "edit_in_large_editor",
+    callback: (view, e) => {
+      e.preventDefault();
+      e.stopPropagation();
       openCardEditorModal(view);
-    }, 100);
-    return;
-  }
-  const ws = view.plugin.app.workspace;
-  const existing = findCardPageView(view);
-  if (existing) {
-    try {
-      await existing.setTarget(view, activeNode, { focus: true });
-      if (existing.leaf)
-        await ws.revealLeaf(existing.leaf);
-      if (existing.leaf)
-        ws.setActiveLeaf(existing.leaf, { focus: true });
-      existing.focusEditor();
-    } catch (e) {
-      console.error("Lineage card page reuse error", e);
-      new import_obsidian25.Notice("Не удалось открыть редактор: " + (e?.message || e));
-    }
-    return;
-  }
-  let leaf = null;
-  try {
-    const rightGroup = getExistingRightTabGroup(view);
-    if (rightGroup && typeof ws.createLeafInTabGroup === "function") {
-      leaf = ws.createLeafInTabGroup(rightGroup);
-    } else {
-      if (ws.activeLeaf !== view.leaf)
-        ws.setActiveLeaf(view.leaf, { focus: false });
-      leaf = ws.getLeaf("split", "vertical");
-    }
-  } catch (e) {
-    console.error("Lineage card page create leaf error", e);
-  }
-  if (!leaf) {
-    new import_obsidian25.Notice("Не удалось открыть боковую панель редактора");
-    return;
-  }
-  try {
-    await leaf.setViewState({
-      type: LINEAGE_CARD_PAGE_VIEW_TYPE,
-      active: true,
-      state: {
-        lineageLeafId: view.leaf?.id,
-        lineageFilePath: view.file.path,
-        nodeId: activeNode
-      }
-    });
-    const page = leaf.view;
-    if (!(page instanceof LineageCardPageView))
-      throw new Error("Unexpected view type");
-    page.lineageLeafId = view.leaf?.id;
-    page.lineageFilePath = view.file.path;
-    await page.setTarget(view, activeNode, { focus: true });
-    await ws.revealLeaf(leaf);
-    ws.setActiveLeaf(leaf, { focus: true });
-    page.focusEditor();
-  } catch (e) {
-    console.error("Lineage card page open error", e);
-    new import_obsidian25.Notice("Не удалось открыть редактор: " + (e?.message || e));
-    try {
-      leaf.detach();
-    } catch (_) {}
-  }
-};
-
-// Custom addition: visible connections between parent and child cards
-var attachConnectionLayer = (view) => {
-  const mainEl = view.contentEl.querySelector(".lineage-main");
-  const columnsContainer = view.contentEl.querySelector("#columns-container");
-  if (!mainEl || !columnsContainer)
-    return () => {};
-  const doc = mainEl.ownerDocument || document;
-  const svgNS = "http://www.w3.org/2000/svg";
-  const svg = doc.createElementNS(svgNS, "svg");
-  svg.classList.add("lineage-connections-svg");
-  svg.setAttribute("aria-hidden", "true");
-  mainEl.appendChild(svg);
-  let frame = null;
-  let disposed = false;
-  let observedCards = /* @__PURE__ */ new Set();
-  const activeClasses = ["active-node", "active-parent", "active-child"];
-  const isActiveCard = (el) => activeClasses.some((cls) => el.classList.contains(cls));
-  const clearSvg = () => {
-    while (svg.firstChild)
-      svg.removeChild(svg.firstChild);
-  };
-  const cardResizeObserver = new ResizeObserver(() => schedule());
-  const draw = () => {
-    if (disposed)
-      return;
-    const mainRect = mainEl.getBoundingClientRect();
-    const width = Math.round(mainEl.clientWidth);
-    const height = Math.round(mainEl.clientHeight);
-    if (mainRect.width === 0 || mainRect.height === 0 || width === 0 || height === 0) {
-      clearSvg();
-      return;
-    }
-    svg.setAttribute("width", String(width));
-    svg.setAttribute("height", String(height));
-    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-    clearSvg();
-    const margin = 140;
-    const cards = /* @__PURE__ */ new Map();
-    const cardEls = columnsContainer.querySelectorAll(".lineage-card");
-    for (const card of cardEls) {
-      if (!card.id || card.closest(".sidebar") || card.classList.contains("hidden-node"))
-        continue;
-      const rect = card.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0)
-        continue;
-      if (rect.right < mainRect.left - margin || rect.left > mainRect.right + margin || rect.bottom < mainRect.top - margin || rect.top > mainRect.bottom + margin)
-        continue;
-      cards.set(card.id, { el: card, rect });
-      if (!observedCards.has(card)) {
-        cardResizeObserver.observe(card);
-        observedCards.add(card);
-      }
-    }
-    if (cards.size === 0)
-      return;
-    const groups = columnsContainer.querySelectorAll(".group[id^='group-']");
-    for (const group of groups) {
-      const parentId = group.id.slice(6);
-      const parent = cards.get(parentId);
-      if (!parent)
-        continue;
-      const childEls = group.querySelectorAll(".lineage-card");
-      for (const childEl of childEls) {
-        const child = cards.get(childEl.id);
-        if (!child || child === parent)
-          continue;
-        const sr = parent.rect;
-        const tr = child.rect;
-        let sx;
-        let sy;
-        let tx;
-        let ty;
-        let d;
-        const horizontal = tr.left >= sr.right - 4;
-        if (horizontal) {
-          sx = sr.right - mainRect.left + 1.5;
-          sy = sr.top - mainRect.top + sr.height / 2;
-          tx = tr.left - mainRect.left - 1.5;
-          ty = tr.top - mainRect.top + tr.height / 2;
-          const dx = Math.max(16, Math.abs(tx - sx) * 0.55);
-          d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${(sx + dx).toFixed(1)} ${sy.toFixed(1)}, ${(tx - dx).toFixed(1)} ${ty.toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`;
-        } else {
-          const targetBelow = tr.top + tr.height / 2 >= sr.top + sr.height / 2;
-          sx = sr.left - mainRect.left + Math.min(24, Math.max(10, sr.width * 0.04));
-          sy = targetBelow ? sr.bottom - mainRect.top : sr.top - mainRect.top;
-          tx = tr.left - mainRect.left - 1.5;
-          ty = tr.top - mainRect.top + tr.height / 2;
-          const dy = Math.max(14, Math.abs(ty - sy) * 0.55);
-          const dx = Math.max(12, Math.abs(tx - sx) * 0.45);
-          const c1y = sy + (targetBelow ? dy : -dy);
-          d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${sx.toFixed(1)} ${c1y.toFixed(1)}, ${(tx - dx).toFixed(1)} ${ty.toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`;
-        }
-        const active = isActiveCard(parent.el) || isActiveCard(child.el);
-        const path = doc.createElementNS(svgNS, "path");
-        path.setAttribute("d", d);
-        path.setAttribute("class", "lineage-connection-path" + (active ? " is-active" : ""));
-        svg.appendChild(path);
-        const dot = doc.createElementNS(svgNS, "circle");
-        dot.setAttribute("cx", tx.toFixed(1));
-        dot.setAttribute("cy", ty.toFixed(1));
-        dot.setAttribute("r", "2.5");
-        dot.setAttribute("class", "lineage-connection-dot" + (active ? " is-active" : ""));
-        svg.appendChild(dot);
-      }
-    }
-  };
-  const schedule = () => {
-    if (disposed || frame !== null)
-      return;
-    frame = requestAnimationFrame(() => {
-      frame = null;
-      draw();
-    });
-  };
-  const onScroll = () => schedule();
-  const onResize = () => schedule();
-  columnsContainer.addEventListener("scroll", onScroll, true);
-  view.containerEl.addEventListener("scroll", onScroll, true);
-  window.addEventListener("resize", onResize);
-  const containerResizeObserver = new ResizeObserver(() => schedule());
-  containerResizeObserver.observe(mainEl);
-  containerResizeObserver.observe(columnsContainer);
-  const mutationsObserver = new MutationObserver((mutations) => {
-    const relevant = mutations.some((m) => {
-      const target = m.target;
-      if (target && target.closest && target.closest(".cm-editor"))
-        return false;
-      return true;
-    });
-    if (relevant)
-      schedule();
-  });
-  mutationsObserver.observe(columnsContainer, {
-    childList: true,
-    subtree: true,
-    attributes: true,
-    attributeFilter: ["class", "style", "id"]
-  });
-  const rootObserver = new MutationObserver(() => schedule());
-  rootObserver.observe(view.containerEl, {
-    attributes: true,
-    attributeFilter: ["class", "style"]
-  });
-  schedule();
-  return () => {
-    disposed = true;
-    if (frame !== null)
-      cancelAnimationFrame(frame);
-    columnsContainer.removeEventListener("scroll", onScroll, true);
-    view.containerEl.removeEventListener("scroll", onScroll, true);
-    window.removeEventListener("resize", onResize);
-    containerResizeObserver.disconnect();
-    cardResizeObserver.disconnect();
-    observedCards.clear();
-    mutationsObserver.disconnect();
-    rootObserver.disconnect();
-    svg.remove();
-  };
-};
-
-// Custom addition: Lineage appearance themes
-var LINEAGE_CUSTOM_THEME_DEFAULTS = {
-  containerBg: "#1b1b1d",
-  activeNodeBg: "#2a2b2f",
-  activeBranchBg: "#393a40",
-  activeNodeText: "#ececef",
-  activeBranchText: "#e8e8ea",
-  accentColor: "#8ab4f8",
-  radius: 10
-};
-var LINEAGE_CUSTOM_THEME_FIELDS = [
-  { key: "containerBg", label: "Фон холста", type: "color" },
-  { key: "activeNodeBg", label: "Фон активной цепочки", type: "color" },
-  { key: "activeBranchBg", label: "Фон соседних карточек", type: "color" },
-  { key: "activeNodeText", label: "Текст активной цепочки", type: "color" },
-  { key: "activeBranchText", label: "Текст соседних карточек", type: "color" },
-  { key: "accentColor", label: "Акцент", type: "color" },
-  { key: "radius", label: "Скругление карточек", type: "range", min: 0, max: 24, step: 1 }
-];
-var normalizeCustomThemeColor = (value, fallback) => {
-  if (typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value.trim())) {
-    return value.trim().toLowerCase();
-  }
-  return fallback;
-};
-var normalizeCustomThemeRadius = (value, fallback) => {
-  const num = typeof value === "number" ? value : parseInt(value, 10);
-  if (!Number.isFinite(num)) return fallback;
-  return Math.max(0, Math.min(24, Math.round(num)));
-};
-var getCustomThemeConfig = (plugin) => {
-  const raw = plugin?.settings?.getValue?.().view?.customTheme || {};
-  const d = LINEAGE_CUSTOM_THEME_DEFAULTS;
-  return {
-    containerBg: normalizeCustomThemeColor(raw.containerBg, d.containerBg),
-    activeNodeBg: normalizeCustomThemeColor(raw.activeNodeBg, d.activeNodeBg),
-    activeBranchBg: normalizeCustomThemeColor(raw.activeBranchBg, d.activeBranchBg),
-    activeNodeText: normalizeCustomThemeColor(raw.activeNodeText, d.activeNodeText),
-    activeBranchText: normalizeCustomThemeColor(raw.activeBranchText, d.activeBranchText),
-    accentColor: normalizeCustomThemeColor(raw.accentColor, d.accentColor),
-    radius: normalizeCustomThemeRadius(raw.radius, d.radius)
-  };
-};
-var buildCustomThemeCss = (config) => `body .lineage-theme-custom .lineage-view {
-  --background-container: ${config.containerBg};
-  --background-active-node: ${config.activeNodeBg};
-  --background-active-parent: ${config.activeBranchBg};
-  --color-active-parent: ${config.activeBranchText};
-  --text-normal: ${config.activeNodeText};
-  --background-primary: ${config.activeNodeBg};
-  --background-secondary: ${config.containerBg};
-  --background-modifier-border: color-mix(in srgb, ${config.activeBranchText} 28%, transparent);
-  --text-muted: color-mix(in srgb, ${config.activeBranchText} 72%, transparent);
-  --text-faint: color-mix(in srgb, ${config.activeBranchText} 50%, transparent);
-  --lineage-accent: ${config.accentColor};
-  --lineage-accent-faint: color-mix(in srgb, ${config.accentColor} 65%, transparent);
-  --lineage-color-selection: ${config.accentColor};
-  --lineage-color-selection-faint: color-mix(in srgb, ${config.accentColor} 65%, transparent);
-  --link-color: ${config.accentColor};
-  --link-color-hover: color-mix(in srgb, ${config.accentColor} 80%, white);
-  --lineage-theme-radius: ${config.radius}px;
-  --lineage-theme-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
-  background-image: none;
-}
-`;
-var applyCustomThemeCss = (config) => {
-  let styleEl = document.getElementById("lineage-custom-theme-vars");
-  if (!styleEl) {
-    styleEl = document.createElement("style");
-    styleEl.id = "lineage-custom-theme-vars";
-    document.head.appendChild(styleEl);
-  }
-  styleEl.textContent = buildCustomThemeCss(config);
-};
-var LINEAGE_THEMES = [
-  {
-    id: "default",
-    name: "По умолчанию",
-    description: "Стандартное оформление Lineage с вашими текущими настройками.",
-    swatches: ["#292929", "#545454", "#55b1ae"]
+    },
+    hotkeys: [
+      { key: "E", modifiers: ["Mod", "Shift"], editorState: "both" }
+    ]
   },
   {
-    id: "gingko",
-    name: "Gingko",
-    description: "Синий холст, белая активная карточка и голубая ветка — визуальный стиль Gingko Writer.",
-    swatches: ["#2f8cc0", "#5aa7d6", "#f7f7f5", "#8bc34a"]
+    name: "split_section",
+    callback: (view, e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openSplitNodeModal(view);
+    },
+    hotkeys: [
+      { key: "S", modifiers: ["Mod", "Shift"], editorState: "both" }
+    ]
   },
   {
-    id: "graphite",
-    name: "Графит",
-    description: "Спокойная тёмно-серая тема с мягкими карточками и синим акцентом.",
-    swatches: ["#1c1c1e", "#2a2b2f", "#8ab4f8"]
-  },
-  {
-    id: "nord",
-    name: "Nord",
-    description: "Холодная сине-серая палитра для длинных сессий.",
-    swatches: ["#242933", "#3b4252", "#88c0d0"]
-  },
-  {
-    id: "paper",
-    name: "Бумага",
-    description: "Тёплая светлая тема с шрифтом с засечками — как листы бумаги.",
-    swatches: ["#d9cdbb", "#fbf5e8", "#9c5a2e"]
-  },
-  {
-    id: "sage",
-    name: "Шалфей",
-    description: "Мягкая тёмно-зелёная тема с более скруглёнными карточками.",
-    swatches: ["#1c2620", "#283a30", "#86c9a5"]
-  },
-  {
-    id: "contrast",
-    name: "Контраст",
-    description: "Максимально контрастная тёмная тема с ярким жёлтым акцентом.",
-    swatches: ["#0d0d0d", "#1f1f1f", "#ffd166"]
-  },
-  {
-    id: "custom",
-    name: "Своя тема",
-    description: "Настраиваемые цвета холста, активной цепочки, соседних карточек и акцента.",
-    swatches: ["#1b1b1d", "#2a2b2f", "#393a40", "#8ab4f8"]
-  }
-];
-var getThemePreset = (plugin) => {
-  const raw = plugin.settings.getValue().view.themePreset || "default";
-  return LINEAGE_THEMES.some((theme) => theme.id === raw) ? raw : "default";
-};
-var applyThemePreset = (view, preset) => {
-  const value = LINEAGE_THEMES.some((theme) => theme.id === preset) ? preset : "default";
-  for (const theme of LINEAGE_THEMES) {
-    view.containerEl.classList.toggle("lineage-theme-" + theme.id, theme.id === value);
-  }
-  applyCustomThemeCss(getCustomThemeConfig(view.plugin));
-};
-var ThemePickerModal = class extends import_obsidian25.Modal {
-  constructor(plugin) {
-    super(plugin.app);
-    this.plugin = plugin;
-  }
-  onOpen() {
-    this.modalEl.addClass("lineage-theme-modal");
-    this.setTitle("Тема оформления Lineage");
-    this.render();
-  }
-  render() {
-    this.contentEl.empty();
-    const active = getThemePreset(this.plugin);
-    const customConfig = getCustomThemeConfig(this.plugin);
-    const list = this.contentEl.createDiv({ cls: "lineage-theme-list" });
-    for (const theme of LINEAGE_THEMES) {
-      const option = list.createEl("button", {
-        cls: "lineage-theme-option" + (theme.id === active ? " is-selected" : "")
-      });
-      option.type = "button";
-      const swatches = option.createDiv({ cls: "lineage-theme-swatches" });
-      const swatchColors = theme.id === "custom" ? [customConfig.containerBg, customConfig.activeNodeBg, customConfig.activeBranchBg, customConfig.accentColor] : theme.swatches;
-      for (const color of swatchColors) {
-        const swatch = swatches.createDiv({ cls: "lineage-theme-swatch" });
-        swatch.style.backgroundColor = color;
-      }
-      const text = option.createDiv({ cls: "lineage-theme-text" });
-      text.createDiv({
-        cls: "lineage-theme-name",
-        text: theme.name + (theme.id === active ? " ✓" : "")
-      });
-      text.createDiv({ cls: "lineage-theme-desc", text: theme.description });
-      option.addEventListener("click", () => {
-        this.plugin.settings.dispatch({
-          type: "settings/view/set-theme-preset",
-          payload: { preset: theme.id }
-        });
-        if (theme.id === "custom") {
-          this.render();
-          new import_obsidian25.Notice("Тема Lineage: " + theme.name + " — настройте цвета ниже");
-        } else {
-          this.close();
-          new import_obsidian25.Notice("Тема Lineage: " + theme.name);
-        }
-      });
-    }
-    if (active === "custom") {
-      this.renderCustomEditor(customConfig);
-    }
-  }
-  updateCustomTheme(key, value) {
-    this.plugin.settings.dispatch({
-      type: "settings/view/custom-theme/set",
-      payload: { key, value }
-    });
-  }
-  renderCustomEditor(config) {
-    const section = this.contentEl.createDiv({ cls: "lineage-custom-theme-editor" });
-    section.createDiv({ cls: "lineage-custom-theme-heading", text: "Настройка своей темы" });
-    section.createDiv({ cls: "lineage-custom-theme-hint", text: "Изменения применяются сразу и сохраняются автоматически." });
-    for (const field of LINEAGE_CUSTOM_THEME_FIELDS) {
-      const row = section.createDiv({ cls: "lineage-custom-theme-row" });
-      row.createEl("label", { cls: "lineage-custom-theme-label", text: field.label });
-      const control = row.createDiv({ cls: "lineage-custom-theme-control" });
-      if (field.type === "range") {
-        const range = control.createEl("input", { cls: "lineage-custom-theme-range" });
-        range.type = "range";
-        range.min = String(field.min);
-        range.max = String(field.max);
-        range.step = String(field.step);
-        range.value = String(config[field.key]);
-        const value = control.createSpan({ cls: "lineage-custom-theme-value", text: config[field.key] + " px" });
-        range.addEventListener("input", () => {
-          value.textContent = range.value + " px";
-          this.updateCustomTheme(field.key, Number(range.value));
-        });
-      } else {
-        const picker = control.createEl("input", { cls: "lineage-custom-theme-color" });
-        picker.type = "color";
-        picker.value = config[field.key];
-        const hex = control.createEl("input", { cls: "lineage-custom-theme-hex" });
-        hex.type = "text";
-        hex.value = config[field.key];
-        picker.addEventListener("input", () => {
-          hex.value = picker.value;
-          this.updateCustomTheme(field.key, picker.value);
-        });
-        hex.addEventListener("change", () => {
-          const normalized = normalizeCustomThemeColor(hex.value, picker.value);
-          hex.value = normalized;
-          picker.value = normalized;
-          this.updateCustomTheme(field.key, normalized);
-        });
-      }
-    }
-    const actions = section.createDiv({ cls: "lineage-custom-theme-actions" });
-    const resetBtn = actions.createEl("button", { text: "Сбросить" });
-    resetBtn.type = "button";
-    resetBtn.addEventListener("click", () => {
-      this.plugin.settings.dispatch({ type: "settings/view/custom-theme/reset" });
-      this.render();
-      new import_obsidian25.Notice("Своя тема сброшена к значениям по умолчанию");
-    });
-    const doneBtn = actions.createEl("button", { cls: "mod-cta", text: "Готово" });
-    doneBtn.type = "button";
-    doneBtn.addEventListener("click", () => this.close());
-  }
-};
-var openThemePickerModal = (plugin) => {
-  new ThemePickerModal(plugin).open();
-};
-
-// Custom addition: document structure tab in native left sidebar
-var toggleDocumentStructure = (view) => {
-  const settings = view.plugin.settings;
-  const state2 = settings.getValue().view;
-  if (!state2.showLeftSidebar) {
-    settings.dispatch({
-      type: "view/left-sidebar/set-active-tab",
-      payload: { tab: "structure" }
-    });
-    settings.dispatch({ type: "view/left-sidebar/toggle" });
-  } else if (state2.leftSidebarActiveTab !== "structure") {
-    settings.dispatch({
-      type: "view/left-sidebar/set-active-tab",
-      payload: { tab: "structure" }
-    });
-  } else {
-    settings.dispatch({ type: "view/left-sidebar/toggle" });
-  }
-};
-var attachDocumentOutlinePanel = (view) => {
-  const sidebar = view.contentEl.querySelector(".sidebar");
-  const headerButtons = sidebar?.querySelector(".sidebar-tabs-header .tab-header-buttons");
-  if (!sidebar || !headerButtons)
-    return () => {};
-  const tabBtn = document.createElement("button");
-  tabBtn.type = "button";
-  tabBtn.addClasses(["clickable-icon", "nav-action-button", "lineage-structure-tab-button", "svelte-1scmxe1"]);
-  tabBtn.setAttribute("aria-label", lang.sidebar_tab_structure);
-  tabBtn.title = lang.sidebar_tab_structure;
-  tabBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>`;
-  headerButtons.appendChild(tabBtn);
-  const content = document.createElement("div");
-  content.addClass("lineage-structure-content");
-  const list = content.createDiv({ cls: "lineage-document-outline-list" });
-  sidebar.appendChild(content);
-  let collapsed = /* @__PURE__ */ new Set();
-  let frame = null;
-  let disposed = false;
-  let activeRow = null;
-  const cleanTitle = (contentText) => {
-    const line = (contentText || "").split("\n").map((l) => l.trim()).find(Boolean) || "";
-    const cleaned = line.replace(/^#{1,6}\s+/, "").replace(/^[-*+]\s+/, "").replace(/^\[[ xX]\]\s*/, "").replace(/!?\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|([^\]]+))?\]\]/g, (_, a, b) => b || a).replace(/[*_`~]/g, "").trim();
-    return cleaned || "(пусто)";
-  };
-  const buildTree = (documentState) => {
-    const nodes = /* @__PURE__ */ new Map();
-    const roots = [];
-    const document2 = documentState.document;
-    for (const column of document2.columns || []) {
-      for (const group of column.groups || []) {
-        for (const id2 of group.nodes || []) {
-          const node = {
-            id: id2,
-            section: documentState.sections.id_section[id2] || "",
-            title: cleanTitle(document2.content[id2]?.content || ""),
-            children: []
-          };
-          nodes.set(id2, node);
-          const parent = nodes.get(group.parentId);
-          if (parent)
-            parent.children.push(node);
-          else
-            roots.push(node);
-        }
-      }
-    }
-    return roots;
-  };
-  const renderNode = (node, container, depth) => {
-    const row = container.createDiv({ cls: "lineage-document-outline-row" });
-    row.style.paddingLeft = 6 + depth * 12 + "px";
-    row.dataset.nodeId = node.id;
-    const hasChildren = node.children.length > 0;
-    if (hasChildren) {
-      const toggle = row.createEl("button", {
-        cls: "lineage-document-outline-toggle",
-        text: collapsed.has(node.id) ? "▸" : "▾",
-        attr: { "aria-label": "Свернуть/развернуть" }
-      });
-      toggle.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (collapsed.has(node.id))
-          collapsed.delete(node.id);
-        else
-          collapsed.add(node.id);
-        schedule();
-      });
-    } else {
-      row.createSpan({ cls: "lineage-document-outline-toggle is-empty", text: "•" });
-    }
-    if (node.section)
-      row.createSpan({ cls: "lineage-document-outline-section", text: node.section });
-    const title = row.createSpan({ cls: "lineage-document-outline-title", text: node.title });
-    title.title = node.title;
-    row.addEventListener("click", () => {
-      if (isEditing(view))
+    name: "toggle_task_done",
+    callback: (view, e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (isEditing(view)) {
         saveNodeContent(view);
+        setTimeout(() => {
+          toggleActiveTask(view);
+        }, 120);
+      } else {
+        toggleActiveTask(view);
+      }
+    },
+    hotkeys: [
+      { key: "T", modifiers: ["Mod", "Shift"], editorState: "both" }
+    ]
+  },
+  {
+    name: "choose_theme",
+    callback: (view, e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openThemePickerModal(view.plugin);
+    },
+    hotkeys: [
+      { key: "Y", modifiers: ["Mod", "Shift"], editorState: "both" }
+    ]
+  },
+  {
+    name: "toggle_collapse",
+    callback: (view, e) => {
+      e.preventDefault();
+      if (!get_store_value(singleColumnStore(view)))
+        return;
+      view.viewStore.dispatch({
+        type: "view/outline/toggle-collapse-node",
+        payload: {
+          id: view.viewStore.getValue().document.activeNode
+        }
+      });
+    },
+    hotkeys: [{ key: "=", modifiers: ["Alt"], editorState: "both" }]
+  },
+  {
+    name: "toggle_collapse_all",
+    callback: (view, e) => {
+      e.preventDefault();
+      if (!get_store_value(singleColumnStore(view)))
+        return;
+      view.viewStore.dispatch({
+        type: "view/outline/toggle-collapse-all"
+      });
+    },
+    hotkeys: [{ key: "=", modifiers: ["Alt", "Mod"], editorState: "both" }]
+  }
+];
+
+// src/lang/hotkey-groups.ts
+var hotkeyGroups = {
+  [lang.hkg_create_nodes]: /* @__PURE__ */ new Set([
+    "add_child",
+    "add_below",
+    "add_above",
+    "add_parent_sibling",
+    "add_child_and_split",
+    "add_below_and_split",
+    "add_above_and_split"
+  ]),
+  [lang.hkg_edit_nodes]: /* @__PURE__ */ new Set([
+    "enable_edit_mode",
+    "enable_edit_mode_and_place_cursor_at_start",
+    "enable_edit_mode_and_place_cursor_at_end",
+    "disable_edit_mode",
+    "save_changes_and_exit_card"
+  ]),
+  [lang.hkg_move_nodes]: /* @__PURE__ */ new Set([
+    "move_node_up",
+    "move_node_down",
+    "move_node_right",
+    "move_node_left"
+  ]),
+  [lang.hkg_merge_nodes]: /* @__PURE__ */ new Set([
+    "merge_with_node_above",
+    "merge_with_node_below"
+  ]),
+  [lang.hkg_delete_nodes]: /* @__PURE__ */ new Set(["delete_card"]),
+  [lang.hkg_navigation]: /* @__PURE__ */ new Set([
+    "go_up",
+    "go_down",
+    "go_right",
+    "go_left",
+    "go_to_beginning_of_group",
+    "go_to_end_of_group",
+    "go_to_beginning_of_column",
+    "go_to_end_of_column",
+    "navigate_back",
+    "navigate_forward",
+    "navigate_to_previous_node",
+    "navigate_to_next_node",
+    "select_parent",
+    "go_to_branch_root",
+    "select_previous_branch",
+    "select_next_branch",
+    "open_branch_switcher"
+  ]),
+  [lang.hkg_selection]: /* @__PURE__ */ new Set([
+    "extend_select_up",
+    "extend_select_down",
+    "extend_select_to_start_of_group",
+    "extend_select_to_end_of_group",
+    "extend_select_to_start_of_column",
+    "extend_select_to_end_of_column",
+    "select_all_nodes"
+  ]),
+  [lang.hkg_history]: /* @__PURE__ */ new Set(["undo_change", "redo_change"]),
+  [lang.hkg_search]: /* @__PURE__ */ new Set(["toggle_search_input"]),
+  [lang.hkg_clipboard]: /* @__PURE__ */ new Set([
+    "copy_node",
+    "copy_node_unformatted",
+    "copy_node_without_subitems",
+    "cut_node",
+    "paste_node"
+  ]),
+  [lang.hkg_scrolling]: /* @__PURE__ */ new Set([
+    "scroll_left",
+    "scroll_right",
+    "scroll_up",
+    "scroll_down",
+    "align_branch"
+  ]),
+  [lang.hkg_zoom]: /* @__PURE__ */ new Set(["zoom_in", "zoom_out", "zoom_reset"]),
+  [lang.hkg_outline]: /* @__PURE__ */ new Set([
+    "toggle_outline_mode",
+    "toggle_collapse",
+    "toggle_collapse_all"
+  ]),
+  [lang.hkg_tools]: /* @__PURE__ */ new Set([
+    "toggle_focus_mode",
+    "edit_in_large_editor",
+    "split_section",
+    "toggle_task_done",
+    "choose_theme"
+  ])
+};
+var hotkeysGroups = Object.fromEntries(
+  Object.entries(hotkeyGroups).map(([group, commands]) => Array.from(commands).map((c) => [c, group])).flat()
+);
+
+// src/stores/view/derived/hotkeys-store.ts
+var ConflictingHotkeys = (view) => derived2(view.viewStore, (state2) => state2.hotkeys.conflictingHotkeys);
+var HotkeysSearchTerm = (view) => derived2(view.viewStore, (state2) => state2.hotkeys.searchTerm);
+
+// src/helpers/array-helpers/group-array-by-property.ts
+var groupArrayByProperty = (array, property, grouped = {}) => {
+  for (const item of array) {
+    const key = String(item[property]);
+    if (!grouped[key]) {
+      grouped[key] = [];
+    }
+    grouped[key].push(item);
+  }
+  for (const key of Object.keys(grouped)) {
+    if (grouped[key].length === 0) {
+      delete grouped[key];
+    }
+  }
+  return grouped;
+};
+
+// src/stores/settings/derived/view-hotkeys-store.ts
+var CustomHotkeysStore = (plugin) => derived(plugin.settings, (state2) => state2.hotkeys.customHotkeys);
+var ViewHotkeysStore = (plugin) => derived([CustomHotkeysStore(plugin)], ([customHotkeys]) => {
+  const viewHotkeys2 = [];
+  for (const defaultViewHotkey of defaultViewHotkeys()) {
+    const customHotkey = customHotkeys[defaultViewHotkey.name];
+    const hotkeys = defaultViewHotkey.hotkeys.map(
+      (hotkey, i) => {
+        let isCustom = false;
+        const persistedHotkey = i === 0 && customHotkey?.primary ? customHotkey.primary : i === 1 && customHotkey?.secondary ? customHotkey?.secondary : null;
+        if (persistedHotkey) {
+          if ("key" in persistedHotkey) {
+            isCustom = persistedHotkey.key.length > 0 && (hotkey.key !== persistedHotkey.key || hotkey.modifiers.join("") !== persistedHotkey.modifiers.join(""));
+            hotkey.key = persistedHotkey.key;
+            hotkey.modifiers = persistedHotkey.modifiers;
+          }
+          if ("editorState" in persistedHotkey) {
+            isCustom = persistedHotkey.editorState !== hotkey.editorState;
+            hotkey.editorState = persistedHotkey.editorState;
+          }
+        }
+        return {
+          ...hotkey,
+          string_representation: hotkeyToString(hotkey),
+          isCustom
+        };
+      }
+    );
+    viewHotkeys2.push({
+      ...defaultViewHotkey,
+      hotkeys,
+      group: hotkeysGroups[defaultViewHotkey.name]
+    });
+  }
+  return viewHotkeys2;
+});
+var ConflictLabeledHotkeysStore = (view) => derived(
+  [ViewHotkeysStore(view.plugin), ConflictingHotkeys(view)],
+  ([hotkeys, conflicts]) => {
+    let numberOfConflictingHotkeys = 0;
+    const groupedByHotkey = /* @__PURE__ */ new Map();
+    for (const viewHotkey of hotkeys) {
+      for (const hotkey of viewHotkey.hotkeys) {
+        delete hotkey.obsidianConflict;
+        delete hotkey.pluginConflict;
+        const conflict = conflicts.get(
+          hotkey.string_representation
+        );
+        if (conflict) {
+          hotkey.obsidianConflict = conflict;
+          numberOfConflictingHotkeys++;
+        } else {
+          let set = groupedByHotkey.get(
+            hotkey.string_representation
+          );
+          if (!set) {
+            set = /* @__PURE__ */ new Set();
+            groupedByHotkey.set(
+              hotkey.string_representation,
+              set
+            );
+          }
+          set.add(viewHotkey);
+        }
+      }
+    }
+    const conflicting = [...groupedByHotkey.entries()].filter(
+      (v) => v[1].size > 1
+    );
+    for (const [string_representation, hotkeys2] of conflicting) {
+      const conflicting2 = Array.from(hotkeys2).map((h) => h.name).join(", ");
+      for (const pluginHotkey of hotkeys2) {
+        for (const hotkey of pluginHotkey.hotkeys) {
+          if (!hotkey.key)
+            continue;
+          if (hotkey.string_representation === string_representation) {
+            hotkey.pluginConflict = conflicting2;
+            numberOfConflictingHotkeys++;
+          }
+        }
+      }
+    }
+    return {
+      hotkeys: [...hotkeys],
+      numberOfConflictingHotkeys
+    };
+  }
+);
+var FilteredHotkeysStore = (view) => derived(
+  [
+    ConflictLabeledHotkeysStore(view),
+    HotkeysSearchTerm(view),
+    OutlineModeStore(view)
+  ],
+  ([hotkeys, searchTerm, outlineMode]) => {
+    let array = [];
+    if (searchTerm) {
+      array = hotkeys.hotkeys.filter((c) => {
+        const fullName = getDynamicLabel(
+          c.name,
+          outlineMode
+        ).toLowerCase();
+        return fullName.includes(searchTerm) || c.group.toLowerCase().includes(searchTerm);
+      });
+    } else
+      array = hotkeys.hotkeys;
+    return {
+      hotkeys: groupArrayByProperty(array, "group", {
+        [lang.hkg_create_nodes]: [],
+        [lang.hkg_edit_nodes]: [],
+        [lang.hkg_move_nodes]: [],
+        [lang.hkg_merge_nodes]: [],
+        [lang.hkg_delete_nodes]: [],
+        [lang.hkg_clipboard]: [],
+        [lang.hkg_navigation]: [],
+        [lang.hkg_selection]: [],
+        [lang.hkg_scrolling]: [],
+        [lang.hkg_history]: [],
+        [lang.hkg_search]: [],
+        [lang.hkg_zoom]: [],
+        [lang.hkg_outline]: [],
+        [lang.hkg_tools]: []
+      }),
+      numberOfConflictingHotkeys: hotkeys.numberOfConflictingHotkeys
+    };
+  }
+);
+
+// src/view/components/container/modals/hotkeys/hotkeys.svelte
+function add_css38(target) {
+  append_styles(target, "svelte-1kffelc", ".groups.svelte-1kffelc{width:500px;display:flex;flex-direction:column;gap:var(--size-4-2);overflow-y:auto;flex:1\n    }@media(max-width: 720px){.groups.svelte-1kffelc{width:fit-content}}");
+}
+function get_each_context15(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[6] = list[i][0];
+  child_ctx[7] = list[i][1];
+  return child_ctx;
+}
+function create_each_block15(key_1, ctx) {
+  let first;
+  let group_1;
+  let current;
+  group_1 = new group_default2({
+    props: {
+      groupName: (
+        /*groupName*/
+        ctx[6]
+      ),
+      group: (
+        /*group*/
+        ctx[7]
+      ),
+      labelState: (
+        /*labelState*/
+        ctx[0]
+      )
+    }
+  });
+  return {
+    key: key_1,
+    first: null,
+    c() {
+      first = empty();
+      create_component(group_1.$$.fragment);
+      this.first = first;
+    },
+    m(target, anchor) {
+      insert(target, first, anchor);
+      mount_component(group_1, target, anchor);
+      current = true;
+    },
+    p(new_ctx, dirty) {
+      ctx = new_ctx;
+      const group_1_changes = {};
+      if (dirty & /*$store*/
+      2)
+        group_1_changes.groupName = /*groupName*/
+        ctx[6];
+      if (dirty & /*$store*/
+      2)
+        group_1_changes.group = /*group*/
+        ctx[7];
+      if (dirty & /*labelState*/
+      1)
+        group_1_changes.labelState = /*labelState*/
+        ctx[0];
+      group_1.$set(group_1_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(group_1.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(group_1.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(first);
+      }
+      destroy_component(group_1, detaching);
+    }
+  };
+}
+function create_fragment101(ctx) {
+  let div1;
+  let front;
+  let t0;
+  let div0;
+  let each_blocks = [];
+  let each_1_lookup = /* @__PURE__ */ new Map();
+  let t1;
+  let numberofconflicts;
+  let current;
+  front = new front_default({});
+  let each_value = ensure_array_like(Object.entries(
+    /*$store*/
+    ctx[1].hotkeys
+  ));
+  const get_key = (ctx2) => (
+    /*groupName*/
+    ctx2[6]
+  );
+  for (let i = 0; i < each_value.length; i += 1) {
+    let child_ctx = get_each_context15(ctx, each_value, i);
+    let key = get_key(child_ctx);
+    each_1_lookup.set(key, each_blocks[i] = create_each_block15(key, child_ctx));
+  }
+  numberofconflicts = new status_bar_default({
+    props: {
+      conflicts: (
+        /*$store*/
+        ctx[1].numberOfConflictingHotkeys
+      )
+    }
+  });
+  return {
+    c() {
+      div1 = element("div");
+      create_component(front.$$.fragment);
+      t0 = space();
+      div0 = element("div");
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        each_blocks[i].c();
+      }
+      t1 = space();
+      create_component(numberofconflicts.$$.fragment);
+      attr(div0, "class", "groups svelte-1kffelc");
+      attr(div1, "class", "lineage-modal lineage-modal--full-height");
+    },
+    m(target, anchor) {
+      insert(target, div1, anchor);
+      mount_component(front, div1, null);
+      append(div1, t0);
+      append(div1, div0);
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        if (each_blocks[i]) {
+          each_blocks[i].m(div0, null);
+        }
+      }
+      append(div1, t1);
+      mount_component(numberofconflicts, div1, null);
+      current = true;
+    },
+    p(ctx2, [dirty]) {
+      if (dirty & /*Object, $store, labelState*/
+      3) {
+        each_value = ensure_array_like(Object.entries(
+          /*$store*/
+          ctx2[1].hotkeys
+        ));
+        group_outros();
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value, each_1_lookup, div0, outro_and_destroy_block, create_each_block15, null, get_each_context15);
+        check_outros();
+      }
+      const numberofconflicts_changes = {};
+      if (dirty & /*$store*/
+      2)
+        numberofconflicts_changes.conflicts = /*$store*/
+        ctx2[1].numberOfConflictingHotkeys;
+      numberofconflicts.$set(numberofconflicts_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(front.$$.fragment, local);
+      for (let i = 0; i < each_value.length; i += 1) {
+        transition_in(each_blocks[i]);
+      }
+      transition_in(numberofconflicts.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(front.$$.fragment, local);
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        transition_out(each_blocks[i]);
+      }
+      transition_out(numberofconflicts.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div1);
+      }
+      destroy_component(front);
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        each_blocks[i].d();
+      }
+      destroy_component(numberofconflicts);
+    }
+  };
+}
+function instance99($$self, $$props, $$invalidate) {
+  let $outlineMode;
+  let $store;
+  const view = getView();
+  const store = FilteredHotkeysStore(view);
+  component_subscribe($$self, store, (value) => $$invalidate(1, $store = value));
+  const outlineMode = OutlineModeStore(view);
+  component_subscribe($$self, outlineMode, (value) => $$invalidate(4, $outlineMode = value));
+  let labelState;
+  $$self.$$.update = () => {
+    if ($$self.$$.dirty & /*$outlineMode*/
+    16) {
+      $: {
+        $$invalidate(0, labelState = { outlineMode: $outlineMode });
+      }
+    }
+  };
+  return [labelState, $store, store, outlineMode, $outlineMode];
+}
+var Hotkeys = class extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance99, create_fragment101, safe_not_equal, {}, add_css38);
+  }
+};
+var hotkeys_default = Hotkeys;
+
+// src/view/actions/keyboard-shortcuts/helpers/keyboard-events/event-to-string.ts
+var eventToString = (event) => {
+  let string = event.key.toUpperCase();
+  if (event.altKey)
+    string += "Alt" /* Alt */;
+  if (isMacLike) {
+    if (event.ctrlKey)
+      string += "Ctrl" /* Ctrl */;
+    if (event.metaKey)
+      string += "Mod" /* Mod */;
+  } else {
+    if (event.ctrlKey)
+      string += "Mod" /* Mod */;
+  }
+  if (event.shiftKey)
+    string += "Shift" /* Shift */;
+  return string;
+};
+
+// src/view/actions/on-escape/helpers/handle-escape-key.ts
+var handleEscapeKey = (view) => {
+  const viewStore = view.viewStore;
+  const value = viewStore.getValue();
+  const search2 = value.search;
+  const controls = value.ui.controls;
+  const selection = value.document.selectedNodes;
+  if (controls.showHelpSidebar || controls.showHistorySidebar || controls.showSettingsSidebar || controls.showStyleRulesModal) {
+    viewStore.dispatch({
+      type: "view/close-modals",
+      payload: {
+        closeAllModals: true
+      }
+    });
+    return true;
+  } else if (value.document.pendingConfirmation.deleteNode.size > 0) {
+    viewStore.dispatch({
+      type: "view/delete-node/reset-confirmation"
+    });
+    return true;
+  } else if (selection.size > 0) {
+    viewStore.dispatch({
+      type: "view/selection/clear-selection"
+    });
+    return true;
+  } else if (search2.query) {
+    viewStore.dispatch({
+      type: "view/search/set-query",
+      payload: {
+        query: ""
+      }
+    });
+    return true;
+  } else if (search2.showInput) {
+    viewStore.dispatch({
+      type: "view/search/toggle-input"
+    });
+    return true;
+  }
+};
+
+// src/view/actions/keyboard-shortcuts/view-hotkeys-action.ts
+var viewHotkeysAction = (target, {
+  view
+}) => {
+  const state2 = {
+    shift: false
+  };
+  const keyboardEventHandler = (event) => {
+    if (event.key === "Escape") {
+      const contain = handleEscapeKey(view);
+      if (contain)
+        return;
+    }
+    if (event.target.localName === "input")
+      return;
+    const command = viewHotkeys.current[eventToString(event)];
+    if (command) {
+      const allow = command.editorState === "editor-on" ? isEditing(view) : command.editorState === "editor-off" ? !isEditing(view) : true;
+      if (allow) {
+        try {
+          command.callback(view, event);
+        } catch (error) {
+          onPluginError(error, "command", command);
+        }
+      }
+    }
+    if (event.shiftKey !== state2.shift) {
+      state2.shift = event.shiftKey;
+      view.viewStore.dispatch({
+        type: event.shiftKey ? "view/keyboard/shift/down" : "view/keyboard/shift/up"
+      });
+    }
+  };
+  const onKeyup = (event) => {
+    if (event.shiftKey !== state2.shift) {
+      state2.shift = event.shiftKey;
+      view.viewStore.dispatch({
+        type: event.shiftKey ? "view/keyboard/shift/down" : "view/keyboard/shift/up"
+      });
+    }
+  };
+  target.addEventListener("keydown", keyboardEventHandler, true);
+  target.addEventListener("keyup", onKeyup);
+  return {
+    destroy: () => {
+      target.removeEventListener("keydown", keyboardEventHandler, true);
+      target.removeEventListener("keyup", onKeyup);
+    }
+  };
+};
+
+// src/view/actions/mouse-wheel-zoom.ts
+var mouseWheelZoom = (element2, view) => {
+  const listener = (e) => {
+    const modKey2 = isMacLike ? e.metaKey : e.ctrlKey;
+    if (!modKey2)
+      return;
+    const delta = e.deltaY;
+    view.plugin.settings.dispatch({
+      type: "settings/view/set-zoom-level",
+      payload: {
+        direction: delta < 0 ? "in" : "out"
+      }
+    });
+  };
+  element2.addEventListener("wheel", listener);
+  return {
+    destroy: () => {
+      element2.removeEventListener("wheel", listener);
+    }
+  };
+};
+
+// src/stores/minimap/subscriptions/effects/minimap-canvas/worker/consts/constants.ts
+var CANVAS_WIDTH_DPX = 176;
+var CANVAS_WIDTH_CPX = CANVAS_WIDTH_DPX * 2;
+var CHAR_WIDTH_CPX = 6;
+var LINE_HEIGHT_CPX = 10;
+var N_CHARS_PER_LINE = CANVAS_WIDTH_CPX / CHAR_WIDTH_CPX;
+var INDENT_BLOCK_WIDTH_CPX = CHAR_WIDTH_CPX;
+var INDENT_BLOCK_SPACE_WIDTH_CPX = CHAR_WIDTH_CPX;
+var INDENT_BLOCK_TOTAL_WIDTH_CPX = INDENT_BLOCK_WIDTH_CPX + INDENT_BLOCK_SPACE_WIDTH_CPX;
+
+// src/view/components/container/minimap/event-handlers/helpers/find-card-at-position.ts
+var findCardAtPosition = (y, ranges, margin = LINE_HEIGHT_CPX) => {
+  const result = Object.values(ranges).find(
+    (range) => y >= range.y_start - margin && y <= range.y_end + margin
+  );
+  return result?.cardId;
+};
+
+// src/view/components/container/minimap/event-handlers/on-canvas-click.ts
+var dpx_to_cpx = (px) => px * (CANVAS_WIDTH_CPX / CANVAS_WIDTH_DPX);
+var cpx_to_dpx = (px) => px * (CANVAS_WIDTH_DPX / CANVAS_WIDTH_CPX);
+var LINE_HEIGHT_DPX = cpx_to_dpx(LINE_HEIGHT_CPX);
+var onCanvasClick = (e, view) => {
+  const minimapStore = view.getMinimapStore();
+  const dom = view.getMinimapDom();
+  const rect = dom.canvasContainer.getBoundingClientRect();
+  const domY = e.clientY - rect.top;
+  const minimapState = minimapStore.getValue();
+  const y = dpx_to_cpx(domY);
+  const ranges = minimapState.ranges.cards;
+  const cardId = findCardAtPosition(y, ranges);
+  if (cardId) {
+    view.viewStore.dispatch({
+      type: "view/set-active-node/mouse",
+      payload: {
+        id: cardId
+      }
+    });
+    focusContainer(view);
+  }
+};
+
+// src/stores/minimap/derived/minimap-ranges.ts
+var MinimapRangesStore = (view) => derived2(view.getMinimapStore(), (state2) => state2.ranges.cards);
+
+// src/view/components/container/minimap/components/indicators.svelte
+function add_css39(target) {
+  append_styles(target, "svelte-1be7f7d", ".active-card-indicator.svelte-1be7f7d{left:-3px;width:180px;position:absolute;background-color:var(--color-base-70);opacity:0.3;mix-blend-mode:lighten}.search-result-indicator.svelte-1be7f7d{left:-3px;width:180px;position:absolute;background-color:var(--color-yellow);opacity:0.3}");
+}
+function get_each_context16(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[8] = list[i];
+  return child_ctx;
+}
+function create_each_block16(ctx) {
+  let div;
+  let div_style_value;
+  return {
+    c() {
+      div = element("div");
+      attr(div, "class", "search-result-indicator svelte-1be7f7d");
+      attr(div, "style", div_style_value = `top:${/*searchResultRange*/
+      ctx[8].y_start}px; height:${/*searchResultRange*/
+      ctx[8].height}px`);
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+    },
+    p(ctx2, dirty) {
+      if (dirty & /*$searchResultsRanges*/
+      2 && div_style_value !== (div_style_value = `top:${/*searchResultRange*/
+      ctx2[8].y_start}px; height:${/*searchResultRange*/
+      ctx2[8].height}px`)) {
+        attr(div, "style", div_style_value);
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+    }
+  };
+}
+function create_fragment102(ctx) {
+  let div1;
+  let div0;
+  let div0_style_value;
+  let t;
+  let each_value = ensure_array_like(
+    /*$searchResultsRanges*/
+    ctx[1]
+  );
+  let each_blocks = [];
+  for (let i = 0; i < each_value.length; i += 1) {
+    each_blocks[i] = create_each_block16(get_each_context16(ctx, each_value, i));
+  }
+  return {
+    c() {
+      div1 = element("div");
+      div0 = element("div");
+      t = space();
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        each_blocks[i].c();
+      }
+      attr(div0, "class", "active-card-indicator svelte-1be7f7d");
+      attr(div0, "style", div0_style_value = `top:${/*$activeCardRange*/
+      ctx[0].y_start}px; height:${/*$activeCardRange*/
+      ctx[0].height}px`);
+      attr(div1, "id", "indicators-container");
+    },
+    m(target, anchor) {
+      insert(target, div1, anchor);
+      append(div1, div0);
+      append(div1, t);
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        if (each_blocks[i]) {
+          each_blocks[i].m(div1, null);
+        }
+      }
+    },
+    p(ctx2, [dirty]) {
+      if (dirty & /*$activeCardRange*/
+      1 && div0_style_value !== (div0_style_value = `top:${/*$activeCardRange*/
+      ctx2[0].y_start}px; height:${/*$activeCardRange*/
+      ctx2[0].height}px`)) {
+        attr(div0, "style", div0_style_value);
+      }
+      if (dirty & /*$searchResultsRanges*/
+      2) {
+        each_value = ensure_array_like(
+          /*$searchResultsRanges*/
+          ctx2[1]
+        );
+        let i;
+        for (i = 0; i < each_value.length; i += 1) {
+          const child_ctx = get_each_context16(ctx2, each_value, i);
+          if (each_blocks[i]) {
+            each_blocks[i].p(child_ctx, dirty);
+          } else {
+            each_blocks[i] = create_each_block16(child_ctx);
+            each_blocks[i].c();
+            each_blocks[i].m(div1, null);
+          }
+        }
+        for (; i < each_blocks.length; i += 1) {
+          each_blocks[i].d(1);
+        }
+        each_blocks.length = each_value.length;
+      }
+    },
+    i: noop,
+    o: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(div1);
+      }
+      destroy_each(each_blocks, detaching);
+    }
+  };
+}
+function instance100($$self, $$props, $$invalidate) {
+  let $activeCardRange;
+  let $searchResultsRanges;
+  const view = getView();
+  const activeCard = activeNodeStore(view);
+  const searchResults = searchStore(view);
+  const ranges = MinimapRangesStore(view);
+  const activeCardRange = derived([activeCard, ranges], ([activeCard2, ranges2]) => {
+    if (activeCard2) {
+      const range = ranges2 === null || ranges2 === void 0 ? void 0 : ranges2[activeCard2];
+      if (range) {
+        const y_start = cpx_to_dpx(range.y_start);
+        const y_end = cpx_to_dpx(range.y_end);
+        return {
+          y_start: y_start + 2 - LINE_HEIGHT_DPX,
+          height: LINE_HEIGHT_DPX + (y_end - y_start) - 1
+        };
+      }
+    }
+    return { y_start: 0, height: 0 };
+  });
+  component_subscribe($$self, activeCardRange, (value) => $$invalidate(0, $activeCardRange = value));
+  const searchResultsRanges = derived([searchResults, ranges], ([searchResults2, ranges2]) => {
+    if (searchResults2) {
+      const searchResultsRanges2 = Array.from(searchResults2.results.keys()).map((searchResult) => {
+        const range = ranges2 === null || ranges2 === void 0 ? void 0 : ranges2[searchResult];
+        if (range) {
+          const y_start = cpx_to_dpx(range.y_start);
+          const y_end = cpx_to_dpx(range.y_end);
+          return {
+            y_start: y_start + 2 - LINE_HEIGHT_DPX,
+            height: LINE_HEIGHT_DPX + (y_end - y_start) - 1
+          };
+        }
+      }).filter((x) => x);
+      return searchResultsRanges2;
+    }
+    return [];
+  });
+  component_subscribe($$self, searchResultsRanges, (value) => $$invalidate(1, $searchResultsRanges = value));
+  return [$activeCardRange, $searchResultsRanges, activeCardRange, searchResultsRanges];
+}
+var Indicators = class extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance100, create_fragment102, safe_not_equal, {}, add_css39);
+  }
+};
+var indicators_default = Indicators;
+
+// src/view/components/container/minimap/event-handlers/on-canvas-wheel.ts
+var onCanvasWheel = (e, view) => {
+  e.preventDefault();
+  view.getMinimapStore().dispatch({
+    type: "minimap/mouse-wheel-scroll",
+    payload: {
+      delta_y_dpx: e.deltaY
+    }
+  });
+};
+
+// src/view/components/container/minimap/event-handlers/create-on-canvas-mousemove.ts
+var import_obsidian26 = require("obsidian");
+var createOnCanvasMousemove = (view) => {
+  let lastActiveCardId = null;
+  let minimapStore;
+  let dom;
+  const hoverHandler = (0, import_obsidian26.debounce)((e) => {
+    if (!(e.buttons === 1 || (isMacLike ? e.metaKey : e.ctrlKey)))
+      return;
+    if (!minimapStore) {
+      minimapStore = view.getMinimapStore();
+      dom = view.getMinimapDom();
+    }
+    const rect = dom.canvas.getBoundingClientRect();
+    const domY = e.clientY - rect.top;
+    const y = dpx_to_cpx(domY);
+    const ranges = minimapStore.getValue().ranges.cards;
+    const cardId = findCardAtPosition(y, ranges, 0);
+    if (cardId && cardId !== lastActiveCardId) {
+      lastActiveCardId = cardId;
       view.viewStore.dispatch({
         type: "view/set-active-node/mouse",
-        payload: { id: node.id }
+        payload: {
+          id: cardId
+        }
       });
-    });
-    const activeId = view.viewStore.getValue().document.activeNode;
-    if (node.id === activeId) {
-      row.addClass("is-active");
-      activeRow = row;
+      focusContainer(view);
     }
-    if (hasChildren && !collapsed.has(node.id)) {
-      const childContainer = container.createDiv({ cls: "lineage-document-outline-children" });
-      for (const child of node.children)
-        renderNode(child, childContainer, depth + 1);
+  }, 100);
+  return (e) => hoverHandler(e);
+};
+
+// src/lib/store/store.ts
+var NO_UPDATE = Symbol("NO_UPDATE");
+var Store = class {
+  constructor(initialValue, reducer, onError, context) {
+    this.subscribers = /* @__PURE__ */ new Set();
+    this.isProcessing = false;
+    this.actionQueue = [];
+    this.reducer = () => this.value;
+    // eslint-disable-next-line no-console
+    this.onError = (error) => console.error(error);
+    this.setContext = (context) => {
+      this.context = context;
+    };
+    this.value = initialValue;
+    if (reducer)
+      this.reducer = reducer;
+    if (onError)
+      this.onError = onError;
+    if (context)
+      this.context = context;
+  }
+  getValue() {
+    return this.value;
+  }
+  dispatch(action) {
+    this.actionQueue.push(action);
+    if (!this.isProcessing) {
+      this.processActionQueue();
     }
+  }
+  set(value) {
+    this.value = value;
+    this.notifySubscribers();
+  }
+  subscribe(run2) {
+    this.subscribers.add(run2);
+    try {
+      run2(this.value, void 0, true);
+    } catch (error) {
+      this.onError(error, "subscriber");
+    }
+    return () => {
+      this.subscribers.delete(run2);
+    };
+  }
+  update(updater) {
+    this.value = updater(this.value);
+    this.notifySubscribers();
+  }
+  processActionQueue() {
+    this.isProcessing = true;
+    while (this.actionQueue.length > 0) {
+      const action = this.actionQueue.shift();
+      try {
+        const newValue = this.reducer(
+          this.value,
+          action,
+          this.context
+        );
+        if (newValue !== NO_UPDATE) {
+          this.value = newValue;
+          this.notifySubscribers(action);
+        }
+      } catch (error) {
+        this.onError(error, "reducer", action);
+      }
+    }
+    this.isProcessing = false;
+  }
+  notifySubscribers(action) {
+    for (const subscriber of this.subscribers) {
+      try {
+        subscriber(this.value, action);
+      } catch (error) {
+        this.onError(error, "subscriber", action);
+      }
+    }
+  }
+};
+
+// src/stores/minimap/default-minimap-state.ts
+var defaultMinimapState = () => ({
+  canvasId: id.canvas(),
+  activeCardId: "",
+  scrollbar: {
+    totalDrawnHeight_cpx: 0,
+    scrollPosition_cpx: 0,
+    containerHeight_cpx: 0
+  },
+  ranges: {
+    cards: {}
+  }
+});
+
+// src/stores/minimap/reducers/update-scroll-position.ts
+var updateScrollPosition = (state2, delta_y_dpx) => {
+  const delta_y_cpx = dpx_to_cpx(delta_y_dpx);
+  if (state2.scrollbar.containerHeight_cpx === 0)
+    return;
+  state2.scrollbar.scrollPosition_cpx = Math.max(
+    0,
+    Math.min(
+      state2.scrollbar.totalDrawnHeight_cpx - state2.scrollbar.containerHeight_cpx,
+      state2.scrollbar.scrollPosition_cpx + delta_y_cpx
+    )
+  );
+};
+
+// src/stores/minimap/subscriptions/actions/set-scrollbar-position/calculate-scroll-delta-to-active-card.ts
+var calculateScrollDeltaToActiveCard = (y_start_cpx, y_end_cpx, totalDrawnHeight_cpx, scrollPosition_cpx, containerHeight_cpx) => {
+  const contentFitsContainer = totalDrawnHeight_cpx <= containerHeight_cpx;
+  if (contentFitsContainer) {
+    return null;
+  }
+  const currentScroll_cpx = scrollPosition_cpx;
+  const visibleStart_cpx = currentScroll_cpx;
+  const visibleEnd_cpx = currentScroll_cpx + containerHeight_cpx;
+  const startIsVisible = y_start_cpx > visibleStart_cpx && y_start_cpx < visibleEnd_cpx;
+  const endIsVisible = y_end_cpx > visibleStart_cpx && y_end_cpx < visibleEnd_cpx;
+  if (startIsVisible && endIsVisible) {
+    return null;
+  }
+  let newScroll_cpx = 0;
+  const range_height_cpx = y_end_cpx - y_start_cpx;
+  const rangeIsTallerThanContainer = range_height_cpx > containerHeight_cpx;
+  if (rangeIsTallerThanContainer) {
+    newScroll_cpx = y_start_cpx;
+  } else {
+    if (!startIsVisible) {
+      newScroll_cpx = y_start_cpx - 10;
+    } else if (!endIsVisible) {
+      newScroll_cpx = y_end_cpx - containerHeight_cpx + 10;
+    }
+  }
+  const maxScroll_cpx = totalDrawnHeight_cpx - containerHeight_cpx;
+  newScroll_cpx = Math.max(0, Math.min(newScroll_cpx, maxScroll_cpx));
+  return newScroll_cpx;
+};
+
+// src/stores/minimap/reducers/derive-scroll-position.ts
+var deriveScrollPosition = (state2) => {
+  const activeCardRange = state2.ranges.cards[state2.activeCardId];
+  if (!activeCardRange)
+    return;
+  const delta_cpx = calculateScrollDeltaToActiveCard(
+    activeCardRange.y_start,
+    activeCardRange.y_end,
+    state2.scrollbar.totalDrawnHeight_cpx,
+    state2.scrollbar.scrollPosition_cpx,
+    state2.scrollbar.containerHeight_cpx
+  );
+  if (typeof delta_cpx === "number") {
+    state2.scrollbar.scrollPosition_cpx = delta_cpx;
+  }
+};
+
+// src/stores/minimap/minimap-reducer.ts
+var updateDocumentState = (state2, action) => {
+  if (action.type === "minimap/set-card-ranges") {
+    state2.ranges.cards = action.payload.ranges;
+    const newDocumentHeight = state2.scrollbar.totalDrawnHeight_cpx !== action.payload.height_cpx;
+    if (newDocumentHeight) {
+      state2.scrollbar.scrollPosition_cpx = 0;
+    }
+    state2.scrollbar.totalDrawnHeight_cpx = action.payload.height_cpx;
+    deriveScrollPosition(state2);
+  } else if (action.type === "minimap/set-active-node") {
+    state2.activeCardId = action.payload.id;
+    deriveScrollPosition(state2);
+  } else if (action.type === "minimap/set-container-height") {
+    state2.scrollbar.containerHeight_cpx = action.payload.height_cpx;
+    deriveScrollPosition(state2);
+  } else if (action.type === "minimap/mouse-wheel-scroll") {
+    updateScrollPosition(state2, action.payload.delta_y_dpx);
+  }
+};
+var minimapReducer = (store, action) => {
+  updateDocumentState(store, action);
+  return store;
+};
+
+// src/stores/minimap/subscriptions/effects/minimap-canvas/worker/shapes/helpers/chunk-positions-cache.ts
+var ChunkPositionsCache = class {
+  constructor() {
+    this.caches = {};
+    this.getCachedResult = (canvasId, nodeId, content, availableLineCharacters) => {
+      const cache = this.caches[canvasId];
+      if (!cache)
+        return;
+      const cached = cache.get(nodeId);
+      if (cached) {
+        const valid = cached.availableLineCharacters === availableLineCharacters && cached.content === content;
+        if (valid) {
+          return cached.result;
+        } else {
+          cache.delete(nodeId);
+        }
+      }
+    };
+    this.cacheResult = (canvasId, nodeId, content, availableLineCharacters, result) => {
+      if (!this.caches[canvasId]) {
+        this.caches[canvasId] = /* @__PURE__ */ new Map();
+      }
+      const cache = this.caches[canvasId];
+      cache.set(nodeId, { availableLineCharacters, content, result });
+    };
+    this.deleteCanvasCache = (canvasId) => {
+      delete this.caches[canvasId];
+    };
+  }
+};
+var chunkPositionsCache = new ChunkPositionsCache();
+
+// src/stores/minimap/subscriptions/effects/minimap-canvas/worker/consts/minimap-theme.ts
+var themes = {
+  dark: {
+    isLightTheme: false,
+    card_active: "#a9a9a9a",
+    card_searchResult: "#e0de7177",
+    wordBlock: "#99999966",
+    indentLine: "#ffffff55",
+    chars: {
+      ["highlight" /* highlight */]: "#e0de7177",
+      // brighter yellow
+      ["wikilink" /* wikilink */]: "#027aff77",
+      // brighter blue
+      ["bold_italic" /* bold_italic */]: "#fb464c66",
+      // brighter red
+      ["heading" /* heading */]: "#44cf6e77",
+      // brighter green
+      ["bullet" /* bullet */]: "#E3BFD466",
+      // brighter pink
+      ["tag" /* tag */]: "#e9973f77",
+      // brighter orange
+      ["period" /* period */]: "#ffffff88",
+      // white
+      ["strikethrough" /* strikethrough */]: "#a882ff66",
+      // brighter purple
+      ["task" /* task */]: "#17e7e077",
+      // brighter cyan
+      ["comma" /* comma */]: "#17e7e088"
+      // white
+    }
+  },
+  light: {
+    isLightTheme: true,
+    wordBlock: "#70707088",
+    card_active: "#aaaaaa",
+    card_searchResult: "#e0ac0077",
+    indentLine: "#777777aa",
+    chars: {
+      ["highlight" /* highlight */]: "#e0ac0077",
+      // brighter yellow
+      ["wikilink" /* wikilink */]: "#086ddd77",
+      // brighter blue
+      ["bold_italic" /* bold_italic */]: "#e9314777",
+      // brighter red
+      ["heading" /* heading */]: "#08b94e77",
+      // brighter green
+      ["bullet" /* bullet */]: "#E77EB277",
+      // brighter pink
+      ["tag" /* tag */]: "#ec750077",
+      // brighter orange
+      ["period" /* period */]: "#777777ee",
+      // original gray
+      ["strikethrough" /* strikethrough */]: "#7852ee77",
+      // brighter purple
+      ["task" /* task */]: "#17e7e077",
+      // brighter cyan
+      ["comma" /* comma */]: "#11b3b3"
+      //  brighter cyan
+    }
+  }
+};
+var minimapTheme = {
+  current: themes.dark
+};
+var refreshMinimapTheme = () => {
+  minimapTheme.current = themes[getTheme()];
+};
+
+// src/stores/minimap/subscriptions/effects/set-minimap-dom.ts
+var setMinimapDom = (view) => {
+  const minimapContainer = view.contentEl.querySelector(
+    ".minimap-container"
+  );
+  if (!minimapContainer)
+    throw new SilentError("minimapContainer is undefined");
+  const canvasContainer = minimapContainer.querySelector(
+    ".canvas-container"
+  );
+  invariant(canvasContainer);
+  const scrollIndicator = minimapContainer.querySelector(
+    "#scrollIndicator"
+  );
+  const canvas = minimapContainer.querySelector("canvas");
+  invariant(scrollIndicator);
+  invariant(canvas);
+  canvas.width = CANVAS_WIDTH_CPX;
+  const offscreen = canvas.transferControlToOffscreen();
+  const dom = {
+    offscreen,
+    canvas,
+    scrollIndicator,
+    canvasContainer
   };
-  const render = () => {
-    if (disposed)
-      return;
-    list.empty();
-    activeRow = null;
-    const roots = buildTree(view.documentStore.getValue());
-    if (roots.length === 0) {
-      list.createDiv({ cls: "lineage-document-outline-empty", text: "Нет секций" });
-      return;
-    }
-    for (const root of roots)
-      renderNode(root, list, 0);
-    if (activeRow) {
-      requestAnimationFrame(() => {
-        if (activeRow && activeRow.isConnected)
-          activeRow.scrollIntoView({ block: "nearest", inline: "nearest" });
+  view.setMinimapDom(dom);
+};
+
+// inline-worker:__inline-worker
+function inlineWorker(scriptText) {
+  let blob = new Blob([scriptText], { type: "text/javascript" });
+  let url = URL.createObjectURL(blob);
+  let worker = new Worker(url);
+  URL.revokeObjectURL(url);
+  return worker;
+}
+
+// src/stores/minimap/subscriptions/effects/minimap-canvas/worker/minimap-renderer.worker.ts
+function Worker2() {
+  return inlineWorker('var K=(a,t,n)=>{if(!t.has(a))throw TypeError("Cannot "+n)};var h=(a,t,n)=>(K(a,t,"read from private field"),n?n.call(a):t.get(a)),x=(a,t,n)=>{if(t.has(a))throw TypeError("Cannot add the same private member more than once");t instanceof WeakSet?t.add(a):t.set(a,n)},N=(a,t,n,i)=>(K(a,t,"write to private field"),i?i.call(a,n):t.set(a,n),n);var w=class{constructor(){this.caches={};this.getCachedResult=(t,n,i,s)=>{let l=this.caches[t];if(!l)return;let r=l.get(n);if(r){if(r.availableLineCharacters===s&&r.content===i)return r.result;l.delete(n)}};this.cacheResult=(t,n,i,s,l)=>{this.caches[t]||(this.caches[t]=new Map),this.caches[t].set(n,{availableLineCharacters:s,content:i,result:l})};this.deleteCanvasCache=t=>{delete this.caches[t]}}},k=new w;var se={"#":"heading","-":"bullet",".":"period","=":"highlight","*":"bold_italic",_:"bold_italic","[":"wikilink","]":"wikilink","~":"strikethrough",",":"comma"},re=/\\b(dr|mr|mrs|ms|e\\.g|e\\.i|sr|jr|st|ave|rd|no|vs|etc|vol|ed|pp)\\b/i,le=new Set(["^",".","!","`","*","%","?",\'"\',"~","@","\'","(",")","!","{","}","[","]","^","%","$","+","=","\\\\"]),F=(a,t,n,i)=>{var o,C,B,O,X,W;let s=k.getCachedResult(i,n,a,t);if(s)return s;let l=!a.trim();l&&(a="empty");let r=[],e={element:{chunk:"",length_chars:-1,line:0,type:null,x_chars:0},elementMeta:null,parentElementMeta:null,closingTagLength:0,x:0,lineNumber:0};for(let c=0;c<a.length;c++){let m=a[c];if(m===`\n`){e.lineNumber++,e.x=0,e.elementMeta&&e.elementMeta.scope==="multi_line"||(e.elementMeta=null);continue}else if(m===" ")(o=e.elementMeta)!=null&&o.noSpaces&&(e.elementMeta=null);else if(!e.elementMeta||e.elementMeta.scope!=="full_line"){let _=se[m];if(_){let d=a[c+1],ne=a[c+2];if(m==="#"&&e.x===0&&(d===" "||d==="#"))e.elementMeta={elementName:_,scope:"full_line"};else if(m==="#"&&!le.has(d)&&(!e.elementMeta||e.elementMeta.canBeParent||e.elementMeta.elementName===_))(C=e.elementMeta)!=null&&C.canBeParent&&(e.parentElementMeta=e.elementMeta),e.elementMeta={elementName:"tag",scope:"block",noSpaces:!0};else if(m==="-"&&e.x===0)d===" "&&a[c+2]==="["&&a[c+4]==="]"?e.elementMeta={elementName:"task",scope:"block",canBeParent:!0}:e.elementMeta={elementName:"bullet",scope:"block",canBeParent:!0};else if(m==="."&&(!e.elementMeta||e.elementMeta.elementName==="tag")){let f=(a[c-3]||"")+a[c-2]+a[c-1],u=a[c+1];!(u&&u.match(/[A-Z\\d]/))&&a[c-1]&&!a[c-1].match(/[.!?]/)&&!re.test(f)&&!(a[c-1]==="e"&&u==="g")&&!(a[c-1]==="i"&&u==="e")&&(e.elementMeta={elementName:"period",scope:"character"})}else if(m===","&&(!e.elementMeta||e.elementMeta.elementName==="tag")){let f=a[c-1]||"",u=a[c+1]||"";(!f.match(/\\d/)||!u.match(/\\d/))&&(e.elementMeta={elementName:"comma",scope:"character"})}else if(!e.elementMeta||e.elementMeta.canBeParent||e.elementMeta.elementName===_){let f=m==="=",u=f&&d==="="||m==="~"&&d==="~"||m==="["&&d==="["||m==="]"&&d==="]"||m==="*"&&d==="*";if(u||m==="*"&&a[c-1]!=="*"||m==="_"){let V=((B=e.elementMeta)==null?void 0:B.elementName)===_,ie=V?!1:u?ne===" ":d===" ";if(V)e.closingTagLength=u?2:1;else if(!ie){let G=f?"multi_line":"block";(O=e.elementMeta)!=null&&O.canBeParent&&G==="block"&&(e.parentElementMeta=e.elementMeta),e.elementMeta={elementName:_,scope:G,canBeParent:f}}}}}}e.x+1>t?(e.lineNumber++,e.x=0):e.closingTagLength===0&&!e.elementMeta&&e.parentElementMeta&&(e.elementMeta=e.parentElementMeta,e.parentElementMeta=null),e.lineNumber!==e.element.line?(e.element.length_chars=e.element.chunk.length,e.element.length_chars>0&&r.push(e.element),e.element={chunk:m,line:e.lineNumber,x_chars:0,length_chars:-1,type:e.elementMeta?e.elementMeta.elementName:null}):m===" "&&(!e.elementMeta||(X=e.elementMeta)!=null&&X.noSpaces)?(e.element.length_chars=e.element.chunk.length,e.element.length_chars>0&&r.push(e.element),e.element={chunk:"",line:e.lineNumber,x_chars:e.x+1,length_chars:-1,type:null},e.elementMeta=null):((W=e.elementMeta)==null?void 0:W.scope)==="character"?(e.element.length_chars=e.element.chunk.length,e.element.length_chars>0&&r.push(e.element),r.push({chunk:m,line:e.lineNumber,x_chars:e.x,length_chars:1,type:e.elementMeta.elementName}),e.elementMeta=null,e.element={chunk:"",line:e.lineNumber,x_chars:e.x+1,length_chars:-1,type:null}):e.elementMeta&&e.elementMeta.elementName!==e.element.type?(e.element.length_chars=e.element.chunk.length,e.element.length_chars>0&&r.push(e.element),e.element={chunk:m,line:e.lineNumber,x_chars:e.x,length_chars:-1,type:e.elementMeta.elementName}):e.element.chunk+=m,e.closingTagLength>0&&(e.closingTagLength--,e.closingTagLength===0&&(e.parentElementMeta?(e.elementMeta=e.parentElementMeta,e.parentElementMeta=null):e.elementMeta=null)),e.x++}e.element.length_chars=e.element.chunk.length,e.element.length_chars>0&&r.push(e.element);let p={chunks:r,totalLines:e.lineNumber+1,empty:l};return k.cacheResult(i,n,a,t,p),p};var Y=58.666666666666664,z=2;var D=6,oe=6,L=D+oe,S=3100;var me=1,$=(a,t,n)=>{var p;let i=Y-t.depth*z,s=F(a.content,i,a.id,n),l={indentationLines:[],lineNumber:t.nextLineOffset,wordBlocks:[],depth:t.depth,nodeId:a.id,y_px:10*t.nextLineOffset};t.lines.push(l);let r=((p=s.chunks[0])==null?void 0:p.line)||0;for(let o of s.chunks){let C=t.nextLineOffset+o.line;o.line>r&&(l={indentationLines:[],lineNumber:C,wordBlocks:[],depth:t.depth,nodeId:a.id,y_px:10*C},t.lines.push(l),r=o.line),l.wordBlocks.push({width_px:o.length_chars*6,x_px:t.depth*L+o.x_chars*6,empty:s.empty,chunkType:o.type})}t.nextLineOffset=t.nextLineOffset+s.totalLines+1;let e=t.depth;t.depth=e+1;for(let o of a.children)$(o,t,n);t.depth=e},j=(a,t)=>{let n={nextLineOffset:me,depth:0,lines:[]};for(let i of a)$(i,n,t);return{lines:n.lines,totalLines:n.nextLineOffset+1}};var Z=a=>{for(let t=0;t<a.length;t++){let n=a[t],i=n.depth,s=a[t+1],l=!0;s&&s.nodeId===n.nodeId&&(l=!1);for(let r=0;r<i;r++){let e=r*L;n.indentationLines.push({x_px:e,height_px:10-(l?4:0)})}}};var q=(a,t="")=>({id:a,content:t.trim(),children:[]}),Q=(a,t)=>{var s;let n={};for(let l of a)for(let r of l.groups)for(let e of r.nodes){let p=q(e,(s=t[e])==null?void 0:s.content),o=n[r.parentId];o||(o=q(r.parentId),n[r.parentId]=o),o.children.push(p),n[e]=p}let i=[];if(a[0])for(let l of a[0].groups)for(let r of l.nodes){let e=n[r];if(e)i.push(e);else throw new Error(`could not find node ${r}`)}return i};var U=a=>{let t={};for(let n of a){let i=n.y_px,s=n.y_px+10;t[n.nodeId]?t[n.nodeId]={y_start:Math.min(i,t[n.nodeId].y_start),y_end:Math.max(s,t[n.nodeId].y_end),cardId:n.nodeId}:t[n.nodeId]={y_start:i,y_end:s,cardId:n.nodeId}}return t};var M,T,b,y,v=class{constructor(){x(this,M,[]);x(this,T,!0);x(this,b,0);x(this,y,{})}calculateDocument(t,n){let i=Q(t.columns,t.content),s=j(i,n);return N(this,M,s.lines),N(this,b,s.totalLines),Z(s.lines),N(this,T,s.lines.length===0||s.lines.every(l=>l.wordBlocks.length===1&&l.wordBlocks[0].empty)),N(this,y,U(h(this,M))),{totalLines:h(this,b),totalDrawnHeight_cpx:h(this,b)*10,cardRanges:h(this,y)}}get lines(){return h(this,M)}get isEmpty(){return h(this,T)}};M=new WeakMap,T=new WeakMap,b=new WeakMap,y=new WeakMap;var ce=6,ee=(a,t,n,i)=>{let s="",l="";for(let r=0;r<=t.length-1;r++){let e=t[r],p=e.y_px;if(!(p<i.start_cpx)){if(p>i.end_cpx)break;i.start_cpx>0&&(p=p-i.start_cpx);for(let o of e.wordBlocks)o.empty||(l=o.chunkType?n.chars[o.chunkType]:n.wordBlock,l!==s&&(s=l,a.fillStyle=l),a.fillRect(o.x_px,p,o.width_px,ce));s="",a.fillStyle=n.indentLine;for(let o of e.indentationLines)a.fillRect(o.x_px,p,D,o.height_px)}}};var I=class{constructor(t,n,i){this.drawDocument=(t,n)=>{this.canvas.height=n.end_cpx-n.start_cpx,this.shapes.isEmpty?this.ctx.clearRect(0,0,this.ctx.canvas.width,this.ctx.canvas.height):ee(this.ctx,this.shapes.lines,t,n)};this.ctx=t,this.canvas=n,this.shapes=i}};var pe={dark:{isLightTheme:!1,card_active:"#a9a9a9a",card_searchResult:"#e0de7177",wordBlock:"#99999966",indentLine:"#ffffff55",chars:{highlight:"#e0de7177",wikilink:"#027aff77",bold_italic:"#fb464c66",heading:"#44cf6e77",bullet:"#E3BFD466",tag:"#e9973f77",period:"#ffffff88",strikethrough:"#a882ff66",task:"#17e7e077",comma:"#17e7e088"}},light:{isLightTheme:!0,wordBlock:"#70707088",card_active:"#aaaaaa",card_searchResult:"#e0ac0077",indentLine:"#777777aa",chars:{highlight:"#e0ac0077",wikilink:"#086ddd77",bold_italic:"#e9314777",heading:"#08b94e77",bullet:"#E77EB277",tag:"#ec750077",period:"#777777ee",strikethrough:"#7852ee77",task:"#17e7e077",comma:"#11b3b3"}}},te={current:pe.dark};var E,R=class{constructor(t){x(this,E,void 0);this.canvas_height_cpx=t,this.calculateRenderedRange(0)}updateScrollPosition(t){let n=t,i=t+this.canvas_height_cpx;return n<h(this,E).start_cpx||i>h(this,E).end_cpx?(this.calculateRenderedRange(t),!0):!1}calculateRenderedRange(t){let n=Math.max(0,t-S),i=t+this.canvas_height_cpx+S;N(this,E,{start_cpx:n,end_cpx:i})}get visibleRange(){return h(this,E)}};E=new WeakMap;var P=class{constructor(t,n,i,s){this.state={theme:te.current};this.setTheme=t=>{this.state.theme=t};this.setDocument=(t,n)=>{let i=this.shapes.calculateDocument(t,n);return this.renderer.drawDocument(this.state.theme,this.range.visibleRange),{totalDrawnHeight_cpx:i.totalDrawnHeight_cpx,cardRanges:i.cardRanges}};this.drawDocument=()=>{this.renderer.drawDocument(this.state.theme,this.range.visibleRange)};this.setScrollPosition=t=>this.range.updateScrollPosition(t)?this.range.visibleRange:null;this.shapes=new v,this.renderer=new I(t,n,this.shapes),this.range=new R(s),this.state.theme=i}};var A={canvases:{}};self.onmessage=a=>{let t=a.data.payload,n=null;if(t.type==="worker/initialize"){let i=t.payload.canvas.getContext("2d");i&&(A.canvases[t.payload.canvasId]={minimap:new P(i,t.payload.canvas,t.payload.theme,t.payload.canvas_height_cpx)})}else if(t.type==="worker/destroy")delete A.canvases[t.payload.canvasId],k.deleteCanvasCache(t.payload.canvasId);else{let i=A.canvases[t.payload.canvasId];if(!i)throw new Error("no canvas context");t.type==="minimap/update-theme"?i.minimap.setTheme(t.payload.theme):t.type==="minimap/set/document"?n=i.minimap.setDocument(t.payload.document,t.payload.canvasId):t.type==="minimap/set/scroll-position"?n=i.minimap.setScrollPosition(t.payload.scroll_position_cpx):t.type==="minimap/draw-document"&&i.minimap.drawDocument()}self.postMessage({id:a.data.id,payload:n})};\n');
+}
+
+// src/stores/view/subscriptions/effects/style-rules/workers/style-rules.worker.ts
+function Worker3() {
+  return inlineWorker('var l=(o,u)=>{for(let e of o)for(let t of e.groups)if(t.parentId===u)return t};var S=(o,u)=>{var e,t;return(t=(e=l(o,u))==null?void 0:e.nodes.length)!=null?t:0};var R=o=>o.split(`\n`).filter(u=>u.trim().length>0).length;var N=/(?:[0-9]+(?:(?:,|.)[0-9]+)*|[-\'\u2019A-Za-z\\u00AA\\u00B5\\u00BA\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02C1\\u02C6-\\u02D1\\u02E0-\\u02E4\\u02EC\\u02EE\\u0370-\\u0374\\u0376\\u0377\\u037A-\\u037D\\u037F\\u0386\\u0388-\\u038A\\u038C\\u038E-\\u03A1\\u03A3-\\u03F5\\u03F7-\\u0481\\u048A-\\u052F\\u0531-\\u0556\\u0559\\u0561-\\u0587\\u05D0-\\u05EA\\u05F0-\\u05F2\\u0620-\\u064A\\u066E\\u066F\\u0671-\\u06D3\\u06D5\\u06E5\\u06E6\\u06EE\\u06EF\\u06FA-\\u06FC\\u06FF\\u0710\\u0712-\\u072F\\u074D-\\u07A5\\u07B1\\u07CA-\\u07EA\\u07F4\\u07F5\\u07FA\\u0800-\\u0815\\u081A\\u0824\\u0828\\u0840-\\u0858\\u08A0-\\u08B4\\u0904-\\u0939\\u093D\\u0950\\u0958-\\u0961\\u0971-\\u0980\\u0985-\\u098C\\u098F\\u0990\\u0993-\\u09A8\\u09AA-\\u09B0\\u09B2\\u09B6-\\u09B9\\u09BD\\u09CE\\u09DC\\u09DD\\u09DF-\\u09E1\\u09F0\\u09F1\\u0A05-\\u0A0A\\u0A0F\\u0A10\\u0A13-\\u0A28\\u0A2A-\\u0A30\\u0A32\\u0A33\\u0A35\\u0A36\\u0A38\\u0A39\\u0A59-\\u0A5C\\u0A5E\\u0A72-\\u0A74\\u0A85-\\u0A8D\\u0A8F-\\u0A91\\u0A93-\\u0AA8\\u0AAA-\\u0AB0\\u0AB2\\u0AB3\\u0AB5-\\u0AB9\\u0ABD\\u0AD0\\u0AE0\\u0AE1\\u0AF9\\u0B05-\\u0B0C\\u0B0F\\u0B10\\u0B13-\\u0B28\\u0B2A-\\u0B30\\u0B32\\u0B33\\u0B35-\\u0B39\\u0B3D\\u0B5C\\u0B5D\\u0B5F-\\u0B61\\u0B71\\u0B83\\u0B85-\\u0B8A\\u0B8E-\\u0B90\\u0B92-\\u0B95\\u0B99\\u0B9A\\u0B9C\\u0B9E\\u0B9F\\u0BA3\\u0BA4\\u0BA8-\\u0BAA\\u0BAE-\\u0BB9\\u0BD0\\u0C05-\\u0C0C\\u0C0E-\\u0C10\\u0C12-\\u0C28\\u0C2A-\\u0C39\\u0C3D\\u0C58-\\u0C5A\\u0C60\\u0C61\\u0C85-\\u0C8C\\u0C8E-\\u0C90\\u0C92-\\u0CA8\\u0CAA-\\u0CB3\\u0CB5-\\u0CB9\\u0CBD\\u0CDE\\u0CE0\\u0CE1\\u0CF1\\u0CF2\\u0D05-\\u0D0C\\u0D0E-\\u0D10\\u0D12-\\u0D3A\\u0D3D\\u0D4E\\u0D5F-\\u0D61\\u0D7A-\\u0D7F\\u0D85-\\u0D96\\u0D9A-\\u0DB1\\u0DB3-\\u0DBB\\u0DBD\\u0DC0-\\u0DC6\\u0E01-\\u0E30\\u0E32\\u0E33\\u0E40-\\u0E46\\u0E81\\u0E82\\u0E84\\u0E87\\u0E88\\u0E8A\\u0E8D\\u0E94-\\u0E97\\u0E99-\\u0E9F\\u0EA1-\\u0EA3\\u0EA5\\u0EA7\\u0EAA\\u0EAB\\u0EAD-\\u0EB0\\u0EB2\\u0EB3\\u0EBD\\u0EC0-\\u0EC4\\u0EC6\\u0EDC-\\u0EDF\\u1000-\\u102A\\u103F\\u1050-\\u1055\\u105A-\\u105D\\u1061\\u1065\\u1066\\u106E-\\u1070\\u1075-\\u1081\\u108E\\u10A0-\\u10C5\\u10C7\\u10CD\\u10D0-\\u10FA\\u10FC-\\u1248\\u124A-\\u124D\\u1250-\\u1256\\u1258\\u125A-\\u125D\\u1260-\\u1288\\u128A-\\u128D\\u1290-\\u12B0\\u12B2-\\u12B5\\u12B8-\\u12BE\\u12C0\\u12C2-\\u12C5\\u12C8-\\u12D6\\u12D8-\\u1310\\u1312-\\u1315\\u1318-\\u135A\\u1380-\\u138F\\u13A0-\\u13F5\\u13F8-\\u13FD\\u1401-\\u166C\\u166F-\\u167F\\u1681-\\u169A\\u16A0-\\u16EA\\u16F1-\\u16F8\\u1700-\\u170C\\u170E-\\u1711\\u1720-\\u1731\\u1740-\\u1751\\u1760-\\u176C\\u176E-\\u1770\\u1780-\\u17B3\\u17D7\\u17DC\\u1820-\\u1877\\u1880-\\u18A8\\u18AA\\u18B0-\\u18F5\\u1900-\\u191E\\u1950-\\u196D\\u1970-\\u1974\\u1980-\\u19AB\\u19B0-\\u19C9\\u1A00-\\u1A16\\u1A20-\\u1A54\\u1AA7\\u1B05-\\u1B33\\u1B45-\\u1B4B\\u1B83-\\u1BA0\\u1BAE\\u1BAF\\u1BBA-\\u1BE5\\u1C00-\\u1C23\\u1C4D-\\u1C4F\\u1C5A-\\u1C7D\\u1CE9-\\u1CEC\\u1CEE-\\u1CF1\\u1CF5\\u1CF6\\u1D00-\\u1DBF\\u1E00-\\u1F15\\u1F18-\\u1F1D\\u1F20-\\u1F45\\u1F48-\\u1F4D\\u1F50-\\u1F57\\u1F59\\u1F5B\\u1F5D\\u1F5F-\\u1F7D\\u1F80-\\u1FB4\\u1FB6-\\u1FBC\\u1FBE\\u1FC2-\\u1FC4\\u1FC6-\\u1FCC\\u1FD0-\\u1FD3\\u1FD6-\\u1FDB\\u1FE0-\\u1FEC\\u1FF2-\\u1FF4\\u1FF6-\\u1FFC\\u2071\\u207F\\u2090-\\u209C\\u2102\\u2107\\u210A-\\u2113\\u2115\\u2119-\\u211D\\u2124\\u2126\\u2128\\u212A-\\u212D\\u212F-\\u2139\\u213C-\\u213F\\u2145-\\u2149\\u214E\\u2183\\u2184\\u2C00-\\u2C2E\\u2C30-\\u2C5E\\u2C60-\\u2CE4\\u2CEB-\\u2CEE\\u2CF2\\u2CF3\\u2D00-\\u2D25\\u2D27\\u2D2D\\u2D30-\\u2D67\\u2D6F\\u2D80-\\u2D96\\u2DA0-\\u2DA6\\u2DA8-\\u2DAE\\u2DB0-\\u2DB6\\u2DB8-\\u2DBE\\u2DC0-\\u2DC6\\u2DC8-\\u2DCE\\u2DD0-\\u2DD6\\u2DD8-\\u2DDE\\u2E2F\\u3005\\u3006\\u3031-\\u3035\\u303B\\u303C\\u3105-\\u312D\\u3131-\\u318E\\u31A0-\\u31BA\\u31F0-\\u31FF\\u3400-\\u4DB5\\uA000-\\uA48C\\uA4D0-\\uA4FD\\uA500-\\uA60C\\uA610-\\uA61F\\uA62A\\uA62B\\uA640-\\uA66E\\uA67F-\\uA69D\\uA6A0-\\uA6E5\\uA717-\\uA71F\\uA722-\\uA788\\uA78B-\\uA7AD\\uA7B0-\\uA7B7\\uA7F7-\\uA801\\uA803-\\uA805\\uA807-\\uA80A\\uA80C-\\uA822\\uA840-\\uA873\\uA882-\\uA8B3\\uA8F2-\\uA8F7\\uA8FB\\uA8FD\\uA90A-\\uA925\\uA930-\\uA946\\uA984-\\uA9B2\\uA9CF\\uA9E0-\\uA9E4\\uA9E6-\\uA9EF\\uA9FA-\\uA9FE\\uAA00-\\uAA28\\uAA40-\\uAA42\\uAA44-\\uAA4B\\uAA60-\\uAA76\\uAA7A\\uAA7E-\\uAAAF\\uAAB1\\uAAB5\\uAAB6\\uAAB9-\\uAABD\\uAAC0\\uAAC2\\uAADB-\\uAADD\\uAAE0-\\uAAEA\\uAAF2-\\uAAF4\\uAB01-\\uAB06\\uAB09-\\uAB0E\\uAB11-\\uAB16\\uAB20-\\uAB26\\uAB28-\\uAB2E\\uAB30-\\uAB5A\\uAB5C-\\uAB65\\uAB70-\\uABE2\\uD7CB-\\uD7FB\\uF900-\\uFA6D\\uFA70-\\uFAD9\\uFB00-\\uFB06\\uFB13-\\uFB17\\uFB1D\\uFB1F-\\uFB28\\uFB2A-\\uFB36\\uFB38-\\uFB3C\\uFB3E\\uFB40\\uFB41\\uFB43\\uFB44\\uFB46-\\uFBB1\\uFBD3-\\uFD3D\\uFD50-\\uFD8F\\uFD92-\\uFDC7\\uFDF0-\\uFDFB\\uFE70-\\uFE74\\uFE76-\\uFEFC\\uFF21-\\uFF3A\\uFF41-\\uFF5A\\uFF66-\\uFFBE\\uFFC2-\\uFFC7\\uFFCA-\\uFFCF\\uFFD2-\\uFFD7\\uFFDA-\\uFFDC\u0B80-\u0BFF\uAC00-\uD7A3\uA960-\uA97C\uD7B0-\uD7C6])+|[\\u0F00\\u0F40-\\u0F47\\u0F49-\\u0F6C\\u0F88-\\u0F8C\\u3041-\\u3096\\u309D-\\u309F\\u30A1-\\u30FA\\u30FC-\\u30FF\\u4E00-\\u9FD5\\uAC00-\\uD7A3\\uA960-\\uA97C\\uD7B0-\\uD7C6]/g,y=o=>{N.lastIndex=0;let u=o.match(N);return u?u.length:0};var G=/(?:[0-9]+(?:(?:,|.)[0-9]+)*|[-\'\u2019A-Za-z\\u00AA\\u00B5\\u00BA\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02C1\\u02C6-\\u02D1\\u02E0-\\u02E4\\u02EC\\u02EE\\u0370-\\u0374\\u0376\\u0377\\u037A-\\u037D\\u037F\\u0386\\u0388-\\u038A\\u038C\\u038E-\\u03A1\\u03A3-\\u03F5\\u03F7-\\u0481\\u048A-\\u052F\\u0531-\\u0556\\u0559\\u0561-\\u0587\\u05D0-\\u05EA\\u05F0-\\u05F2\\u0620-\\u064A\\u066E\\u066F\\u0671-\\u06D3\\u06D5\\u06E5\\u06E6\\u06EE\\u06EF\\u06FA-\\u06FC\\u06FF\\u0710\\u0712-\\u072F\\u074D-\\u07A5\\u07B1\\u07CA-\\u07EA\\u07F4\\u07F5\\u07FA\\u0800-\\u0815\\u081A\\u0824\\u0828\\u0840-\\u0858\\u08A0-\\u08B4\\u0904-\\u0939\\u093D\\u0950\\u0958-\\u0961\\u0971-\\u0980\\u0985-\\u098C\\u098F\\u0990\\u0993-\\u09A8\\u09AA-\\u09B0\\u09B2\\u09B6-\\u09B9\\u09BD\\u09CE\\u09DC\\u09DD\\u09DF-\\u09E1\\u09F0\\u09F1\\u0A05-\\u0A0A\\u0A0F\\u0A10\\u0A13-\\u0A28\\u0A2A-\\u0A30\\u0A32\\u0A33\\u0A35\\u0A36\\u0A38\\u0A39\\u0A59-\\u0A5C\\u0A5E\\u0A72-\\u0A74\\u0A85-\\u0A8D\\u0A8F-\\u0A91\\u0A93-\\u0AA8\\u0AAA-\\u0AB0\\u0AB2\\u0AB3\\u0AB5-\\u0AB9\\u0ABD\\u0AD0\\u0AE0\\u0AE1\\u0AF9\\u0B05-\\u0B0C\\u0B0F\\u0B10\\u0B13-\\u0B28\\u0B2A-\\u0B30\\u0B32\\u0B33\\u0B35-\\u0B39\\u0B3D\\u0B5C\\u0B5D\\u0B5F-\\u0B61\\u0B71\\u0B83\\u0B85-\\u0B8A\\u0B8E-\\u0B90\\u0B92-\\u0B95\\u0B99\\u0B9A\\u0B9C\\u0B9E\\u0B9F\\u0BA3\\u0BA4\\u0BA8-\\u0BAA\\u0BAE-\\u0BB9\\u0BD0\\u0C05-\\u0C0C\\u0C0E-\\u0C10\\u0C12-\\u0C28\\u0C2A-\\u0C39\\u0C3D\\u0C58-\\u0C5A\\u0C60\\u0C61\\u0C85-\\u0C8C\\u0C8E-\\u0C90\\u0C92-\\u0CA8\\u0CAA-\\u0CB3\\u0CB5-\\u0CB9\\u0CBD\\u0CDE\\u0CE0\\u0CE1\\u0CF1\\u0CF2\\u0D05-\\u0D0C\\u0D0E-\\u0D10\\u0D12-\\u0D3A\\u0D3D\\u0D4E\\u0D5F-\\u0D61\\u0D7A-\\u0D7F\\u0D85-\\u0D96\\u0D9A-\\u0DB1\\u0DB3-\\u0DBB\\u0DBD\\u0DC0-\\u0DC6\\u0E01-\\u0E30\\u0E32\\u0E33\\u0E40-\\u0E46\\u0E81\\u0E82\\u0E84\\u0E87\\u0E88\\u0E8A\\u0E8D\\u0E94-\\u0E97\\u0E99-\\u0E9F\\u0EA1-\\u0EA3\\u0EA5\\u0EA7\\u0EAA\\u0EAB\\u0EAD-\\u0EB0\\u0EB2\\u0EB3\\u0EBD\\u0EC0-\\u0EC4\\u0EC6\\u0EDC-\\u0EDF\\u1000-\\u102A\\u103F\\u1050-\\u1055\\u105A-\\u105D\\u1061\\u1065\\u1066\\u106E-\\u1070\\u1075-\\u1081\\u108E\\u10A0-\\u10C5\\u10C7\\u10CD\\u10D0-\\u10FA\\u10FC-\\u1248\\u124A-\\u124D\\u1250-\\u1256\\u1258\\u125A-\\u125D\\u1260-\\u1288\\u128A-\\u128D\\u1290-\\u12B0\\u12B2-\\u12B5\\u12B8-\\u12BE\\u12C0\\u12C2-\\u12C5\\u12C8-\\u12D6\\u12D8-\\u1310\\u1312-\\u1315\\u1318-\\u135A\\u1380-\\u138F\\u13A0-\\u13F5\\u13F8-\\u13FD\\u1401-\\u166C\\u166F-\\u167F\\u1681-\\u169A\\u16A0-\\u16EA\\u16F1-\\u16F8\\u1700-\\u170C\\u170E-\\u1711\\u1720-\\u1731\\u1740-\\u1751\\u1760-\\u176C\\u176E-\\u1770\\u1780-\\u17B3\\u17D7\\u17DC\\u1820-\\u1877\\u1880-\\u18A8\\u18AA\\u18B0-\\u18F5\\u1900-\\u191E\\u1950-\\u196D\\u1970-\\u1974\\u1980-\\u19AB\\u19B0-\\u19C9\\u1A00-\\u1A16\\u1A20-\\u1A54\\u1AA7\\u1B05-\\u1B33\\u1B45-\\u1B4B\\u1B83-\\u1BA0\\u1BAE\\u1BAF\\u1BBA-\\u1BE5\\u1C00-\\u1C23\\u1C4D-\\u1C4F\\u1C5A-\\u1C7D\\u1CE9-\\u1CEC\\u1CEE-\\u1CF1\\u1CF5\\u1CF6\\u1D00-\\u1DBF\\u1E00-\\u1F15\\u1F18-\\u1F1D\\u1F20-\\u1F45\\u1F48-\\u1F4D\\u1F50-\\u1F57\\u1F59\\u1F5B\\u1F5D\\u1F5F-\\u1F7D\\u1F80-\\u1FB4\\u1FB6-\\u1FBC\\u1FBE\\u1FC2-\\u1FC4\\u1FC6-\\u1FCC\\u1FD0-\\u1FD3\\u1FD6-\\u1FDB\\u1FE0-\\u1FEC\\u1FF2-\\u1FF4\\u1FF6-\\u1FFC\\u2071\\u207F\\u2090-\\u209C\\u2102\\u2107\\u210A-\\u2113\\u2115\\u2119-\\u211D\\u2124\\u2126\\u2128\\u212A-\\u212D\\u212F-\\u2139\\u213C-\\u213F\\u2145-\\u2149\\u214E\\u2183\\u2184\\u2C00-\\u2C2E\\u2C30-\\u2C5E\\u2C60-\\u2CE4\\u2CEB-\\u2CEE\\u2CF2\\u2CF3\\u2D00-\\u2D25\\u2D27\\u2D2D\\u2D30-\\u2D67\\u2D6F\\u2D80-\\u2D96\\u2DA0-\\u2DA6\\u2DA8-\\u2DAE\\u2DB0-\\u2DB6\\u2DB8-\\u2DBE\\u2DC0-\\u2DC6\\u2DC8-\\u2DCE\\u2DD0-\\u2DD6\\u2DD8-\\u2DDE\\u2E2F\\u3005\\u3006\\u3031-\\u3035\\u303B\\u303C\\u3105-\\u312D\\u3131-\\u318E\\u31A0-\\u31BA\\u31F0-\\u31FF\\u3400-\\u4DB5\\uA000-\\uA48C\\uA4D0-\\uA4FD\\uA500-\\uA60C\\uA610-\\uA61F\\uA62A\\uA62B\\uA640-\\uA66E\\uA67F-\\uA69D\\uA6A0-\\uA6E5\\uA717-\\uA71F\\uA722-\\uA788\\uA78B-\\uA7AD\\uA7B0-\\uA7B7\\uA7F7-\\uA801\\uA803-\\uA805\\uA807-\\uA80A\\uA80C-\\uA822\\uA840-\\uA873\\uA882-\\uA8B3\\uA8F2-\\uA8F7\\uA8FB\\uA8FD\\uA90A-\\uA925\\uA930-\\uA946\\uA984-\\uA9B2\\uA9CF\\uA9E0-\\uA9E4\\uA9E6-\\uA9EF\\uA9FA-\\uA9FE\\uAA00-\\uAA28\\uAA40-\\uAA42\\uAA44-\\uAA4B\\uAA60-\\uAA76\\uAA7A\\uAA7E-\\uAAAF\\uAAB1\\uAAB5\\uAAB6\\uAAB9-\\uAABD\\uAAC0\\uAAC2\\uAADB-\\uAADD\\uAAE0-\\uAAEA\\uAAF2-\\uAAF4\\uAB01-\\uAB06\\uAB09-\\uAB0E\\uAB11-\\uAB16\\uAB20-\\uAB26\\uAB28-\\uAB2E\\uAB30-\\uAB5A\\uAB5C-\\uAB65\\uAB70-\\uABE2\\uD7CB-\\uD7FB\\uF900-\\uFA6D\\uFA70-\\uFAD9\\uFB00-\\uFB06\\uFB13-\\uFB17\\uFB1D\\uFB1F-\\uFB28\\uFB2A-\\uFB36\\uFB38-\\uFB3C\\uFB3E\\uFB40\\uFB41\\uFB43\\uFB44\\uFB46-\\uFBB1\\uFBD3-\\uFD3D\\uFD50-\\uFD8F\\uFD92-\\uFDC7\\uFDF0-\\uFDFB\\uFE70-\\uFE74\\uFE76-\\uFEFC\\uFF21-\\uFF3A\\uFF41-\\uFF5A\\uFF66-\\uFFBE\\uFFC2-\\uFFC7\\uFFCA-\\uFFCF\\uFFD2-\\uFFD7\\uFFDA-\\uFFDC\u0B80-\u0BFF\uAC00-\uD7A3\uA960-\uA97C\uD7B0-\uD7C6])+|[\\u0F00\\u0F40-\\u0F47\\u0F49-\\u0F6C\\u0F88-\\u0F8C\\u3041-\\u3096\\u309D-\\u309F\\u30A1-\\u30FA\\u30FC-\\u30FF\\u4E00-\\u9FD5\\uAC00-\\uD7A3\\uA960-\\uA97C\\uD7B0-\\uD7C6]/g,b=o=>o.length-o.replace(/--/g,"##").replace(G,"").length;var C=(o,u)=>{for(let e=0;e<o.length;e++){let t=o[e];for(let r of t.groups)if(r.nodes.find(A=>A===u))return e}return-1};var F=(o,u)=>{let e=C(o,u),t=new Set([u]);for(let r=e+1;r<o.length;r++){let A=o[r];for(let n of A.groups)if(t.has(n.parentId))for(let s of n.nodes)t.add(s)}return t.delete(u),Array.from(t)};var v=(o,u)=>F(o,u).length;var x=o=>{var e;return((e=o.match(/^#{1,6} .*/gm))!=null?e:[]).map(t=>t.replace(/^#{1,6} /,""))};var _={"document/update-node-content":{content:!0},"document/format-headings":{content:!0},"document/add-node":{createOrDelete:!0},"document/delete-node":{createOrDelete:!0},"document/merge-node":{createOrDelete:!0},"document/file/load-from-disk":{createOrDelete:!0},"document/extract-node":{createOrDelete:!0},"document/split-node":{createOrDelete:!0},"document/drop-node":{dropOrMove:!0},"document/move-node":{dropOrMove:!0},"document/sort-direct-child-nodes":{dropOrMove:!0},"document/history/select-next-snapshot":{changeHistory:!0},"document/history/select-previous-snapshot":{changeHistory:!0},"document/history/select-snapshot":{changeHistory:!0},"document/paste-node":{clipboard:!0},"document/cut-node":{clipboard:!0}},Q=new Map(Object.entries(_));var d=new Set(["document/history/select-next-snapshot","document/history/select-previous-snapshot","document/history/select-snapshot","document/file/load-from-disk","document/merge-node","document/split-node","document/delete-node","document/extract-node","document/cut-node"]);var D=new Set(["document/drop-node","document/move-node","document/add-node","document/paste-node","document/sort-direct-child-nodes"]);var w=()=>({headings:{},content:{},"line-count":{},"character-count":{},"word-count":{},"headings-word-count":{},"direct-children-count":{},"total-children-count":{},depth:{}}),B=class{constructor(u,e){this.isEmpty=!0;this.resetCache=(u,e,t)=>{this.columns=e,this.content=t,!this.isEmpty&&(d.has(u.type)?(this.cache=w(),this.isEmpty=!0):D.has(u.type)?(this.cache.depth={},this.cache["direct-children-count"]={},this.cache["total-children-count"]={}):u.type==="document/update-node-content"?(delete this.cache.headings[u.payload.nodeId],delete this.cache.content[u.payload.nodeId],delete this.cache["line-count"][u.payload.nodeId],delete this.cache["character-count"][u.payload.nodeId],delete this.cache["word-count"][u.payload.nodeId],delete this.cache["headings-word-count"][u.payload.nodeId]):u.type==="document/format-headings"&&(this.cache.headings={},this.cache.content={},this.cache["line-count"]={},this.cache["character-count"]={},this.cache["word-count"]={},this.cache["headings-word-count"]={}))};this.columns=u,this.content=e,this.cache=w()}cacheResult(u,e,t){this.isEmpty&&(this.isEmpty=!1),this.cache[e][u]=t}getProperty(u,e){var r,A,n,s;if(this.cache[e][u]!==void 0)return this.cache[e][u];let t;switch(e){case"direct-children-count":t=S(this.columns,u);break;case"total-children-count":t=v(this.columns,u);break;case"line-count":t=R((r=this.content[u])==null?void 0:r.content);break;case"word-count":t=y((A=this.content[u])==null?void 0:A.content);break;case"character-count":t=b((n=this.content[u])==null?void 0:n.content);break;case"depth":t=C(this.columns,u)+1;break;case"headings":t=x((s=this.content[u])==null?void 0:s.content).join(" ").toLowerCase();break;case"headings-word-count":t=y(this.getProperty(u,"headings"));break;default:throw new Error(`Unsupported property: ${e}`)}return this.cacheResult(u,e,t),t}};var f=(o,u)=>{for(let e of o)for(let t of e.groups)for(let r of t.nodes)if(r===u)return t};var T=(o,u)=>{for(let e=0;e<o.length;e++){let t=o[e];for(let r of t.groups)for(let A of r.nodes)if(A===u)return[e,r.parentId]}return null};var g=(o,u)=>{let e=[],t=T(o,u);if(!t)return e;let r=t[1],A=t[0];for(let n=A-1;n>=0&&r;n--){e.push(r);let s;for(let c of o[n].groups){for(let i of c.nodes)if(i===r){s=c.parentId;break}if(s)break}r=s}return e};var O=()=>({self:{},"direct-parent":{},"any-parent":{},"direct-children":{},"any-children":{},"self-or-any-parent":{},"self-or-direct-parent":{},"self-or-any-children":{},"self-or-direct-children":{}}),m=class{constructor(u){this.isEmpty=!0;this.resetCache=(u,e)=>{this.columns=e,!this.isEmpty&&(d.has(u.type)||D.has(u.type))&&(this.cache=O(),this.isEmpty=!0)};this.columns=u,this.cache=O()}cacheResult(u,e,t){this.isEmpty&&(this.isEmpty=!1),this.cache[e][u]=t}getTargetNodes(u,e){if(this.cache[u][e]!==void 0)return this.cache[u][e];let t;switch(u){case"self":t=[e];break;case"direct-parent":{let r=f(this.columns,e);t=r?[r.parentId]:[];break}case"self-or-direct-parent":{let r=f(this.columns,e);t=r?[r.parentId,e]:[e];break}case"any-parent":{t=g(this.columns,e);break}case"self-or-any-parent":{t=[...g(this.columns,e),e];break}case"direct-children":{let r=l(this.columns,e);t=r?r.nodes:[];break}case"self-or-direct-children":{let r=l(this.columns,e);t=r?[e,...r.nodes]:[e];break}case"any-children":{t=F(this.columns,e);break}case"self-or-any-children":{t=[e,...F(this.columns,e)];break}}return this.cacheResult(e,u,t),t}};var P=new Set(["equals","not-equals","empty","not-empty"]);var k=(o,u,e)=>{switch(u){case"equals":return o===e;case"not-equals":return o!==e;case"empty":return!o;case"not-empty":return!!o;case"contains":return o.includes(e);case"not-contains":return!o.includes(e);case"starts-with":return o.startsWith(e);case"not-starts-with":return!o.startsWith(e);case"ends-with":return o.endsWith(e);case"not-ends-with":return!o.endsWith(e);case"matches-regex":return new RegExp(e).test(o);case"not-matches-regex":return!new RegExp(e).test(o);default:return!1}};var L=(o,u,e,t)=>{switch(u){case"equals":return o===e;case"not-equals":return o!==e;case"empty":return o===0;case"not-empty":return o!==0;case"greater-than":return o>e;case"less-than":return o<e;case"between":return t!==void 0&&o>=e&&o<=t;case"not-between":return t!==void 0&&(o<e||o>t);default:return!1}};var M=(o,u,e,t,r)=>{var n,s;if(!u.enabled)return!1;let A=t.getTargetNodes(u.scope,o);for(let c of A){let i=(s=(n=e[c])==null?void 0:n.content)!=null?s:"";if("value"in u){let p=!1;if(u.property==="content"||u.property==="headings"){let a=u.property==="content"?i.toLowerCase():r.getProperty(o,"headings");p=k(a,u.operator,u.value.toLowerCase())}else{let a=r.getProperty(c,u.property);if(a===null)throw new Error("Value is null:"+u.property+" - "+c);p=L(a,u.operator,u.value,u.valueB)}if(p)return!0}}return!1};var U=(o,u,e,t)=>{let r={nodeStyles:new Map,allMatches:new Map},A=[...u].sort((n,s)=>n.global&&!s.global?1:n.priority-s.priority);for(let n of o.columns)for(let s of n.groups)for(let c of s.nodes)for(let i of A){if(!i.enabled||typeof i.condition.value=="string"&&i.condition.value.length===0&&!P.has(i.condition.operator))continue;if(M(c,i.condition,o.content,t,e)){r.nodeStyles.has(c)||r.nodeStyles.set(c,i.style);let a=r.allMatches.get(i.id);a||(a=[],r.allMatches.set(i.id,a)),a.push(c)}}return r};var E=class{constructor(){this.processStyleRules=(u,e,t)=>(!this.propertyResolver||!this.targetResolver?this.initialize(u):t&&this.resetResolversCache(u,t),U(u,e,this.propertyResolver,this.targetResolver));this.resetResolversCache=(u,e)=>{this.targetResolver.resetCache(e,u.columns),this.propertyResolver.resetCache(e,u.columns,u.content)};this.initialize=u=>{this.targetResolver=new m(u.columns),this.propertyResolver=new B(u.columns,u.content)}}};var h={};self.onmessage=o=>{let u=o.data,{id:e,payload:t}=u,r=null;switch(t.type){case"destroy":{delete h[t.payload.viewId];break}case"process-rules":{h[t.payload.viewId]||(h[t.payload.viewId]=new E),r=h[t.payload.viewId].processStyleRules(t.payload.document,t.payload.rules,t.payload.action);break}default:throw new Error(`Unhandled event type: ${t.type}`)}self.postMessage({id:e,payload:r})};\n');
+}
+
+// src/helpers/worker-promise.ts
+var WorkerPromise = class {
+  constructor(worker) {
+    this.id = 0;
+    this.resolvers = {};
+    this.run = (payload, shared) => {
+      return new Promise((resolve) => {
+        if (this.id === 1e3)
+          this.id = 0;
+        const id2 = this.id++;
+        this.resolvers[id2] = resolve;
+        if (shared) {
+          this.worker.postMessage({ id: id2, payload }, [shared]);
+        } else
+          this.worker.postMessage({ id: id2, payload });
       });
+    };
+    this.terminate = () => {
+      this.worker.terminate();
+    };
+    this.onMessage = (message) => {
+      const id2 = message.data.id;
+      const resolver = this.resolvers[id2];
+      if (resolver) {
+        resolver(message.data.payload);
+        delete this.resolvers[id2];
+      }
+    };
+    this.worker = worker;
+    this.worker.addEventListener("message", this.onMessage);
+  }
+};
+
+// src/obsidian/status-bar/helpers/status-bar.worker.ts
+function Worker4() {
+  return inlineWorker('var i=(e,t="")=>({id:e,content:t.trim(),children:[]}),p=(e,t)=>{var r;let o={};for(let c of e)for(let s of c.groups)for(let d of s.nodes){let l=i(d,(r=t[d])==null?void 0:r.content),u=o[s.parentId];u||(u=i(s.parentId),o[s.parentId]=u),u.children.push(l),o[d]=l}let n=[];if(e[0])for(let c of e[0].groups)for(let s of c.nodes){let d=o[s];if(d)n.push(d);else throw new Error(`could not find node ${s}`)}return n};var a=(e,t=[])=>{for(let o of e)t.push(o),o.children.length>0&&a(o.children,t);return t},m=e=>e.reduce((t,o)=>t+o.content.length,0),f=e=>{let t=p(e.document.columns,e.document.content),o=a(t),n=m(o);if(n===0)return 0;let r=o.findIndex(d=>d.id===e.activeNode);if(r===-1)return 0;let c=o.slice(0,r+1),s=m(c);return Math.round(s/n*100)};var g=(e,t)=>{for(let o=0;o<e.length;o++){let n=e[o];for(let r of n.groups)if(r.nodes.find(c=>c===t))return o}return-1};var h=(e,t)=>{let o=g(e,t),n=new Set([t]);for(let r=o+1;r<e.length;r++){let c=e[r];for(let s of c.groups)if(n.has(s.parentId))for(let d of s.nodes)n.add(d)}return n.delete(t),Array.from(n)};var C=(e,t)=>h(e,t).length;self.onmessage=e=>{let t=e.data.payload,o=f(t),r={totalChildCount:C(t.document.columns,t.activeNode),progress:o};self.postMessage({id:e.data.id,payload:r})};\n');
+}
+
+// src/workers/worker-instances.ts
+var minimapWorker = new WorkerPromise(new Worker2());
+var rulesWorker = new WorkerPromise(new Worker3());
+var statusBarWorker = new WorkerPromise(new Worker4());
+
+// src/stores/minimap/subscriptions/effects/initialize-minimap-worker.ts
+var initializeMinimapWorker = async (view) => {
+  const canvasContainer = view.getMinimapDom().canvasContainer.parentElement;
+  const canvas_height_cpx = dpx_to_cpx(
+    canvasContainer.getBoundingClientRect().height
+  );
+  await minimapWorker.run(
+    {
+      type: "worker/initialize",
+      payload: {
+        canvas: view.getMinimapDom().offscreen,
+        canvasId: view.getMinimapStore().getValue().canvasId,
+        theme: minimapTheme.current,
+        canvas_height_cpx
+      }
+    },
+    view.getMinimapDom().offscreen
+  );
+};
+
+// src/stores/minimap/subscriptions/actions/set-minimap-active-node.ts
+var setMinimapActiveNode = (view) => {
+  view.getMinimapStore().dispatch({
+    type: "minimap/set-active-node",
+    payload: {
+      id: view.viewStore.getValue().document.activeNode
     }
-  };
-  const schedule = () => {
-    if (disposed || frame !== null)
-      return;
-    frame = requestAnimationFrame(() => {
-      frame = null;
-      render();
-    });
-  };
-  const sync = () => {
-    const viewSettings = view.plugin.settings.getValue().view;
-    const active = viewSettings.leftSidebarActiveTab === "structure";
-    tabBtn.classList.toggle("clickable-icon--active", active);
-    tabBtn.setAttribute("aria-pressed", active ? "true" : "false");
-    content.classList.toggle("is-hidden", !active);
-    if (active)
-      schedule();
-  };
-  tabBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    view.plugin.settings.dispatch({
-      type: "view/left-sidebar/set-active-tab",
-      payload: { tab: "structure" }
-    });
-    if (!view.plugin.settings.getValue().view.showLeftSidebar)
-      view.plugin.settings.dispatch({ type: "view/left-sidebar/toggle" });
   });
-  const unsubDoc = view.documentStore.subscribe(() => schedule());
-  const unsubView = view.viewStore.subscribe(() => schedule());
-  const unsubSettings = view.plugin.settings.subscribe((state2, action) => {
-    if (!action)
-      return;
-    if (action.type === "view/left-sidebar/set-active-tab" || action.type === "view/left-sidebar/toggle") {
-      sync();
+};
+
+// src/stores/minimap/subscriptions/effects/draw-document.ts
+var drawDocument = async (view) => {
+  const minimapStore = view.getMinimapStore();
+  const state2 = minimapStore.getValue();
+  const lineageDocument = view.documentStore.getValue().document;
+  const canvasId = state2.canvasId;
+  const activeCardId = state2.activeCardId;
+  const payload = await minimapWorker.run({
+    type: "minimap/set/document",
+    payload: {
+      document: lineageDocument,
+      canvasId,
+      activeNodeId: activeCardId
     }
   });
-  sync();
+  invariant(payload);
+  if ("cardRanges" in payload) {
+    minimapStore.dispatch({
+      type: "minimap/set-card-ranges",
+      payload: {
+        ranges: payload.cardRanges,
+        height_cpx: payload.totalDrawnHeight_cpx
+      }
+    });
+  }
+};
+
+// src/stores/minimap/subscriptions/actions/set-client-height.ts
+var getActiveView = async (view) => {
+  for (let i = 0; i < 10; i++) {
+    const activeView = view.plugin.app.workspace.getActiveViewOfType(LineageView);
+    if (activeView) {
+      return activeView;
+    } else {
+      await delay(500);
+    }
+  }
+};
+var setClientHeight = async (view) => {
+  const activeView = await getActiveView(view);
+  if (!activeView)
+    return;
+  const minimapContainer = activeView.getMinimapDom().scrollIndicator.parentElement;
+  invariant(minimapContainer);
+  const containerHeight = minimapContainer.clientHeight;
+  view.getMinimapStore().dispatch({
+    type: "minimap/set-container-height",
+    payload: { height_cpx: dpx_to_cpx(containerHeight) }
+  });
+};
+
+// src/stores/minimap/subscriptions/on-minimap-mount.ts
+var onMinimapMount = async (view) => {
+  const minimapStore = view.minimapStore;
+  invariant(minimapStore);
+  refreshMinimapTheme();
+  setMinimapDom(view);
+  initializeMinimapWorker(view);
+  setMinimapActiveNode(view);
+  setClientHeight(view);
+  await drawDocument(view);
+};
+
+// src/stores/minimap/subscriptions/on-minimap-state-update.ts
+var onMinimapStateUpdate = (view, action, state2, localState) => {
+  const minimapStore = view.minimapStore;
+  invariant(minimapStore);
+  if (action.type === "minimap/set-active-node" || action.type === "minimap/set-container-height" || action.type === "minimap/mouse-wheel-scroll" || action.type === "minimap/set-card-ranges") {
+    const scrollPosition = state2.scrollbar.scrollPosition_cpx;
+    if (scrollPosition !== localState.previousScrollPosition) {
+      localState.previousScrollPosition = scrollPosition;
+      view.minimapEffects.updateVisibleRange(view);
+    }
+  }
+};
+
+// src/stores/minimap/subscriptions/minimap-subscriptions.ts
+var minimapSubscriptions = (view) => {
+  const localState = {
+    previousScrollPosition: 0
+  };
+  const unsub = view.minimapStore.subscribe(
+    (viewState, action, initialRun) => {
+      if (initialRun) {
+        onMinimapMount(view);
+      } else if (action) {
+        onMinimapStateUpdate(view, action, viewState, localState);
+      }
+    }
+  );
   return () => {
-    disposed = true;
-    if (frame !== null)
-      cancelAnimationFrame(frame);
-    unsubDoc();
-    unsubView();
-    unsubSettings();
-    content.remove();
-    tabBtn.remove();
+    unsub();
+    minimapWorker.run({
+      type: "worker/destroy",
+      payload: { canvasId: view.minimapStore.getValue().canvasId }
+    });
+    view.minimapStore = null;
   };
 };
+
+// src/stores/minimap/derived/scrollbar-stores.ts
+var calculateThumbHeightDpx = (state2) => {
+  const isScrollIndicatorHidden = state2.totalDrawnHeight_cpx <= state2.containerHeight_cpx;
+  if (isScrollIndicatorHidden)
+    return 0;
+  const indicatorHeight_cpx = state2.containerHeight_cpx / state2.totalDrawnHeight_cpx * state2.containerHeight_cpx;
+  return cpx_to_dpx(indicatorHeight_cpx);
+};
+var ScrollThumbHeightStore = (view) => {
+  return derived2(view.getMinimapStore(), (state2) => {
+    return calculateThumbHeightDpx(state2.scrollbar);
+  });
+};
+var ScrollThumbPositionStore = (view) => {
+  return derived2(view.getMinimapStore(), (_state) => {
+    const state2 = _state.scrollbar;
+    const indicatorHeight_dpx = calculateThumbHeightDpx(state2);
+    if (indicatorHeight_dpx === 0)
+      return 0;
+    const maxScroll_cpx = state2.totalDrawnHeight_cpx - state2.containerHeight_cpx;
+    const scrollPercent = state2.scrollPosition_cpx / maxScroll_cpx;
+    const containerHeight_dpx = cpx_to_dpx(state2.containerHeight_cpx);
+    return scrollPercent * (containerHeight_dpx - indicatorHeight_dpx);
+  });
+};
+var MinimapScrollOffsetStore = (view) => derived2(view.getMinimapStore(), (state2) => {
+  const offset = cpx_to_dpx(state2.scrollbar.scrollPosition_cpx);
+  return offset > 0 ? -1 * offset : offset;
+});
+
+// src/view/components/container/minimap/minimap.svelte
+function add_css40(target) {
+  append_styles(target, "svelte-lp1si7", ":root{--scroll-indicator-color:rgba(255, 255, 255, 0.2)}.minimap-container.svelte-lp1si7{position:relative;height:100%;width:184px;padding:4px;background:var(--background-primary);overflow:hidden;flex:0 0 auto}canvas.svelte-lp1si7{width:176px;margin-right:4px}.canvas-container.svelte-lp1si7{transition:transform 0.1s ease-out;width:176px}.scroll-indicator.svelte-lp1si7{position:absolute;right:0;top:0;width:4px;background:var(--color-base-50);border-radius:2px;transition:transform 0.1s ease-out}");
+}
+function create_fragment103(ctx) {
+  let div2;
+  let div0;
+  let indicators;
+  let t0;
+  let canvas;
+  let div0_style_value;
+  let t1;
+  let div1;
+  let div1_style_value;
+  let current;
+  let mounted;
+  let dispose;
+  indicators = new indicators_default({});
+  return {
+    c() {
+      div2 = element("div");
+      div0 = element("div");
+      create_component(indicators.$$.fragment);
+      t0 = space();
+      canvas = element("canvas");
+      t1 = space();
+      div1 = element("div");
+      attr(canvas, "id", "minimap");
+      attr(canvas, "class", "svelte-lp1si7");
+      attr(div0, "class", "canvas-container svelte-lp1si7");
+      attr(div0, "style", div0_style_value = `transform: translateY(${/*$containerOffset*/
+      ctx[0]}px)`);
+      attr(div1, "class", "scroll-indicator svelte-lp1si7");
+      attr(div1, "id", "scrollIndicator");
+      attr(div1, "style", div1_style_value = `height: ${/*$thumbHeight*/
+      ctx[1]}px; transform: translateY(${/*$thumbPosition*/
+      ctx[2]}px)`);
+      attr(div2, "class", "minimap-container svelte-lp1si7");
+    },
+    m(target, anchor) {
+      insert(target, div2, anchor);
+      append(div2, div0);
+      mount_component(indicators, div0, null);
+      append(div0, t0);
+      append(div0, canvas);
+      append(div2, t1);
+      append(div2, div1);
+      current = true;
+      if (!mounted) {
+        dispose = [
+          listen(
+            div0,
+            "click",
+            /*onClick*/
+            ctx[3]
+          ),
+          listen(
+            div0,
+            "mousemove",
+            /*onMousemove*/
+            ctx[5]
+          ),
+          listen(
+            div2,
+            "wheel",
+            /*onWheel*/
+            ctx[4]
+          )
+        ];
+        mounted = true;
+      }
+    },
+    p(ctx2, [dirty]) {
+      if (!current || dirty & /*$containerOffset*/
+      1 && div0_style_value !== (div0_style_value = `transform: translateY(${/*$containerOffset*/
+      ctx2[0]}px)`)) {
+        attr(div0, "style", div0_style_value);
+      }
+      if (!current || dirty & /*$thumbHeight, $thumbPosition*/
+      6 && div1_style_value !== (div1_style_value = `height: ${/*$thumbHeight*/
+      ctx2[1]}px; transform: translateY(${/*$thumbPosition*/
+      ctx2[2]}px)`)) {
+        attr(div1, "style", div1_style_value);
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(indicators.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(indicators.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div2);
+      }
+      destroy_component(indicators);
+      mounted = false;
+      run_all(dispose);
+    }
+  };
+}
+function instance101($$self, $$props, $$invalidate) {
+  let $containerOffset;
+  let $thumbHeight;
+  let $thumbPosition;
+  const view = getView();
+  view.minimapStore = new Store(defaultMinimapState(), minimapReducer, this.onViewStoreError);
+  const onClick = (e) => onCanvasClick(e, view);
+  const onWheel = (e) => onCanvasWheel(e, view);
+  const onMousemove = createOnCanvasMousemove(view);
+  onMount(() => {
+    let unsub = null;
+    setTimeout(
+      () => {
+        unsub = minimapSubscriptions(view);
+      },
+      300
+    );
+    return () => {
+      if (unsub)
+        unsub();
+    };
+  });
+  const thumbHeight = ScrollThumbHeightStore(view);
+  component_subscribe($$self, thumbHeight, (value) => $$invalidate(1, $thumbHeight = value));
+  const thumbPosition = ScrollThumbPositionStore(view);
+  component_subscribe($$self, thumbPosition, (value) => $$invalidate(2, $thumbPosition = value));
+  const containerOffset = MinimapScrollOffsetStore(view);
+  component_subscribe($$self, containerOffset, (value) => $$invalidate(0, $containerOffset = value));
+  return [
+    $containerOffset,
+    $thumbHeight,
+    $thumbPosition,
+    onClick,
+    onWheel,
+    onMousemove,
+    thumbHeight,
+    thumbPosition,
+    containerOffset
+  ];
+}
+var Minimap = class extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance101, create_fragment103, safe_not_equal, {}, add_css40);
+  }
+};
+var minimap_default = Minimap;
+
+// src/view/components/container/right-sidebar/right-sidebar.svelte
+function add_css41(target) {
+  append_styles(target, "svelte-wtyjlq", ".lineage-right-sidebar.svelte-wtyjlq{--node-width:calc(var(--sidebar-width) - 40px);flex:0 0 auto;width:var(--animated-sidebar-width);position:relative;overflow:hidden;transition:width 0.3s ease}");
+}
+function create_if_block24(ctx) {
+  let minimap;
+  let current;
+  minimap = new minimap_default({});
+  return {
+    c() {
+      create_component(minimap.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(minimap, target, anchor);
+      current = true;
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(minimap.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(minimap.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(minimap, detaching);
+    }
+  };
+}
+function create_fragment104(ctx) {
+  let div;
+  let div_class_value;
+  let div_style_value;
+  let current;
+  let if_block = (
+    /*showMinimap*/
+    ctx[2] && create_if_block24(ctx)
+  );
+  return {
+    c() {
+      div = element("div");
+      if (if_block)
+        if_block.c();
+      attr(div, "class", div_class_value = null_to_empty("lineage-right-sidebar") + " svelte-wtyjlq");
+      attr(div, "style", div_style_value = "--animated-sidebar-width: " + /*animatedSidebarWidth*/
+      ctx[0] + "px; --sidebar-width: " + /*sidebarWidth*/
+      ctx[1] + "px; }");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      if (if_block)
+        if_block.m(div, null);
+      current = true;
+    },
+    p(ctx2, [dirty]) {
+      if (
+        /*showMinimap*/
+        ctx2[2]
+      ) {
+        if (if_block) {
+          if (dirty & /*showMinimap*/
+          4) {
+            transition_in(if_block, 1);
+          }
+        } else {
+          if_block = create_if_block24(ctx2);
+          if_block.c();
+          transition_in(if_block, 1);
+          if_block.m(div, null);
+        }
+      } else if (if_block) {
+        group_outros();
+        transition_out(if_block, 1, 1, () => {
+          if_block = null;
+        });
+        check_outros();
+      }
+      if (!current || dirty & /*animatedSidebarWidth, sidebarWidth*/
+      3 && div_style_value !== (div_style_value = "--animated-sidebar-width: " + /*animatedSidebarWidth*/
+      ctx2[0] + "px; --sidebar-width: " + /*sidebarWidth*/
+      ctx2[1] + "px; }")) {
+        attr(div, "style", div_style_value);
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(if_block);
+      current = true;
+    },
+    o(local) {
+      transition_out(if_block);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      if (if_block)
+        if_block.d();
+    }
+  };
+}
+var MIN_WIDTH = 184;
+function instance102($$self, $$props, $$invalidate) {
+  let $showSidebarStore;
+  let animatedSidebarWidth = 0;
+  let sidebarWidth = MIN_WIDTH;
+  let showMinimap = false;
+  let showMinimapTimeout = null;
+  const view = getView();
+  const showSidebarStore = showMinimapStore(view);
+  component_subscribe($$self, showSidebarStore, (value) => $$invalidate(5, $showSidebarStore = value));
+  const toggleMinimap = (on) => {
+    if (on) {
+      $$invalidate(2, showMinimap = true);
+      $$invalidate(4, showMinimapTimeout = setTimeout(
+        () => {
+          view.contentEl.addClass("lineage-view__content-el--minimap-on");
+        },
+        150
+      ));
+    } else {
+      setTimeout(
+        () => {
+          view.contentEl.removeClass("lineage-view__content-el--minimap-on");
+        },
+        150
+      );
+      $$invalidate(4, showMinimapTimeout = setTimeout(
+        () => {
+          $$invalidate(2, showMinimap = false);
+        },
+        400
+      ));
+    }
+  };
+  $$self.$$.update = () => {
+    if ($$self.$$.dirty & /*showMinimapTimeout, $showSidebarStore*/
+    48) {
+      $: {
+        if (showMinimapTimeout)
+          clearTimeout(showMinimapTimeout);
+        if ($showSidebarStore) {
+          $$invalidate(0, animatedSidebarWidth = MIN_WIDTH);
+          $$invalidate(1, sidebarWidth = MIN_WIDTH);
+          toggleMinimap(true);
+        } else {
+          $$invalidate(0, animatedSidebarWidth = 0);
+          toggleMinimap(false);
+        }
+      }
+    }
+  };
+  return [
+    animatedSidebarWidth,
+    sidebarWidth,
+    showMinimap,
+    showSidebarStore,
+    showMinimapTimeout,
+    $showSidebarStore
+  ];
+}
+var Right_sidebar = class extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance102, create_fragment104, safe_not_equal, {}, add_css41);
+  }
+};
+var right_sidebar_default = Right_sidebar;
+
+// src/view/actions/click-and-drag/click-and-drag.ts
+var clickAndDrag = (element2, view) => {
+  let pressed = false;
+  let initializedValues = false;
+  let container_startX = 0;
+  let container_scrollLeft = 0;
+  let container_rectLeft = 0;
+  let zoomLevel = 1;
+  const columns_startY = [];
+  const columns_scrollTop = [];
+  const columns_rectTop = [];
+  let columns = [];
+  const onMouseMove = (e) => {
+    if (!pressed || e.buttons !== 1)
+      return;
+    if (!initializedValues) {
+      const rect = view.container.getBoundingClientRect();
+      container_rectLeft = rect.left;
+      container_startX = e.clientX - container_rectLeft;
+      container_scrollLeft = view.container.scrollLeft;
+      columns = Array.from(view.container.querySelectorAll(".column"));
+      for (let i = 0; i < columns.length; i++) {
+        const column = columns[i];
+        const rect2 = column.getBoundingClientRect();
+        columns_scrollTop[i] = column.scrollTop;
+        columns_startY[i] = e.clientY - rect2.top;
+        columns_rectTop[i] = rect2.top;
+      }
+      zoomLevel = view.plugin.settings.getValue().view.zoomLevel;
+      initializedValues = true;
+    }
+    const _columns_rectTop = Array.from(columns_rectTop);
+    const _columns_scrollTop = Array.from(columns_scrollTop);
+    const _columns_startY = Array.from(columns_startY);
+    requestAnimationFrame(() => {
+      const dx = e.clientX - container_rectLeft - container_startX;
+      view.container.scrollLeft = container_scrollLeft - dx;
+      for (let i = 0; i < columns.length; i++) {
+        const dy = e.clientY - _columns_rectTop[i] - _columns_startY[i];
+        const column = columns[i];
+        column.scrollTop = _columns_scrollTop[i] - dy / zoomLevel;
+      }
+    });
+  };
+  const onKeyDown = (e) => {
+    if (e.key === " " && !pressed) {
+      const enabled = !isEditing(view) && e.target.tagName !== "INPUT";
+      if (enabled) {
+        pressed = true;
+        view.container.style.cursor = "grab";
+        e.preventDefault();
+      }
+    }
+  };
+  const onKeyUp = (e) => {
+    if (e.key === " " && pressed) {
+      pressed = false;
+      initializedValues = false;
+      setTimeout(() => {
+        view.container.style.cursor = "initial";
+      }, 50);
+    }
+  };
+  const onMouseDown = (e) => {
+    if (pressed) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
+  const onMouseUp = (e) => {
+    if (pressed) {
+      initializedValues = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
+  const hookEvents = () => {
+    element2.addEventListener("mousemove", onMouseMove);
+    element2.addEventListener("keydown", onKeyDown);
+    element2.addEventListener("keyup", onKeyUp);
+    element2.addEventListener("mouseup", onMouseUp);
+    element2.addEventListener("mousedown", onMouseDown);
+  };
+  const unhookEvents = () => {
+    element2.removeEventListener("mousemove", onMouseMove);
+    element2.removeEventListener("keydown", onKeyDown);
+    element2.removeEventListener("keyup", onKeyUp);
+    element2.removeEventListener("mouseup", onMouseUp);
+    element2.removeEventListener("mousedown", onMouseDown);
+  };
+  hookEvents();
+  return {
+    destroy: () => {
+      unhookEvents();
+    }
+  };
+};
+
+// src/view/components/container/left-sidebar/components/tab-header/components/clickable-icon.svelte
+function add_css42(target) {
+  append_styles(target, "svelte-1scmxe1", ".lineage-view .clickable-icon.svelte-1scmxe1{cursor:pointer}.theme-dark{& .lineage-view .sidebar-tabs-header .clickable-icon {\n            color: var(--color-base-60);\n        };& .lineage-view .sidebar-tabs-header .clickable-icon:active {\n            color: var(--icon-color-active);\n        }}.theme-light{& .lineage-view .sidebar-tabs-header .clickable-icon {\n            color: var(--color-base-10);\n        };& .lineage-view .sidebar-tabs-header .clickable-icon:active {\n            color: var(--color-base-10);\n        }}.clickable-icon--active.svelte-1scmxe1{color:var(--icon-color-active);background-color:rgba(0, 0, 0, 0.3);background-blend-mode:multiply}");
+}
+function create_fragment105(ctx) {
+  let button;
+  let button_class_value;
+  let current;
+  let mounted;
+  let dispose;
+  const default_slot_template = (
+    /*#slots*/
+    ctx[4].default
+  );
+  const default_slot = create_slot(
+    default_slot_template,
+    ctx,
+    /*$$scope*/
+    ctx[3],
+    null
+  );
+  return {
+    c() {
+      button = element("button");
+      if (default_slot)
+        default_slot.c();
+      attr(
+        button,
+        "aria-label",
+        /*label*/
+        ctx[1]
+      );
+      attr(button, "class", button_class_value = null_to_empty("clickable-icon nav-action-button " + /*isActive*/
+      (ctx[2] ? "clickable-icon--active " : "")) + " svelte-1scmxe1");
+      set_style(button, "position", "relative");
+    },
+    m(target, anchor) {
+      insert(target, button, anchor);
+      if (default_slot) {
+        default_slot.m(button, null);
+      }
+      current = true;
+      if (!mounted) {
+        dispose = listen(button, "click", function() {
+          if (is_function(
+            /*onClick*/
+            ctx[0]
+          ))
+            ctx[0].apply(this, arguments);
+        });
+        mounted = true;
+      }
+    },
+    p(new_ctx, [dirty]) {
+      ctx = new_ctx;
+      if (default_slot) {
+        if (default_slot.p && (!current || dirty & /*$$scope*/
+        8)) {
+          update_slot_base(
+            default_slot,
+            default_slot_template,
+            ctx,
+            /*$$scope*/
+            ctx[3],
+            !current ? get_all_dirty_from_scope(
+              /*$$scope*/
+              ctx[3]
+            ) : get_slot_changes(
+              default_slot_template,
+              /*$$scope*/
+              ctx[3],
+              dirty,
+              null
+            ),
+            null
+          );
+        }
+      }
+      if (!current || dirty & /*label*/
+      2) {
+        attr(
+          button,
+          "aria-label",
+          /*label*/
+          ctx[1]
+        );
+      }
+      if (!current || dirty & /*isActive*/
+      4 && button_class_value !== (button_class_value = null_to_empty("clickable-icon nav-action-button " + /*isActive*/
+      (ctx[2] ? "clickable-icon--active " : "")) + " svelte-1scmxe1")) {
+        attr(button, "class", button_class_value);
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(default_slot, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(default_slot, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(button);
+      }
+      if (default_slot)
+        default_slot.d(detaching);
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function instance103($$self, $$props, $$invalidate) {
+  let { $$slots: slots = {}, $$scope } = $$props;
+  let { onClick } = $$props;
+  let { label } = $$props;
+  let { isActive = false } = $$props;
+  $$self.$$set = ($$props2) => {
+    if ("onClick" in $$props2)
+      $$invalidate(0, onClick = $$props2.onClick);
+    if ("label" in $$props2)
+      $$invalidate(1, label = $$props2.label);
+    if ("isActive" in $$props2)
+      $$invalidate(2, isActive = $$props2.isActive);
+    if ("$$scope" in $$props2)
+      $$invalidate(3, $$scope = $$props2.$$scope);
+  };
+  return [onClick, label, isActive, $$scope, slots];
+}
+var Clickable_icon = class extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance103, create_fragment105, safe_not_equal, { onClick: 0, label: 1, isActive: 2 }, add_css42);
+  }
+};
+var clickable_icon_default = Clickable_icon;
+
+// src/view/components/container/left-sidebar/components/tab-header/tab-header.svelte
+function add_css43(target) {
+  append_styles(target, "svelte-rqh5hd", ".sidebar-tabs-header.svelte-rqh5hd{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;align-self:center;justify-self:center;box-sizing:border-box;height:auto}.tab-header-buttons.svelte-rqh5hd{display:flex;align-items:center;justify-content:center;gap:5px}");
+}
+function create_default_slot_15(ctx) {
+  let pin;
+  let current;
+  pin = new pin_default({ props: { class: "svg-icon" } });
+  return {
+    c() {
+      create_component(pin.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(pin, target, anchor);
+      current = true;
+    },
+    p: noop,
+    i(local) {
+      if (current)
+        return;
+      transition_in(pin.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(pin.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(pin, detaching);
+    }
+  };
+}
+function create_default_slot65(ctx) {
+  let clock;
+  let current;
+  clock = new clock_default({ props: { class: "svg-icon" } });
+  return {
+    c() {
+      create_component(clock.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(clock, target, anchor);
+      current = true;
+    },
+    p: noop,
+    i(local) {
+      if (current)
+        return;
+      transition_in(clock.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(clock.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(clock, detaching);
+    }
+  };
+}
+function create_fragment106(ctx) {
+  let div1;
+  let div0;
+  let clickableicon0;
+  let t;
+  let clickableicon1;
+  let current;
+  clickableicon0 = new clickable_icon_default({
+    props: {
+      isActive: (
+        /*$activeTab*/
+        ctx[0] === "pinned-cards"
+      ),
+      label: lang.sidebar_tab_pinned_nodes,
+      onClick: (
+        /*func*/
+        ctx[3]
+      ),
+      $$slots: { default: [create_default_slot_15] },
+      $$scope: { ctx }
+    }
+  });
+  clickableicon1 = new clickable_icon_default({
+    props: {
+      isActive: (
+        /*$activeTab*/
+        ctx[0] === "recent-cards"
+      ),
+      label: lang.sidebar_tab_recent_nodes,
+      onClick: (
+        /*func_1*/
+        ctx[4]
+      ),
+      $$slots: { default: [create_default_slot65] },
+      $$scope: { ctx }
+    }
+  });
+  return {
+    c() {
+      div1 = element("div");
+      div0 = element("div");
+      create_component(clickableicon0.$$.fragment);
+      t = space();
+      create_component(clickableicon1.$$.fragment);
+      attr(div0, "class", "tab-header-buttons svelte-rqh5hd");
+      attr(div1, "class", "sidebar-tabs-header svelte-rqh5hd");
+    },
+    m(target, anchor) {
+      insert(target, div1, anchor);
+      append(div1, div0);
+      mount_component(clickableicon0, div0, null);
+      append(div0, t);
+      mount_component(clickableicon1, div0, null);
+      current = true;
+    },
+    p(ctx2, [dirty]) {
+      const clickableicon0_changes = {};
+      if (dirty & /*$activeTab*/
+      1)
+        clickableicon0_changes.isActive = /*$activeTab*/
+        ctx2[0] === "pinned-cards";
+      if (dirty & /*$$scope*/
+      64) {
+        clickableicon0_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      clickableicon0.$set(clickableicon0_changes);
+      const clickableicon1_changes = {};
+      if (dirty & /*$activeTab*/
+      1)
+        clickableicon1_changes.isActive = /*$activeTab*/
+        ctx2[0] === "recent-cards";
+      if (dirty & /*$$scope*/
+      64) {
+        clickableicon1_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      clickableicon1.$set(clickableicon1_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(clickableicon0.$$.fragment, local);
+      transition_in(clickableicon1.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(clickableicon0.$$.fragment, local);
+      transition_out(clickableicon1.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div1);
+      }
+      destroy_component(clickableicon0);
+      destroy_component(clickableicon1);
+    }
+  };
+}
+function instance104($$self, $$props, $$invalidate) {
+  let $activeTab;
+  const view = getView();
+  const activeTab = LeftSidebarActiveTabStore(view);
+  component_subscribe($$self, activeTab, (value) => $$invalidate(0, $activeTab = value));
+  const setActiveTab = (tab) => {
+    view.plugin.settings.dispatch({
+      type: "view/left-sidebar/set-active-tab",
+      payload: { tab }
+    });
+  };
+  const func2 = () => setActiveTab("pinned-cards");
+  const func_1 = () => setActiveTab("recent-cards");
+  return [$activeTab, activeTab, setActiveTab, func2, func_1];
+}
+var Tab_header = class extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance104, create_fragment106, safe_not_equal, {}, add_css43);
+  }
+};
+var tab_header_default = Tab_header;
+
+// src/stores/view/derived/pinned-cards-sidebar.ts
+var ActivePinnedCardStore = (view) => derived2(view.viewStore, (state2) => state2.pinnedNodes.activeNode);
+
+// src/view/components/container/left-sidebar/components/no-items/no-items.svelte
+function create_fragment107(ctx) {
+  let div;
+  let t_value = (
+    /*variant*/
+    (ctx[0] === "pinned" ? lang.sidebar_no_pinned_nodes : lang.sidebar_no_recent_nodes) + ""
+  );
+  let t;
+  return {
+    c() {
+      div = element("div");
+      t = text(t_value);
+      attr(div, "class", "pane-empty");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      append(div, t);
+    },
+    p(ctx2, [dirty]) {
+      if (dirty & /*variant*/
+      1 && t_value !== (t_value = /*variant*/
+      (ctx2[0] === "pinned" ? lang.sidebar_no_pinned_nodes : lang.sidebar_no_recent_nodes) + ""))
+        set_data(t, t_value);
+    },
+    i: noop,
+    o: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+    }
+  };
+}
+function instance105($$self, $$props, $$invalidate) {
+  let { variant } = $$props;
+  $$self.$$set = ($$props2) => {
+    if ("variant" in $$props2)
+      $$invalidate(0, variant = $$props2.variant);
+  };
+  return [variant];
+}
+var No_items = class extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance105, create_fragment107, safe_not_equal, { variant: 0 });
+  }
+};
+var no_items_default = No_items;
+
+// src/view/components/container/left-sidebar/components/recent-cards/helpers/scroll-card-into-view.ts
+var scrollCardIntoView = (container, activeNodeId) => {
+  const activeCard = container.querySelector(
+    `#${activeNodeId}`
+  );
+  if (activeCard) {
+    activeCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+};
+
+// src/view/components/container/left-sidebar/components/pinned-cards/actions/scroll-active-pinned-node.ts
+var scrollActivePinnedNode = (containerRef) => {
+  const view = getView();
+  let timeout = null;
+  const activePinnedCardStore = ActivePinnedCardStore(view);
+  const activePinnedNodeSub = activePinnedCardStore.subscribe(
+    (activeNodeId) => {
+      if (timeout)
+        clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        if (!containerRef)
+          return;
+        if (!activeNodeId)
+          return;
+        scrollCardIntoView(containerRef, activeNodeId);
+      }, 200);
+    }
+  );
+  const pinnedNodesStore = PinnedNodesStore(view);
+  const pinnedNodesSub = pinnedNodesStore.subscribe(() => {
+    if (timeout)
+      clearTimeout(timeout);
+    timeout = setTimeout(() => {
+      if (!containerRef)
+        return;
+      const activeNodeId = view.viewStore.getValue().pinnedNodes.activeNode;
+      if (!activeNodeId)
+        return;
+      scrollCardIntoView(containerRef, activeNodeId);
+    }, 200);
+  });
+  return {
+    destroy: () => {
+      activePinnedNodeSub();
+      pinnedNodesSub();
+    }
+  };
+};
+
+// src/view/components/container/left-sidebar/components/pinned-cards/pinned-cards-sidebar.svelte
+function add_css44(target) {
+  append_styles(target, "svelte-1ymcixr", ".pinned-cards-container.svelte-1ymcixr{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;gap:20px;flex:1 1 auto;padding-bottom:10px;overflow-y:auto}");
+}
+function get_each_context17(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[13] = list[i];
+  return child_ctx;
+}
+function create_else_block11(ctx) {
+  let noitems;
+  let current;
+  noitems = new no_items_default({ props: { variant: "pinned" } });
+  return {
+    c() {
+      create_component(noitems.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(noitems, target, anchor);
+      current = true;
+    },
+    p: noop,
+    i(local) {
+      if (current)
+        return;
+      transition_in(noitems.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(noitems.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(noitems, detaching);
+    }
+  };
+}
+function create_if_block25(ctx) {
+  let each_blocks = [];
+  let each_1_lookup = /* @__PURE__ */ new Map();
+  let each_1_anchor;
+  let current;
+  let each_value = ensure_array_like(
+    /*$pinnedNodesArray*/
+    ctx[0]
+  );
+  const get_key = (ctx2) => (
+    /*node*/
+    ctx2[13]
+  );
+  for (let i = 0; i < each_value.length; i += 1) {
+    let child_ctx = get_each_context17(ctx, each_value, i);
+    let key = get_key(child_ctx);
+    each_1_lookup.set(key, each_blocks[i] = create_each_block17(key, child_ctx));
+  }
+  return {
+    c() {
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        each_blocks[i].c();
+      }
+      each_1_anchor = empty();
+    },
+    m(target, anchor) {
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        if (each_blocks[i]) {
+          each_blocks[i].m(target, anchor);
+        }
+      }
+      insert(target, each_1_anchor, anchor);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      if (dirty & /*$pinnedNodesArray, $activePinnedCard, $editingStateStore, $pendingConfirmation, $idSection, $styleRules*/
+      63) {
+        each_value = ensure_array_like(
+          /*$pinnedNodesArray*/
+          ctx2[0]
+        );
+        group_outros();
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value, each_1_lookup, each_1_anchor.parentNode, outro_and_destroy_block, create_each_block17, each_1_anchor, get_each_context17);
+        check_outros();
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      for (let i = 0; i < each_value.length; i += 1) {
+        transition_in(each_blocks[i]);
+      }
+      current = true;
+    },
+    o(local) {
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        transition_out(each_blocks[i]);
+      }
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(each_1_anchor);
+      }
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        each_blocks[i].d(detaching);
+      }
+    }
+  };
+}
+function create_each_block17(key_1, ctx) {
+  let first;
+  let node_1;
+  let current;
+  node_1 = new card_default({
+    props: {
+      node: (
+        /*node*/
+        ctx[13]
+      ),
+      active: (
+        /*$activePinnedCard*/
+        ctx[1] === /*node*/
+        ctx[13] ? "node" /* node */ : "sibling" /* sibling */
+      ),
+      editing: (
+        /*$editingStateStore*/
+        ctx[2].activeNodeId === /*node*/
+        ctx[13] && /*$editingStateStore*/
+        ctx[2].isInSidebar === true
+      ),
+      confirmDisableEdit: (
+        /*$editingStateStore*/
+        ctx[2].activeNodeId === /*node*/
+        ctx[13] && /*$pendingConfirmation*/
+        ctx[3].disableEdit === /*node*/
+        ctx[13] && /*$editingStateStore*/
+        ctx[2].isInSidebar === true
+      ),
+      confirmDelete: (
+        /*$pendingConfirmation*/
+        ctx[3].deleteNode.has(
+          /*node*/
+          ctx[13]
+        )
+      ),
+      isInSidebar: true,
+      firstColumn: true,
+      section: (
+        /*$idSection*/
+        ctx[4][
+          /*node*/
+          ctx[13]
+        ]
+      ),
+      hasActiveChildren: false,
+      hasChildren: false,
+      selected: false,
+      pinned: false,
+      style: (
+        /*$styleRules*/
+        ctx[5].get(
+          /*node*/
+          ctx[13]
+        )
+      ),
+      outlineMode: false,
+      collapsed: false,
+      hidden: false,
+      alwaysShowCardButtons: true
+    }
+  });
+  return {
+    key: key_1,
+    first: null,
+    c() {
+      first = empty();
+      create_component(node_1.$$.fragment);
+      this.first = first;
+    },
+    m(target, anchor) {
+      insert(target, first, anchor);
+      mount_component(node_1, target, anchor);
+      current = true;
+    },
+    p(new_ctx, dirty) {
+      ctx = new_ctx;
+      const node_1_changes = {};
+      if (dirty & /*$pinnedNodesArray*/
+      1)
+        node_1_changes.node = /*node*/
+        ctx[13];
+      if (dirty & /*$activePinnedCard, $pinnedNodesArray*/
+      3)
+        node_1_changes.active = /*$activePinnedCard*/
+        ctx[1] === /*node*/
+        ctx[13] ? "node" /* node */ : "sibling" /* sibling */;
+      if (dirty & /*$editingStateStore, $pinnedNodesArray*/
+      5)
+        node_1_changes.editing = /*$editingStateStore*/
+        ctx[2].activeNodeId === /*node*/
+        ctx[13] && /*$editingStateStore*/
+        ctx[2].isInSidebar === true;
+      if (dirty & /*$editingStateStore, $pinnedNodesArray, $pendingConfirmation*/
+      13)
+        node_1_changes.confirmDisableEdit = /*$editingStateStore*/
+        ctx[2].activeNodeId === /*node*/
+        ctx[13] && /*$pendingConfirmation*/
+        ctx[3].disableEdit === /*node*/
+        ctx[13] && /*$editingStateStore*/
+        ctx[2].isInSidebar === true;
+      if (dirty & /*$pendingConfirmation, $pinnedNodesArray*/
+      9)
+        node_1_changes.confirmDelete = /*$pendingConfirmation*/
+        ctx[3].deleteNode.has(
+          /*node*/
+          ctx[13]
+        );
+      if (dirty & /*$idSection, $pinnedNodesArray*/
+      17)
+        node_1_changes.section = /*$idSection*/
+        ctx[4][
+          /*node*/
+          ctx[13]
+        ];
+      if (dirty & /*$styleRules, $pinnedNodesArray*/
+      33)
+        node_1_changes.style = /*$styleRules*/
+        ctx[5].get(
+          /*node*/
+          ctx[13]
+        );
+      node_1.$set(node_1_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(node_1.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(node_1.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(first);
+      }
+      destroy_component(node_1, detaching);
+    }
+  };
+}
+function create_fragment108(ctx) {
+  let div;
+  let current_block_type_index;
+  let if_block;
+  let scrollActivePinnedNode_action;
+  let current;
+  let mounted;
+  let dispose;
+  const if_block_creators = [create_if_block25, create_else_block11];
+  const if_blocks = [];
+  function select_block_type(ctx2, dirty) {
+    if (
+      /*$pinnedNodesArray*/
+      ctx2[0].length > 0
+    )
+      return 0;
+    return 1;
+  }
+  current_block_type_index = select_block_type(ctx, -1);
+  if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
+  return {
+    c() {
+      div = element("div");
+      if_block.c();
+      attr(div, "class", "pinned-cards-container svelte-1ymcixr");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      if_blocks[current_block_type_index].m(div, null);
+      current = true;
+      if (!mounted) {
+        dispose = action_destroyer(scrollActivePinnedNode_action = scrollActivePinnedNode.call(null, div));
+        mounted = true;
+      }
+    },
+    p(ctx2, [dirty]) {
+      let previous_block_index = current_block_type_index;
+      current_block_type_index = select_block_type(ctx2, dirty);
+      if (current_block_type_index === previous_block_index) {
+        if_blocks[current_block_type_index].p(ctx2, dirty);
+      } else {
+        group_outros();
+        transition_out(if_blocks[previous_block_index], 1, 1, () => {
+          if_blocks[previous_block_index] = null;
+        });
+        check_outros();
+        if_block = if_blocks[current_block_type_index];
+        if (!if_block) {
+          if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx2);
+          if_block.c();
+        } else {
+          if_block.p(ctx2, dirty);
+        }
+        transition_in(if_block, 1);
+        if_block.m(div, null);
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(if_block);
+      current = true;
+    },
+    o(local) {
+      transition_out(if_block);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      if_blocks[current_block_type_index].d();
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function instance106($$self, $$props, $$invalidate) {
+  let $pinnedNodesArray;
+  let $activePinnedCard;
+  let $editingStateStore;
+  let $pendingConfirmation;
+  let $idSection;
+  let $styleRules;
+  const view = getView();
+  const pinnedNodesArray = PinnedNodesStore(view);
+  component_subscribe($$self, pinnedNodesArray, (value) => $$invalidate(0, $pinnedNodesArray = value));
+  const idSection = IdSectionStore(view);
+  component_subscribe($$self, idSection, (value) => $$invalidate(4, $idSection = value));
+  const editingStateStore = documentStateStore(view);
+  component_subscribe($$self, editingStateStore, (value) => $$invalidate(2, $editingStateStore = value));
+  const activePinnedCard = ActivePinnedCardStore(view);
+  component_subscribe($$self, activePinnedCard, (value) => $$invalidate(1, $activePinnedCard = value));
+  const pendingConfirmation = PendingConfirmationStore(view);
+  component_subscribe($$self, pendingConfirmation, (value) => $$invalidate(3, $pendingConfirmation = value));
+  const styleRules = NodeStylesStore(view);
+  component_subscribe($$self, styleRules, (value) => $$invalidate(5, $styleRules = value));
+  return [
+    $pinnedNodesArray,
+    $activePinnedCard,
+    $editingStateStore,
+    $pendingConfirmation,
+    $idSection,
+    $styleRules,
+    pinnedNodesArray,
+    idSection,
+    editingStateStore,
+    activePinnedCard,
+    pendingConfirmation,
+    styleRules
+  ];
+}
+var Pinned_cards_sidebar = class extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance106, create_fragment108, safe_not_equal, {}, add_css44);
+  }
+};
+var pinned_cards_sidebar_default = Pinned_cards_sidebar;
+
+// src/stores/view/derived/recent-nodes.ts
+var ActiveRecentNodeStore = (view) => derived2(view.viewStore, (state2) => state2.recentNodes.activeNode);
+
+// src/helpers/array-helpers/remove-duplicates-from-array.ts
+var removeDuplicatesFromArray = (array, reverse = false) => {
+  const uniqueItems = /* @__PURE__ */ new Set();
+  const newArray = [];
+  for (let i = array.length - 1; i >= 0; i--) {
+    const item = array[i];
+    if (!uniqueItems.has(item)) {
+      newArray.push(item);
+      uniqueItems.add(item);
+    }
+  }
+  return reverse ? newArray : newArray.reverse();
+};
+
+// src/view/components/container/left-sidebar/components/recent-cards/recent-cards.svelte
+function add_css45(target) {
+  append_styles(target, "svelte-gdogae", ".recent-cards-container.svelte-gdogae{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;gap:20px;flex:1 1 auto;padding-bottom:10px;overflow-y:auto}");
+}
+function get_each_context18(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[15] = list[i];
+  return child_ctx;
+}
+function create_else_block12(ctx) {
+  let noitems;
+  let current;
+  noitems = new no_items_default({ props: { variant: "recent" } });
+  return {
+    c() {
+      create_component(noitems.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(noitems, target, anchor);
+      current = true;
+    },
+    p: noop,
+    i(local) {
+      if (current)
+        return;
+      transition_in(noitems.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(noitems.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(noitems, detaching);
+    }
+  };
+}
+function create_if_block26(ctx) {
+  let each_blocks = [];
+  let each_1_lookup = /* @__PURE__ */ new Map();
+  let each_1_anchor;
+  let current;
+  let each_value = ensure_array_like(
+    /*recentNodes*/
+    ctx[0]
+  );
+  const get_key = (ctx2) => (
+    /*node*/
+    ctx2[15]
+  );
+  for (let i = 0; i < each_value.length; i += 1) {
+    let child_ctx = get_each_context18(ctx, each_value, i);
+    let key = get_key(child_ctx);
+    each_1_lookup.set(key, each_blocks[i] = create_each_block18(key, child_ctx));
+  }
+  return {
+    c() {
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        each_blocks[i].c();
+      }
+      each_1_anchor = empty();
+    },
+    m(target, anchor) {
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        if (each_blocks[i]) {
+          each_blocks[i].m(target, anchor);
+        }
+      }
+      insert(target, each_1_anchor, anchor);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      if (dirty & /*recentNodes, $activeRecentCard, $editingStateStore, $pendingConfirmation, $idSection, $styleRules*/
+      125) {
+        each_value = ensure_array_like(
+          /*recentNodes*/
+          ctx2[0]
+        );
+        group_outros();
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value, each_1_lookup, each_1_anchor.parentNode, outro_and_destroy_block, create_each_block18, each_1_anchor, get_each_context18);
+        check_outros();
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      for (let i = 0; i < each_value.length; i += 1) {
+        transition_in(each_blocks[i]);
+      }
+      current = true;
+    },
+    o(local) {
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        transition_out(each_blocks[i]);
+      }
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(each_1_anchor);
+      }
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        each_blocks[i].d(detaching);
+      }
+    }
+  };
+}
+function create_each_block18(key_1, ctx) {
+  let first;
+  let node_1;
+  let current;
+  node_1 = new card_default({
+    props: {
+      node: (
+        /*node*/
+        ctx[15]
+      ),
+      active: (
+        /*$activeRecentCard*/
+        ctx[2] === /*node*/
+        ctx[15] ? "node" /* node */ : "sibling" /* sibling */
+      ),
+      editing: (
+        /*$editingStateStore*/
+        ctx[3].activeNodeId === /*node*/
+        ctx[15] && /*$editingStateStore*/
+        ctx[3].isInSidebar === true
+      ),
+      confirmDisableEdit: (
+        /*$editingStateStore*/
+        ctx[3].activeNodeId === /*node*/
+        ctx[15] && /*$pendingConfirmation*/
+        ctx[4].disableEdit === /*node*/
+        ctx[15] && /*$editingStateStore*/
+        ctx[3].isInSidebar === true
+      ),
+      confirmDelete: (
+        /*$pendingConfirmation*/
+        ctx[4].deleteNode.has(
+          /*node*/
+          ctx[15]
+        )
+      ),
+      isInSidebar: true,
+      firstColumn: true,
+      section: (
+        /*$idSection*/
+        ctx[5][
+          /*node*/
+          ctx[15]
+        ]
+      ),
+      hasActiveChildren: false,
+      hasChildren: false,
+      selected: false,
+      pinned: false,
+      style: (
+        /*$styleRules*/
+        ctx[6].get(
+          /*node*/
+          ctx[15]
+        )
+      ),
+      outlineMode: false,
+      collapsed: false,
+      hidden: false,
+      alwaysShowCardButtons: true
+    }
+  });
+  return {
+    key: key_1,
+    first: null,
+    c() {
+      first = empty();
+      create_component(node_1.$$.fragment);
+      this.first = first;
+    },
+    m(target, anchor) {
+      insert(target, first, anchor);
+      mount_component(node_1, target, anchor);
+      current = true;
+    },
+    p(new_ctx, dirty) {
+      ctx = new_ctx;
+      const node_1_changes = {};
+      if (dirty & /*recentNodes*/
+      1)
+        node_1_changes.node = /*node*/
+        ctx[15];
+      if (dirty & /*$activeRecentCard, recentNodes*/
+      5)
+        node_1_changes.active = /*$activeRecentCard*/
+        ctx[2] === /*node*/
+        ctx[15] ? "node" /* node */ : "sibling" /* sibling */;
+      if (dirty & /*$editingStateStore, recentNodes*/
+      9)
+        node_1_changes.editing = /*$editingStateStore*/
+        ctx[3].activeNodeId === /*node*/
+        ctx[15] && /*$editingStateStore*/
+        ctx[3].isInSidebar === true;
+      if (dirty & /*$editingStateStore, recentNodes, $pendingConfirmation*/
+      25)
+        node_1_changes.confirmDisableEdit = /*$editingStateStore*/
+        ctx[3].activeNodeId === /*node*/
+        ctx[15] && /*$pendingConfirmation*/
+        ctx[4].disableEdit === /*node*/
+        ctx[15] && /*$editingStateStore*/
+        ctx[3].isInSidebar === true;
+      if (dirty & /*$pendingConfirmation, recentNodes*/
+      17)
+        node_1_changes.confirmDelete = /*$pendingConfirmation*/
+        ctx[4].deleteNode.has(
+          /*node*/
+          ctx[15]
+        );
+      if (dirty & /*$idSection, recentNodes*/
+      33)
+        node_1_changes.section = /*$idSection*/
+        ctx[5][
+          /*node*/
+          ctx[15]
+        ];
+      if (dirty & /*$styleRules, recentNodes*/
+      65)
+        node_1_changes.style = /*$styleRules*/
+        ctx[6].get(
+          /*node*/
+          ctx[15]
+        );
+      node_1.$set(node_1_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(node_1.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(node_1.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(first);
+      }
+      destroy_component(node_1, detaching);
+    }
+  };
+}
+function create_fragment109(ctx) {
+  let div;
+  let current_block_type_index;
+  let if_block;
+  let current;
+  const if_block_creators = [create_if_block26, create_else_block12];
+  const if_blocks = [];
+  function select_block_type(ctx2, dirty) {
+    if (
+      /*recentNodes*/
+      ctx2[0].length > 0
+    )
+      return 0;
+    return 1;
+  }
+  current_block_type_index = select_block_type(ctx, -1);
+  if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
+  return {
+    c() {
+      div = element("div");
+      if_block.c();
+      attr(div, "class", "recent-cards-container svelte-gdogae");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      if_blocks[current_block_type_index].m(div, null);
+      ctx[12](div);
+      current = true;
+    },
+    p(ctx2, [dirty]) {
+      let previous_block_index = current_block_type_index;
+      current_block_type_index = select_block_type(ctx2, dirty);
+      if (current_block_type_index === previous_block_index) {
+        if_blocks[current_block_type_index].p(ctx2, dirty);
+      } else {
+        group_outros();
+        transition_out(if_blocks[previous_block_index], 1, 1, () => {
+          if_blocks[previous_block_index] = null;
+        });
+        check_outros();
+        if_block = if_blocks[current_block_type_index];
+        if (!if_block) {
+          if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx2);
+          if_block.c();
+        } else {
+          if_block.p(ctx2, dirty);
+        }
+        transition_in(if_block, 1);
+        if_block.m(div, null);
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(if_block);
+      current = true;
+    },
+    o(local) {
+      transition_out(if_block);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      if_blocks[current_block_type_index].d();
+      ctx[12](null);
+    }
+  };
+}
+var RECENT_NODES_LIMIT = 30;
+function instance107($$self, $$props, $$invalidate) {
+  let $activeRecentCard;
+  let $editingStateStore;
+  let $pendingConfirmation;
+  let $idSection;
+  let $styleRules;
+  const view = getView();
+  let recentNodes = [];
+  let containerRef = null;
+  const idSection = IdSectionStore(view);
+  component_subscribe($$self, idSection, (value) => $$invalidate(5, $idSection = value));
+  const editingStateStore = documentStateStore(view);
+  component_subscribe($$self, editingStateStore, (value) => $$invalidate(3, $editingStateStore = value));
+  const activeRecentCard = ActiveRecentNodeStore(view);
+  component_subscribe($$self, activeRecentCard, (value) => $$invalidate(2, $activeRecentCard = value));
+  const pendingConfirmation = PendingConfirmationStore(view);
+  component_subscribe($$self, pendingConfirmation, (value) => $$invalidate(4, $pendingConfirmation = value));
+  const styleRules = NodeStylesStore(view);
+  component_subscribe($$self, styleRules, (value) => $$invalidate(6, $styleRules = value));
+  const subscriptions = [];
+  subscriptions.push(ActiveRecentNodeStore(view).subscribe((activeNodeId) => {
+    setTimeout(
+      () => {
+        if (!containerRef)
+          return;
+        if (!activeNodeId)
+          return;
+        scrollCardIntoView(containerRef, activeNodeId);
+      },
+      200
+    );
+  }));
+  subscriptions.push(navigationHistoryStore(view).subscribe((state2) => {
+    const items = state2.items;
+    if (items.length > RECENT_NODES_LIMIT) {
+      const itemsToRemove = items.length - RECENT_NODES_LIMIT + 1;
+      items.splice(0, itemsToRemove);
+    }
+    $$invalidate(0, recentNodes = removeDuplicatesFromArray(items, true));
+  }));
+  onDestroy(() => {
+    for (const unsub of subscriptions) {
+      unsub();
+    }
+  });
+  function div_binding($$value) {
+    binding_callbacks[$$value ? "unshift" : "push"](() => {
+      containerRef = $$value;
+      $$invalidate(1, containerRef);
+    });
+  }
+  return [
+    recentNodes,
+    containerRef,
+    $activeRecentCard,
+    $editingStateStore,
+    $pendingConfirmation,
+    $idSection,
+    $styleRules,
+    idSection,
+    editingStateStore,
+    activeRecentCard,
+    pendingConfirmation,
+    styleRules,
+    div_binding
+  ];
+}
+var Recent_cards = class extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance107, create_fragment109, safe_not_equal, {}, add_css45);
+  }
+};
+var recent_cards_default = Recent_cards;
+
+// src/view/components/container/left-sidebar/left-sidebar.svelte
+function add_css46(target) {
+  append_styles(target, "svelte-11s0o0n", ".sidebar.svelte-11s0o0n{--node-width:calc(var(--sidebar-width) - 40px);flex:0 0 auto;width:var(--animated-sidebar-width);position:relative;overflow:hidden;background-color:rgba(0, 0, 0, 0.2);background-blend-mode:multiply;display:flex;flex-direction:column;padding:10px 0;gap:10px}.width-transition.svelte-11s0o0n{transition:width 0.3s ease}.resizer.svelte-11s0o0n{position:absolute;top:0;height:100%;bottom:0;background-color:transparent;transition:background-color 0.2s;cursor:col-resize;right:0px;width:4px}.resizer.svelte-11s0o0n:hover{background-color:var(--color-accent)}.limit-card-height.svelte-11s0o0n{& .lng-prev {\n            max-height: 65vh;\n        };& .editor-container {\n            max-height: 65vh;\n        }}");
+}
+function create_if_block_18(ctx) {
+  let recentcards;
+  let current;
+  recentcards = new recent_cards_default({});
+  return {
+    c() {
+      create_component(recentcards.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(recentcards, target, anchor);
+      current = true;
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(recentcards.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(recentcards.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(recentcards, detaching);
+    }
+  };
+}
+function create_if_block27(ctx) {
+  let pinnedcards;
+  let current;
+  pinnedcards = new pinned_cards_sidebar_default({});
+  return {
+    c() {
+      create_component(pinnedcards.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(pinnedcards, target, anchor);
+      current = true;
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(pinnedcards.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(pinnedcards.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(pinnedcards, detaching);
+    }
+  };
+}
+function create_fragment110(ctx) {
+  let div1;
+  let tabheader;
+  let t0;
+  let div0;
+  let t1;
+  let current_block_type_index;
+  let if_block;
+  let div1_class_value;
+  let div1_style_value;
+  let current;
+  let mounted;
+  let dispose;
+  tabheader = new tab_header_default({});
+  const if_block_creators = [create_if_block27, create_if_block_18];
+  const if_blocks = [];
+  function select_block_type(ctx2, dirty) {
+    if (
+      /*$activeTab*/
+      ctx2[4] === "pinned-cards"
+    )
+      return 0;
+    if (
+      /*$activeTab*/
+      ctx2[4] === "recent-cards"
+    )
+      return 1;
+    return -1;
+  }
+  if (~(current_block_type_index = select_block_type(ctx, -1))) {
+    if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
+  }
+  return {
+    c() {
+      div1 = element("div");
+      create_component(tabheader.$$.fragment);
+      t0 = space();
+      div0 = element("div");
+      t1 = space();
+      if (if_block)
+        if_block.c();
+      attr(div0, "class", "resizer svelte-11s0o0n");
+      attr(div1, "class", div1_class_value = null_to_empty("sidebar" + /*isResizing*/
+      (ctx[2] ? "" : " width-transition") + /*$limitPreviewHeight*/
+      (ctx[3] ? " limit-card-height" : "")) + " svelte-11s0o0n");
+      attr(div1, "style", div1_style_value = "--animated-sidebar-width: " + /*animatedSidebarWidth*/
+      ctx[0] + "px; --sidebar-width: " + /*sidebarWidth*/
+      ctx[1] + "px; }");
+    },
+    m(target, anchor) {
+      insert(target, div1, anchor);
+      mount_component(tabheader, div1, null);
+      append(div1, t0);
+      append(div1, div0);
+      append(div1, t1);
+      if (~current_block_type_index) {
+        if_blocks[current_block_type_index].m(div1, null);
+      }
+      current = true;
+      if (!mounted) {
+        dispose = listen(
+          div0,
+          "mousedown",
+          /*onStartResize*/
+          ctx[6]
+        );
+        mounted = true;
+      }
+    },
+    p(ctx2, [dirty]) {
+      let previous_block_index = current_block_type_index;
+      current_block_type_index = select_block_type(ctx2, dirty);
+      if (current_block_type_index !== previous_block_index) {
+        if (if_block) {
+          group_outros();
+          transition_out(if_blocks[previous_block_index], 1, 1, () => {
+            if_blocks[previous_block_index] = null;
+          });
+          check_outros();
+        }
+        if (~current_block_type_index) {
+          if_block = if_blocks[current_block_type_index];
+          if (!if_block) {
+            if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx2);
+            if_block.c();
+          } else {
+          }
+          transition_in(if_block, 1);
+          if_block.m(div1, null);
+        } else {
+          if_block = null;
+        }
+      }
+      if (!current || dirty & /*isResizing, $limitPreviewHeight*/
+      12 && div1_class_value !== (div1_class_value = null_to_empty("sidebar" + /*isResizing*/
+      (ctx2[2] ? "" : " width-transition") + /*$limitPreviewHeight*/
+      (ctx2[3] ? " limit-card-height" : "")) + " svelte-11s0o0n")) {
+        attr(div1, "class", div1_class_value);
+      }
+      if (!current || dirty & /*animatedSidebarWidth, sidebarWidth*/
+      3 && div1_style_value !== (div1_style_value = "--animated-sidebar-width: " + /*animatedSidebarWidth*/
+      ctx2[0] + "px; --sidebar-width: " + /*sidebarWidth*/
+      ctx2[1] + "px; }")) {
+        attr(div1, "style", div1_style_value);
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(tabheader.$$.fragment, local);
+      transition_in(if_block);
+      current = true;
+    },
+    o(local) {
+      transition_out(tabheader.$$.fragment, local);
+      transition_out(if_block);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div1);
+      }
+      destroy_component(tabheader);
+      if (~current_block_type_index) {
+        if_blocks[current_block_type_index].d();
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
+var MIN_WIDTH2 = 250;
+function instance108($$self, $$props, $$invalidate) {
+  let $limitPreviewHeight;
+  let $activeTab;
+  let animatedSidebarWidth = 0;
+  let sidebarWidth = MIN_WIDTH2;
+  let isResizing = false;
+  let startX = 0;
+  const view = getView();
+  const limitPreviewHeight = limitPreviewHeightStore(view);
+  component_subscribe($$self, limitPreviewHeight, (value) => $$invalidate(3, $limitPreviewHeight = value));
+  const showSidebarStore = ShowLeftSidebarStore(view);
+  const unsub = showSidebarStore.subscribe((show) => {
+    if (show) {
+      $$invalidate(0, animatedSidebarWidth = view.plugin.settings.getValue().view.leftSidebarWidth);
+      $$invalidate(1, sidebarWidth = animatedSidebarWidth);
+    } else {
+      $$invalidate(0, animatedSidebarWidth = 0);
+    }
+  });
+  onDestroy(() => {
+    unsub();
+  });
+  const onStartResize = (event) => {
+    $$invalidate(2, isResizing = true);
+    startX = event.clientX;
+    view.contentEl.addEventListener("mousemove", onResize);
+    view.contentEl.addEventListener("mouseup", onStopResize);
+  };
+  const onResize = (event) => {
+    if (!isResizing)
+      return;
+    const dx = event.clientX - startX;
+    $$invalidate(0, animatedSidebarWidth += dx);
+    startX = event.clientX;
+    if (animatedSidebarWidth > MIN_WIDTH2) {
+      $$invalidate(1, sidebarWidth = animatedSidebarWidth);
+    }
+  };
+  const onStopResize = () => {
+    $$invalidate(2, isResizing = false);
+    view.contentEl.removeEventListener("mousemove", onResize);
+    view.contentEl.removeEventListener("mouseup", onStopResize);
+    if (animatedSidebarWidth < MIN_WIDTH2) {
+      $$invalidate(0, animatedSidebarWidth = MIN_WIDTH2);
+    }
+    $$invalidate(1, sidebarWidth = animatedSidebarWidth);
+    view.plugin.settings.dispatch({
+      type: "view/left-sidebar/set-width",
+      payload: { width: animatedSidebarWidth }
+    });
+  };
+  const activeTab = LeftSidebarActiveTabStore(view);
+  component_subscribe($$self, activeTab, (value) => $$invalidate(4, $activeTab = value));
+  return [
+    animatedSidebarWidth,
+    sidebarWidth,
+    isResizing,
+    $limitPreviewHeight,
+    $activeTab,
+    limitPreviewHeight,
+    onStartResize,
+    activeTab
+  ];
+}
+var Left_sidebar = class extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance108, create_fragment110, safe_not_equal, {}, add_css46);
+  }
+};
+var left_sidebar_default = Left_sidebar;
+
+// src/view/actions/context-menu/show-context-menu.ts
+var import_obsidian31 = require("obsidian");
+
+// src/helpers/on-long-press.ts
+var onLongPress = (element2, callback, preventDefaultPredicate) => {
+  const state2 = { timer: null, longPress: false };
+  const onTouchEnd = (e) => {
+    if (state2.longPress) {
+      state2.longPress = false;
+      if (preventDefaultPredicate(e)) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+    }
+    if (state2.timer)
+      clearTimeout(state2.timer);
+  };
+  const onTouchStart = (e) => {
+    if (state2.timer)
+      clearTimeout(state2.timer);
+    state2.timer = setTimeout(() => {
+      state2.longPress = true;
+      callback(e);
+    }, 500);
+  };
+  element2.addEventListener("touchstart", onTouchStart);
+  element2.addEventListener("touchend", onTouchEnd);
+  element2.addEventListener("touchmove", onTouchEnd);
+  return () => {
+    element2.removeEventListener("touchstart", onTouchStart);
+    element2.removeEventListener("touchend", onTouchEnd);
+    element2.removeEventListener("touchmove", onTouchEnd);
+  };
+};
+
+// src/obsidian/context-menu/render-context-menu.ts
+var import_obsidian27 = require("obsidian");
+var addMenuItem = (menu, menuItem) => {
+  if ("type" in menuItem && menuItem.type === "separator") {
+    menu.addSeparator();
+  } else if ("title" in menuItem) {
+    menu.addItem((item) => {
+      item.setTitle(menuItem.title).setIcon(menuItem.icon).setDisabled(menuItem.disabled || false).setChecked(menuItem.checked || false);
+      if ("submenu" in menuItem) {
+        const subMenu = item.setSubmenu();
+        for (const subItem of menuItem.submenu) {
+          addMenuItem(subMenu, subItem);
+        }
+      } else {
+        item.onClick(menuItem.action);
+      }
+      if (menuItem.dangerous) {
+        if ("dom" in item) {
+          item.dom.classList.add("is-warning");
+        }
+      }
+    });
+  }
+};
+var renderContextMenu = (event, menuItems) => {
+  const menu = new import_obsidian27.Menu();
+  for (const menuItem of menuItems) {
+    addMenuItem(menu, menuItem);
+  }
+  menu.showAtMouseEvent(event);
+};
+
+// src/obsidian/context-menu/select-inactive-card.ts
+var selectInactiveCard = (view, closestCardElement, isInSidebar, isInRecentCardsList) => {
+  const id2 = closestCardElement?.id;
+  if (!isInSidebar) {
+    view.viewStore.dispatch({
+      type: "view/set-active-node/mouse-silent",
+      payload: {
+        id: id2
+      }
+    });
+  } else if (isInRecentCardsList) {
+    view.viewStore.dispatch({
+      type: "view/recent-nodes/set-active-node",
+      payload: {
+        id: id2
+      }
+    });
+  } else {
+    view.viewStore.dispatch({
+      type: "view/pinned-nodes/set-active-node",
+      payload: {
+        id: id2
+      }
+    });
+  }
+};
+
+// src/obsidian/events/workspace/effects/create-new-file.ts
+var import_obsidian28 = require("obsidian");
+
+// src/helpers/sanitize-file-name.ts
+var sanitizeFileName = (path, replacement = "-") => {
+  const illegalCharacters = /[*"\\/<>:|?]/g;
+  const unsafeCharactersForObsidianLinks = /[#^[\]|]/g;
+  const dotAtTheStart = /^\./g;
+  const controlRe = /[\x00-\x1f\x80-\x9f]/g;
+  const reservedRe = /^\.+$/;
+  const windowsReservedRe = /^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\..*)?$/i;
+  const windowsTrailingRe = /[. ]+$/;
+  let sanitized = path.replace(/"/g, "'").replace(illegalCharacters, replacement).replace(unsafeCharactersForObsidianLinks, replacement).replace(dotAtTheStart, replacement).replace(controlRe, replacement).replace(reservedRe, replacement).replace(windowsReservedRe, replacement).replace(windowsTrailingRe, replacement);
+  if (replacement)
+    sanitized = sanitized.replace(new RegExp(`${replacement}+`, "g"), replacement).replace(
+      new RegExp(`^${replacement}(.)|(.)${replacement}$`, "g"),
+      "$1$2"
+    );
+  return sanitized.trim();
+};
+
+// src/obsidian/events/workspace/effects/get-unique-file-name.ts
+var getUniqueFileName = (folderPath, files, basename) => {
+  basename = sanitizeFileName(basename);
+  let index = 1;
+  let newFileName = basename;
+  while (files.includes(`${newFileName}`)) {
+    newFileName = `${basename} (${index})`;
+    index++;
+  }
+  return `${folderPath}/${newFileName}`;
+};
+
+// src/obsidian/events/workspace/effects/create-new-file.ts
+var createNewFile = async (plugin, folder, data = "", basename = "Untitled") => {
+  invariant(folder);
+  const children2 = folder.children.map(
+    (c) => c instanceof import_obsidian28.TFile && c.extension === "md" ? c.basename : null
+  ).filter((f) => f);
+  const path = getUniqueFileName(folder.path, children2, basename);
+  const newFilePath = path + ".md";
+  const file = await plugin.app.vault.create(newFilePath, data);
+  invariant(file);
+  return file;
+};
+
+// src/obsidian/events/workspace/effects/open-file.ts
+var openFile = async (plugin, file, newLeaf) => {
+  const leaf = plugin.app.workspace.getLeaf(newLeaf);
+  await leaf.openFile(file);
+  return leaf;
+};
+
+// src/view/actions/context-menu/card-context-menu/helpers/export-selection.ts
+var exportSelection = async (view, includeSubItems) => {
+  const viewState = view.viewStore.getValue();
+  const isEditing2 = Boolean(viewState.document.editing.activeNodeId);
+  if (isEditing2) {
+    saveNodeContent(view);
+    setTimeout(() => {
+      exportSelection(view, includeSubItems);
+    }, 100);
+    return;
+  }
+  let text2 = "";
+  const nodes = getActiveNodes(view, false);
+  if (includeSubItems) {
+    text2 = mapBranchesToText(
+      view.documentStore.getValue().document,
+      nodes,
+      "unformatted-text"
+    );
+  } else {
+    text2 = getTextOfFlatNodes(view, nodes, false);
+  }
+  const file = view.file;
+  const newFile = await createNewFile(
+    view.plugin,
+    file.parent,
+    text2,
+    `${file.basename} - exported selection`
+  );
+  await openFile(view.plugin, newFile, "split");
+};
+
+// src/view/actions/context-menu/card-context-menu/create-multiple-nodes-context-menu.ts
+var createMultipleNodesContextMenu = (view) => {
+  const menuItems = [
+    {
+      title: lang.cm_copy,
+      icon: "documents",
+      submenu: [
+        {
+          title: lang.cm_copy_branches,
+          icon: "lineage-cards",
+          action: () => copyActiveBranchesToClipboard(view, true, false)
+        },
+        {
+          title: lang.cm_copy_branches_wo_formatting,
+          icon: "file-text",
+          action: () => copyActiveBranchesToClipboard(view, false, false)
+        },
+        {
+          title: lang.cm_copy_node_wo_subitems,
+          icon: "file-text",
+          action: () => copyActiveNodesToClipboard(view, false)
+        }
+      ]
+    },
+    {
+      title: lang.cm_cut,
+      icon: "scissors",
+      action: () => cutNode(view)
+    },
+    { type: "separator" },
+    {
+      title: lang.cm_export_selection,
+      icon: "file-text",
+      submenu: [
+        {
+          title: lang.cmd_export_branches_with_subitems,
+          icon: "file-text",
+          action: () => exportSelection(view, true)
+        },
+        {
+          title: lang.cmd_export_nodes_wo_subitems,
+          icon: "file-text",
+          action: () => exportSelection(view, false)
+        }
+      ]
+    }
+  ];
+  return menuItems;
+};
+
+// src/view/actions/context-menu/card-context-menu/helpers/insert-block-id.ts
+var getExistingBlockId = (lines) => {
+  const reversed = [...lines].reverse();
+  for (let line of reversed) {
+    line = line.trim();
+    const match = /\s+\^([a-zA-Z0-9]{4,})$/.exec(line);
+    if (match) {
+      return match[1];
+    }
+  }
+};
+var generateBlockId = () => Math.random().toString(36).substring(2, 8);
+var insertBlockId = (text2, __id__) => {
+  const lines = text2.trimEnd().split("\n");
+  const existingId = getExistingBlockId(lines);
+  if (existingId) {
+    return {
+      blockId: existingId,
+      text: text2
+    };
+  } else {
+    const lastLine = lines[lines.length - 1];
+    let blockId = null;
+    if (lastLine) {
+      blockId = __id__ || generateBlockId();
+      lines[lines.length - 1] = lines[lines.length - 1] + ` ^${blockId}`;
+      return {
+        blockId,
+        text: lines.join("\n")
+      };
+    }
+  }
+};
+
+// src/view/actions/context-menu/card-context-menu/helpers/copy-link-to-block.ts
+var import_obsidian29 = require("obsidian");
+var copyLinkToBlock = async (view, isInSidebar) => {
+  const file = view.file;
+  if (!file)
+    return;
+  const viewState = view.viewStore.getValue();
+  const activeTab = view.plugin.settings.getValue().view.leftSidebarActiveTab;
+  const activeNode = isInSidebar ? activeTab === "pinned-cards" ? viewState.pinnedNodes.activeNode : viewState.recentNodes.activeNode : viewState.document.activeNode;
+  const isEditing2 = Boolean(viewState.document.editing.activeNodeId);
+  if (isEditing2) {
+    saveNodeContent(view);
+    setTimeout(() => {
+      copyLinkToBlock(view, isInSidebar);
+    }, 100);
+    return;
+  }
+  const documentState = view.documentStore.getValue();
+  const content = documentState.document.content[activeNode];
+  const text2 = content?.content;
+  const output = insertBlockId(text2);
+  if (output) {
+    const fileName = file.basename;
+    view.documentStore.dispatch({
+      type: "document/update-node-content",
+      payload: {
+        content: output.text,
+        nodeId: activeNode
+      },
+      context: {
+        isInSidebar: viewState.document.editing.isInSidebar
+      }
+    });
+    const link = `[[${fileName}#^${output.blockId}]]`;
+    await navigator.clipboard.writeText(link);
+    new import_obsidian29.Notice("Copied");
+  } else {
+    new import_obsidian29.Notice("Could not copy link to clipboard");
+  }
+};
+
+// src/view/actions/context-menu/card-context-menu/create-sidebar-context-menu-items.ts
+var togglePinNode = (view, activeNode, isPinned, isInSidebar) => {
+  const viewState = view.viewStore.getValue();
+  const id2 = isInSidebar ? viewState.pinnedNodes.activeNode : activeNode;
+  view.documentStore.dispatch({
+    type: isPinned ? "document/pinned-nodes/unpin" : "document/pinned-nodes/pin",
+    payload: { id: id2 }
+  });
+};
+var createSidebarContextMenuItems = (view, { isPinned, activeNode, isInRecentCardsList }) => {
+  const menuItems = [
+    {
+      title: lang.cm_copy_link_to_block,
+      icon: "links-coming-in",
+      action: () => copyLinkToBlock(view, true)
+    },
+    { type: "separator" },
+    {
+      title: lang.cm_copy,
+      icon: "documents",
+      action: () => copyActiveNodesToClipboard(view, true)
+    },
+    { type: "separator" },
+    {
+      title: isPinned ? lang.cm_unpin_from_left_sidebar : lang.cm_pin_in_left_sidebar,
+      icon: isPinned ? "pin-off" : "pin",
+      action: () => togglePinNode(view, activeNode, isPinned, true),
+      disabled: isInRecentCardsList
+    },
+    { type: "separator" }
+  ];
+  return menuItems;
+};
+
+// src/view/actions/context-menu/card-context-menu/create-single-node-context-menu-items.ts
+var import_obsidian30 = require("obsidian");
 
 // src/view/actions/context-menu/card-context-menu/helpers/sort-child-nodes.ts
 var sortChildNodes = (view, activeNode, order) => {
@@ -31862,7 +32117,7 @@ var setDocumentFormat = (plugin, path, type) => {
 // src/obsidian/events/workspace/effects/open-file-in-lineage.ts
 var openFileInLineage = async (plugin, file, type, newLeaf) => {
   const leaf = await openFile(plugin, file, newLeaf);
-  toggleObsidianViewType(plugin, leaf, "lineage");
+  toggleObsidianViewType(plugin, leaf, "lineagex");
   setDocumentFormat(plugin, file.path, type);
 };
 
@@ -31947,7 +32202,7 @@ var createSingleNodeContextMenuItems = (view, { hasChildren, isPinned, activeNod
       icon: customIcons.split.name,
       action: () => {
         if (hasChildren) {
-          new import_obsidian26.Notice(lang.error_cm_cant_split_node_that_has_children);
+          new import_obsidian30.Notice(lang.error_cm_cant_split_node_that_has_children);
         } else {
           openSplitNodeModal(view);
         }
@@ -32455,7 +32710,7 @@ var showContextMenu = (element2, view) => {
   };
   element2.addEventListener("contextmenu", listener);
   let unsubFromLongPress = null;
-  if (import_obsidian27.Platform.isMobile) {
+  if (import_obsidian31.Platform.isMobile) {
     unsubFromLongPress = onLongPress(
       element2,
       listener,
@@ -32476,7 +32731,7 @@ var showContextMenu = (element2, view) => {
 function add_css47(target) {
   append_styles(target, "svelte-gs5nl7", ".hide.svelte-gs5nl7{display:none}#dnd-edge-top.svelte-gs5nl7,#dnd-edge-bottom.svelte-gs5nl7{height:40px;position:absolute;left:0;right:0;z-index:100;background-color:var(--color-base-20);opacity:0.1}#dnd-edge-top.svelte-gs5nl7{top:0}#dnd-edge-bottom.svelte-gs5nl7{bottom:0}#dnd-edge-left.svelte-gs5nl7,#dnd-edge-right.svelte-gs5nl7{width:40px;position:absolute;top:40px;bottom:40px;z-index:100;background-color:var(--color-base-20);opacity:0.1}#dnd-edge-left.svelte-gs5nl7{left:0}#dnd-edge-right.svelte-gs5nl7{right:0}");
 }
-function create_fragment110(ctx) {
+function create_fragment111(ctx) {
   let div0;
   let div0_class_value;
   let t0;
@@ -32572,7 +32827,7 @@ function create_fragment110(ctx) {
     }
   };
 }
-function instance108($$self, $$props, $$invalidate) {
+function instance109($$self, $$props, $$invalidate) {
   let $dnd;
   const view = getView();
   const dnd = dndStore(view);
@@ -32582,7 +32837,7 @@ function instance108($$self, $$props, $$invalidate) {
 var Dnd_edges = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance108, create_fragment110, safe_not_equal, {}, add_css47);
+    init(this, options, instance109, create_fragment111, safe_not_equal, {}, add_css47);
   }
 };
 var dnd_edges_default = Dnd_edges;
@@ -32604,7 +32859,7 @@ var ActiveStyleRulesTab = (view) => derived2(view.plugin.settings, (state2) => {
 function add_css48(target) {
   append_styles(target, "svelte-1pay5a3", ".rule-info.svelte-1pay5a3{width:fit-content;padding-top:4px;padding-bottom:4px;padding-right:8px;border-right:1px solid var(--text-faint);display:flex;align-items:center;justify-content:center}");
 }
-function create_fragment111(ctx) {
+function create_fragment112(ctx) {
   let div;
   let navigationbuttons;
   let current;
@@ -32651,7 +32906,7 @@ function create_fragment111(ctx) {
     }
   };
 }
-function instance109($$self, $$props, $$invalidate) {
+function instance110($$self, $$props, $$invalidate) {
   let { rule } = $$props;
   let { results } = $$props;
   $$self.$$set = ($$props2) => {
@@ -32665,7 +32920,7 @@ function instance109($$self, $$props, $$invalidate) {
 var Rule_info = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance109, create_fragment111, safe_not_equal, { rule: 1, results: 0 }, add_css48);
+    init(this, options, instance110, create_fragment112, safe_not_equal, { rule: 1, results: 0 }, add_css48);
   }
 };
 var rule_info_default = Rule_info;
@@ -33126,7 +33381,7 @@ function create_if_block28(ctx) {
     }
   };
 }
-function create_fragment112(ctx) {
+function create_fragment113(ctx) {
   let div2;
   let div0;
   let select0;
@@ -33354,7 +33609,7 @@ function create_fragment112(ctx) {
     }
   };
 }
-function instance110($$self, $$props, $$invalidate) {
+function instance111($$self, $$props, $$invalidate) {
   let operatorIsBetween;
   let isStringCondition;
   let { rule } = $$props;
@@ -33381,7 +33636,7 @@ function instance110($$self, $$props, $$invalidate) {
 var Rule_editor = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance110, create_fragment112, safe_not_equal, { rule: 0 }, add_css49);
+    init(this, options, instance111, create_fragment113, safe_not_equal, { rule: 0 }, add_css49);
   }
 };
 var rule_editor_default = Rule_editor;
@@ -33445,7 +33700,7 @@ function create_each_block20(ctx) {
     }
   };
 }
-function create_fragment113(ctx) {
+function create_fragment114(ctx) {
   let div1;
   let input;
   let input_value_value;
@@ -33538,7 +33793,7 @@ function create_fragment113(ctx) {
     }
   };
 }
-function instance111($$self, $$props, $$invalidate) {
+function instance112($$self, $$props, $$invalidate) {
   let { rule } = $$props;
   const view = getView();
   const h = ruleStyleEditorEventHandlers(view, rule.id);
@@ -33551,7 +33806,7 @@ function instance111($$self, $$props, $$invalidate) {
 var Rule_style_editor = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance111, create_fragment113, safe_not_equal, { rule: 0 }, add_css50);
+    init(this, options, instance112, create_fragment114, safe_not_equal, { rule: 0 }, add_css50);
   }
 };
 var rule_style_editor_default = Rule_style_editor;
@@ -33635,11 +33890,11 @@ var ruleDndAction = (element2, {
 };
 
 // src/view/components/container/style-rules/components/style-rules-list/components/style-rule/components/rule-actions.svelte
-var import_obsidian28 = require("obsidian");
+var import_obsidian32 = require("obsidian");
 function add_css51(target) {
   append_styles(target, "svelte-1gydyks", ".rule-actions.svelte-1gydyks{display:flex;align-items:center;padding-top:4px;padding-bottom:4px;padding-left:8px;border-left:1px solid var(--text-faint);justify-content:center}");
 }
-function create_fragment114(ctx) {
+function create_fragment115(ctx) {
   let div1;
   let input;
   let input_checked_value;
@@ -33717,7 +33972,7 @@ function create_fragment114(ctx) {
     }
   };
 }
-function instance112($$self, $$props, $$invalidate) {
+function instance113($$self, $$props, $$invalidate) {
   let { rule } = $$props;
   const view = getView();
   const toggleRule = (e) => {
@@ -33769,7 +34024,7 @@ function instance112($$self, $$props, $$invalidate) {
     const target = e.target;
     if (target.localName === "input")
       return;
-    const menu = new import_obsidian28.Menu();
+    const menu = new import_obsidian32.Menu();
     const activeTab = get_store_value(ActiveStyleRulesTab(view));
     const activeTabIsGlobal = activeTab === "global-rules";
     menu.addItem((item) => {
@@ -33801,7 +34056,7 @@ function instance112($$self, $$props, $$invalidate) {
 var Rule_actions = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance112, create_fragment114, safe_not_equal, { rule: 0 }, add_css51);
+    init(this, options, instance113, create_fragment115, safe_not_equal, { rule: 0 }, add_css51);
   }
 };
 var rule_actions_default = Rule_actions;
@@ -33810,7 +34065,7 @@ var rule_actions_default = Rule_actions;
 function add_css52(target) {
   append_styles(target, "svelte-13uscz", ".rule-container.svelte-13uscz{margin-top:10px;display:flex;border-radius:4px;overflow:hidden;background-color:var(--color-base-20);padding:12px;gap:8px;flex-wrap:wrap}.drag-handle.svelte-13uscz{cursor:grab;color:var(--text-muted);padding:4px;display:flex;align-items:center}.drag-handle.svelte-13uscz:hover{color:var(--text-normal)}.rule-container.svelte-13uscz:nth-child(-n + 1){margin-top:0}");
 }
-function create_fragment115(ctx) {
+function create_fragment116(ctx) {
   let div1;
   let div0;
   let gripvertical;
@@ -33995,7 +34250,7 @@ function create_fragment115(ctx) {
     }
   };
 }
-function instance113($$self, $$props, $$invalidate) {
+function instance114($$self, $$props, $$invalidate) {
   let { setDraggedRule } = $$props;
   let { setDropTarget } = $$props;
   let { resetDragState } = $$props;
@@ -34022,8 +34277,8 @@ var Style_rule = class extends SvelteComponent {
     init(
       this,
       options,
-      instance113,
-      create_fragment115,
+      instance114,
+      create_fragment116,
       safe_not_equal,
       {
         setDraggedRule: 0,
@@ -34110,7 +34365,7 @@ function create_if_block29(ctx) {
     }
   };
 }
-function create_fragment116(ctx) {
+function create_fragment117(ctx) {
   let t0;
   let t1;
   let if_block1_anchor;
@@ -34241,7 +34496,7 @@ function create_fragment116(ctx) {
 }
 var dragover_handler = (e) => e.preventDefault();
 var dragover_handler_1 = (e) => e.preventDefault();
-function instance114($$self, $$props, $$invalidate) {
+function instance115($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   var _a;
   let { rule } = $$props;
@@ -34296,8 +34551,8 @@ var Drop_target = class extends SvelteComponent {
     init(
       this,
       options,
-      instance114,
-      create_fragment116,
+      instance115,
+      create_fragment117,
       safe_not_equal,
       {
         rule: 2,
@@ -34315,7 +34570,7 @@ var drop_target_default = Drop_target;
 function add_css54(target) {
   append_styles(target, "svelte-1tkjjmq", ".pane-empty.svelte-1tkjjmq{height:100%;flex:1;display:flex;align-items:center;justify-content:center}");
 }
-function create_fragment117(ctx) {
+function create_fragment118(ctx) {
   let div2;
   let div0;
   let stylerulecontainer;
@@ -34384,7 +34639,7 @@ function create_fragment117(ctx) {
     }
   };
 }
-function instance115($$self) {
+function instance116($$self) {
   const rule = {
     style: { color: "", styleVariant: "left-border" },
     enabled: false,
@@ -34407,7 +34662,7 @@ function instance115($$self) {
 var Empty_list = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance115, create_fragment117, safe_not_equal, {}, add_css54);
+    init(this, options, instance116, create_fragment118, safe_not_equal, {}, add_css54);
   }
 };
 var empty_list_default = Empty_list;
@@ -34608,7 +34863,7 @@ function create_if_block_111(ctx) {
         /*$dragState*/
         ctx[1].draggedRule
       ),
-      $$slots: { default: [create_default_slot65] },
+      $$slots: { default: [create_default_slot66] },
       $$scope: { ctx }
     }
   });
@@ -34655,7 +34910,7 @@ function create_if_block_111(ctx) {
     }
   };
 }
-function create_default_slot65(ctx) {
+function create_default_slot66(ctx) {
   let stylerulecontainer;
   let t;
   let current;
@@ -34825,7 +35080,7 @@ function create_each_block21(key_1, ctx) {
     }
   };
 }
-function create_fragment118(ctx) {
+function create_fragment119(ctx) {
   let div;
   let current_block_type_index;
   let if_block;
@@ -34913,7 +35168,7 @@ function create_fragment118(ctx) {
     }
   };
 }
-function instance116($$self, $$props, $$invalidate) {
+function instance117($$self, $$props, $$invalidate) {
   let $dragState;
   let $allMatches;
   let { rules } = $$props;
@@ -34961,7 +35216,7 @@ function instance116($$self, $$props, $$invalidate) {
 var Style_rules_list = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance116, create_fragment118, safe_not_equal, { rules: 0 }, add_css55);
+    init(this, options, instance117, create_fragment119, safe_not_equal, { rules: 0 }, add_css55);
   }
 };
 var style_rules_list_default = Style_rules_list;
@@ -34970,7 +35225,7 @@ var style_rules_list_default = Style_rules_list;
 function add_css56(target) {
   append_styles(target, "svelte-77s61g", ".modal-footer.svelte-77s61g{width:100%;padding-bottom:10px;display:flex;justify-content:end}.add-rule.svelte-77s61g{border:none;border-radius:4px;cursor:pointer;align-self:end;margin-right:10px;padding:8px}");
 }
-function create_fragment119(ctx) {
+function create_fragment120(ctx) {
   let div;
   let button;
   let mounted;
@@ -35008,7 +35263,7 @@ function create_fragment119(ctx) {
     }
   };
 }
-function instance117($$self) {
+function instance118($$self) {
   const view = getView();
   const addRule = () => {
     var _a;
@@ -35023,7 +35278,7 @@ function instance117($$self) {
 var Style_rules_footer = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance117, create_fragment119, safe_not_equal, {}, add_css56);
+    init(this, options, instance118, create_fragment120, safe_not_equal, {}, add_css56);
   }
 };
 var style_rules_footer_default = Style_rules_footer;
@@ -35032,7 +35287,7 @@ var style_rules_footer_default = Style_rules_footer;
 function add_css57(target) {
   append_styles(target, "svelte-1l68k51", ".drag-handle.svelte-1l68k51.svelte-1l68k51{position:absolute;left:0;top:0;bottom:0;width:8px;cursor:grab;background-color:transparent;z-index:1}.lineage-modal.svelte-1l68k51:hover .drag-handle.svelte-1l68k51{background-size:2px 4px;background-image:linear-gradient(\n            0deg,\n            hsla(0, 0%, 60%, 0.35) 20%,\n            transparent 40%\n        )}.drag-handle.svelte-1l68k51.svelte-1l68k51:active{cursor:grabbing}");
 }
-function create_fragment120(ctx) {
+function create_fragment121(ctx) {
   let div1;
   let div0;
   let t;
@@ -35127,7 +35382,7 @@ function create_fragment120(ctx) {
     }
   };
 }
-function instance118($$self, $$props, $$invalidate) {
+function instance119($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   let modal;
   let startX;
@@ -35183,7 +35438,7 @@ function instance118($$self, $$props, $$invalidate) {
 var Draggable_modal = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance118, create_fragment120, safe_not_equal, {}, add_css57);
+    init(this, options, instance119, create_fragment121, safe_not_equal, {}, add_css57);
   }
 };
 var draggable_modal_default = Draggable_modal;
@@ -35192,7 +35447,7 @@ var draggable_modal_default = Draggable_modal;
 function add_css58(target) {
   append_styles(target, "svelte-y9i24n", ".lineage-view .clickable-icon.svelte-y9i24n{cursor:pointer}.clickable-icon--active.svelte-y9i24n{color:var(--icon-color-active);background-color:rgba(0, 0, 0, 0.3);background-blend-mode:multiply}");
 }
-function create_fragment121(ctx) {
+function create_fragment122(ctx) {
   let button;
   let button_class_value;
   let current;
@@ -35302,7 +35557,7 @@ function create_fragment121(ctx) {
     }
   };
 }
-function instance119($$self, $$props, $$invalidate) {
+function instance120($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   let { onClick } = $$props;
   let { label } = $$props;
@@ -35322,7 +35577,7 @@ function instance119($$self, $$props, $$invalidate) {
 var Clickable_icon2 = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance119, create_fragment121, safe_not_equal, { onClick: 0, label: 1, isActive: 2 }, add_css58);
+    init(this, options, instance120, create_fragment122, safe_not_equal, { onClick: 0, label: 1, isActive: 2 }, add_css58);
   }
 };
 var clickable_icon_default2 = Clickable_icon2;
@@ -35359,7 +35614,7 @@ function create_default_slot_16(ctx) {
     }
   };
 }
-function create_default_slot66(ctx) {
+function create_default_slot67(ctx) {
   let filetext;
   let current;
   filetext = new file_text_default({ props: { class: "svg-icon" } });
@@ -35387,7 +35642,7 @@ function create_default_slot66(ctx) {
     }
   };
 }
-function create_fragment122(ctx) {
+function create_fragment123(ctx) {
   let div1;
   let div0;
   let clickableicon0;
@@ -35420,7 +35675,7 @@ function create_fragment122(ctx) {
         /*func_1*/
         ctx[4]
       ),
-      $$slots: { default: [create_default_slot66] },
+      $$slots: { default: [create_default_slot67] },
       $$scope: { ctx }
     }
   });
@@ -35485,7 +35740,7 @@ function create_fragment122(ctx) {
     }
   };
 }
-function instance120($$self, $$props, $$invalidate) {
+function instance121($$self, $$props, $$invalidate) {
   let $activeTab;
   const view = getView();
   const activeTab = ActiveStyleRulesTab(view);
@@ -35503,7 +35758,7 @@ function instance120($$self, $$props, $$invalidate) {
 var Tab_header2 = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance120, create_fragment122, safe_not_equal, {}, add_css59);
+    init(this, options, instance121, create_fragment123, safe_not_equal, {}, add_css59);
   }
 };
 var tab_header_default2 = Tab_header2;
@@ -35592,7 +35847,7 @@ function create_if_block31(ctx) {
     }
   };
 }
-function create_default_slot67(ctx) {
+function create_default_slot68(ctx) {
   let tabheader;
   let t0;
   let div;
@@ -35682,12 +35937,12 @@ function create_default_slot67(ctx) {
     }
   };
 }
-function create_fragment123(ctx) {
+function create_fragment124(ctx) {
   let draggablemodal;
   let current;
   draggablemodal = new draggable_modal_default({
     props: {
-      $$slots: { default: [create_default_slot67] },
+      $$slots: { default: [create_default_slot68] },
       $$scope: { ctx }
     }
   });
@@ -35722,7 +35977,7 @@ function create_fragment123(ctx) {
     }
   };
 }
-function instance121($$self, $$props, $$invalidate) {
+function instance122($$self, $$props, $$invalidate) {
   let $activeTab;
   let $documentRules;
   let $globalRules;
@@ -35745,7 +36000,7 @@ function instance121($$self, $$props, $$invalidate) {
 var Style_rules = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance121, create_fragment123, safe_not_equal, {}, add_css60);
+    init(this, options, instance122, create_fragment124, safe_not_equal, {}, add_css60);
   }
 };
 var style_rules_default = Style_rules;
@@ -35862,7 +36117,7 @@ function create_if_block32(ctx) {
     }
   };
 }
-function create_fragment124(ctx) {
+function create_fragment125(ctx) {
   let div1;
   let leftsidebar;
   let t0;
@@ -36102,7 +36357,7 @@ function create_fragment124(ctx) {
     }
   };
 }
-function instance122($$self, $$props, $$invalidate) {
+function instance123($$self, $$props, $$invalidate) {
   let $controls;
   let { plugin } = $$props;
   let { view } = $$props;
@@ -36121,7 +36376,7 @@ function instance122($$self, $$props, $$invalidate) {
 var Main = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance122, create_fragment124, safe_not_equal, { plugin: 3, view: 0 }, add_css61);
+    init(this, options, instance123, create_fragment125, safe_not_equal, { plugin: 3, view: 0 }, add_css61);
   }
 };
 var main_default = Main;
@@ -36179,27 +36434,6 @@ var insertChild = (document2, nodeIdOfParent, newNodeId, insertChildAtTheStart) 
   }
 };
 
-// src/lib/tree-utils/find/find-group-by-node-id.ts
-var findGroupByNodeId = (columns, nodeId) => {
-  for (const column of columns) {
-    for (const group of column.groups) {
-      for (const _nodeId2 of group.nodes) {
-        if (_nodeId2 === nodeId)
-          return group;
-      }
-    }
-  }
-};
-var findGroupByParentId = (columns, parentId) => {
-  for (const column of columns) {
-    for (const group of column.groups) {
-      if (group.parentId === parentId) {
-        return { group, column };
-      }
-    }
-  }
-};
-
 // src/lib/tree-utils/find/find-node-column-and-parent.ts
 var findNodeColumnAndParent = (columns, nodeId) => {
   for (let i = 0; i < columns.length; i++) {
@@ -36226,7 +36460,7 @@ var insertNodeAfterParent = (document2, nodeId, newNodeId) => {
     );
   }
   const parentId = column[1];
-  const parentGroup = findGroupByNodeId(document2.columns, parentId);
+  const parentGroup = findGroupByNodeId2(document2.columns, parentId);
   if (!parentGroup)
     throw new Error("could not find group of parent node");
   parentGroup.nodes = parentGroup.nodes.reduce((nodes, nodeId2) => {
@@ -36251,7 +36485,7 @@ var insertNode = (document2, position, activeNodeId, content, newNodeId = id.nod
     const columnIndex = findNodeColumn(document2.columns, activeNodeId);
     const column = document2.columns[columnIndex];
     invariant(column);
-    const group = findGroupByNodeId([column], activeNodeId);
+    const group = findGroupByNodeId2([column], activeNodeId);
     invariant(group, "could not find group of " + activeNodeId);
     const groupIndex = group.nodes.findIndex((c) => c === activeNodeId);
     const insertionIndex = position === "up" ? groupIndex : groupIndex + 1;
@@ -36303,7 +36537,7 @@ var moveNodeAsChild = (document2, node, targetNode, moveToTheStart) => {
 
 // src/lib/tree-utils/move/move-node-as-sibling.ts
 var moveNodeAsSibling = (columns, direction, node, targetNode, adjacentGroup) => {
-  const targetGroup = findGroupByNodeId(columns, targetNode);
+  const targetGroup = findGroupByNodeId2(columns, targetNode);
   if (targetGroup) {
     let insertionIndex;
     if (adjacentGroup && adjacentGroup.parentId !== targetGroup.parentId) {
@@ -36353,7 +36587,7 @@ var moveChildGroupsNextToTheirParent = (document2, parentNode) => {
 
 // src/lib/tree-utils/move/change-node-position.ts
 var changeNodePosition = (document2, node, targetNode, direction, type, moveChildToTheStart) => {
-  const group = findGroupByNodeId(document2.columns, node);
+  const group = findGroupByNodeId2(document2.columns, node);
   invariant(group);
   deleteNodeById(document2.columns, null, node);
   if (direction === "right") {
@@ -36548,7 +36782,7 @@ var isLastRootNode = (columns, node) => {
 // src/lib/tree-utils/find/find-next-node-after-deletion.ts
 var findNextNodeAfterDeletion = (columns, node) => {
   let nextNode = null;
-  const group = findGroupByNodeId(columns, node);
+  const group = findGroupByNodeId2(columns, node);
   const columnIndex = findNodeColumn(columns, node);
   const column = columns[columnIndex];
   if (group) {
@@ -36593,7 +36827,7 @@ var deleteNode2 = (document2, nodeId, selectedNodes) => {
 
 // src/lib/tree-utils/find/find-sibling-node-in-group.ts
 var findSiblingNodeInGroup = (columns, node, direction) => {
-  const group = findGroupByNodeId(columns, node);
+  const group = findGroupByNodeId2(columns, node);
   invariant(group);
   const nodeIndex = group.nodes.findIndex((n) => n === node);
   return group.nodes[nodeIndex + (direction === "up" ? -1 : 1)];
@@ -36612,7 +36846,7 @@ var findSiblingNode = (columns, node, direction) => {
 var findAdjacentNode = (columns, nodeToMove, direction) => {
   let targetNode = null;
   if (direction === "left") {
-    const group = findGroupByNodeId(columns, nodeToMove);
+    const group = findGroupByNodeId2(columns, nodeToMove);
     if (group && !group.parentId.startsWith("r"))
       targetNode = group.parentId;
   } else {
@@ -37669,7 +37903,7 @@ var updateActiveBranch = (state2, columns, isDocumentAction) => {
     return;
   const sortedParents = traverseUp(columns, state2.activeNode).reverse();
   const childGroups = traverseDown(columns, state2.activeNode, true);
-  const group = findGroupByNodeId(columns, state2.activeNode);
+  const group = findGroupByNodeId2(columns, state2.activeNode);
   if (!group)
     throw new Error("could not find group for node " + state2.activeNode);
   const columnId = columns[findNodeColumn(columns, state2.activeNode)].id;
@@ -37742,7 +37976,7 @@ var findNextActiveNodeOnKeyboardNavigation = (columns, node, direction, activeNo
     columns = filterHiddenGroups(columns, collapsedParents);
   }
   if (direction === "left") {
-    const group = findGroupByNodeId(columns, node);
+    const group = findGroupByNodeId2(columns, node);
     if (group && !group.parentId.startsWith("r"))
       nextNode = group.parentId;
   } else if (direction === "right") {
@@ -37764,7 +37998,7 @@ var findNextActiveNodeOnKeyboardNavigation = (columns, node, direction, activeNo
     if (!column)
       return;
     const outlineMode = Boolean(collapsedParents);
-    const groupOfActiveNode = findGroupByNodeId(columns, node);
+    const groupOfActiveNode = findGroupByNodeId2(columns, node);
     const allNodes = outlineMode ? groupOfActiveNode.nodes : column.groups.map((g) => g.nodes).flat();
     const nodeIndex = allNodes.findIndex((n) => n === node);
     const parentId = columnIndex > 0 ? groupOfActiveNode.parentId : null;
@@ -37779,7 +38013,7 @@ var findNextActiveNodeOnKeyboardNavigation = (columns, node, direction, activeNo
         if (nodeIndex < allNodes.length - 1) {
           nextNode = allNodes[nodeIndex + 1];
         } else if (nodeIndex === allNodes.length - 1 && parentId && !isSelecting) {
-          const groupOfParentNode = findGroupByNodeId(
+          const groupOfParentNode = findGroupByNodeId2(
             columns,
             parentId
           );
@@ -38161,7 +38395,7 @@ var selectAllNodes = (state2, columns) => {
     state2.activeNode = state2.activeBranch.sortedParentNodes[0];
     return;
   }
-  const nodeGroup = findGroupByNodeId(columns, state2.activeNode);
+  const nodeGroup = findGroupByNodeId2(columns, state2.activeNode);
   invariant(nodeGroup);
   const groupIsSelected = compareSetToArray(
     state2.selectedNodes,
@@ -38832,6 +39066,240 @@ var applyHeadingsFontSize = (view, h1_em) => {
   }
 };
 
+// src/lineagex/editor/obsidian-editor-defaults.ts
+var applyObsidianEditorDefaults = (view) => {
+  const bodyStyle = getComputedStyle(document.body);
+  const containerStyle = getComputedStyle(view.containerEl);
+  const map = {
+    "--lineage-editor-font-size": "--font-text-size",
+    "--lineage-editor-font": "--font-text",
+    "--lineage-editor-line-height": "--line-height-normal",
+    "--lineage-editor-h1-size": "--h1-size",
+    "--lineage-editor-h2-size": "--h2-size",
+    "--lineage-editor-h3-size": "--h3-size",
+    "--lineage-editor-h4-size": "--h4-size",
+    "--lineage-editor-h5-size": "--h5-size",
+    "--lineage-editor-h6-size": "--h6-size"
+  };
+  for (const [target, source] of Object.entries(map)) {
+    const value = (containerStyle.getPropertyValue(source) || bodyStyle.getPropertyValue(source)).trim();
+    if (value)
+      view.containerEl.style.setProperty(target, value);
+    else
+      view.containerEl.style.removeProperty(target);
+  }
+};
+
+// src/lineagex/structure/document-structure.ts
+var toggleDocumentStructure = (view) => {
+  const settings = view.plugin.settings;
+  const state2 = settings.getValue().view;
+  if (!state2.showLeftSidebar) {
+    settings.dispatch({
+      type: "view/left-sidebar/set-active-tab",
+      payload: { tab: "structure" }
+    });
+    settings.dispatch({ type: "view/left-sidebar/toggle" });
+  } else if (state2.leftSidebarActiveTab !== "structure") {
+    settings.dispatch({
+      type: "view/left-sidebar/set-active-tab",
+      payload: { tab: "structure" }
+    });
+  } else {
+    settings.dispatch({ type: "view/left-sidebar/toggle" });
+  }
+};
+var attachDocumentOutlinePanel = (view) => {
+  const sidebar = view.contentEl.querySelector(".sidebar");
+  const headerButtons = sidebar?.querySelector(
+    ".sidebar-tabs-header .tab-header-buttons"
+  );
+  if (!sidebar || !headerButtons)
+    return () => {
+    };
+  const tabBtn = document.createElement("button");
+  tabBtn.type = "button";
+  tabBtn.addClasses([
+    "clickable-icon",
+    "nav-action-button",
+    "lineage-structure-tab-button",
+    "svelte-1scmxe1"
+  ]);
+  tabBtn.setAttribute("aria-label", lang.sidebar_tab_structure);
+  tabBtn.title = lang.sidebar_tab_structure;
+  tabBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>';
+  headerButtons.appendChild(tabBtn);
+  const content = document.createElement("div");
+  content.addClass("lineage-structure-content");
+  const list = content.createDiv({ cls: "lineage-document-outline-list" });
+  sidebar.appendChild(content);
+  let collapsed = /* @__PURE__ */ new Set();
+  let frame = null;
+  let disposed = false;
+  let activeRow = null;
+  const cleanTitle = (contentText) => {
+    const line = (contentText || "").split("\n").map((l) => l.trim()).find(Boolean) || "";
+    const cleaned = line.replace(/^#{1,6}\s+/, "").replace(/^[-*+]\s+/, "").replace(/^\[[ xX]\]\s*/, "").replace(
+      /!?\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|([^\]]+))?\]\]/g,
+      (_, a, b) => b || a
+    ).replace(/[*_`~]/g, "").trim();
+    return cleaned || "(\u043F\u0443\u0441\u0442\u043E)";
+  };
+  const buildTree = (documentState) => {
+    const nodes = /* @__PURE__ */ new Map();
+    const roots = [];
+    const document2 = documentState.document;
+    for (const column of document2.columns || []) {
+      for (const group of column.groups || []) {
+        for (const id2 of group.nodes || []) {
+          const node = {
+            id: id2,
+            section: documentState.sections.id_section[id2] || "",
+            title: cleanTitle(document2.content[id2]?.content || ""),
+            children: []
+          };
+          nodes.set(id2, node);
+          const parent = nodes.get(group.parentId);
+          if (parent)
+            parent.children.push(node);
+          else
+            roots.push(node);
+        }
+      }
+    }
+    return roots;
+  };
+  const renderNode = (node, container, depth) => {
+    const row = container.createDiv({
+      cls: "lineage-document-outline-row"
+    });
+    row.style.paddingLeft = 6 + depth * 12 + "px";
+    row.dataset.nodeId = node.id;
+    const hasChildren = node.children.length > 0;
+    if (hasChildren) {
+      const toggle = row.createEl("button", {
+        cls: "lineage-document-outline-toggle",
+        text: collapsed.has(node.id) ? "\u25B8" : "\u25BE",
+        attr: { "aria-label": "\u0421\u0432\u0435\u0440\u043D\u0443\u0442\u044C/\u0440\u0430\u0437\u0432\u0435\u0440\u043D\u0443\u0442\u044C" }
+      });
+      toggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (collapsed.has(node.id))
+          collapsed.delete(node.id);
+        else
+          collapsed.add(node.id);
+        schedule();
+      });
+    } else {
+      row.createSpan({
+        cls: "lineage-document-outline-toggle is-empty",
+        text: "\u2022"
+      });
+    }
+    if (node.section)
+      row.createSpan({
+        cls: "lineage-document-outline-section",
+        text: node.section
+      });
+    const title = row.createSpan({
+      cls: "lineage-document-outline-title",
+      text: node.title
+    });
+    title.title = node.title;
+    row.addEventListener("click", () => {
+      if (isEditing(view))
+        saveNodeContent(view);
+      view.viewStore.dispatch({
+        type: "view/set-active-node/mouse",
+        payload: { id: node.id }
+      });
+    });
+    const activeId = view.viewStore.getValue().document.activeNode;
+    if (node.id === activeId) {
+      row.addClass("is-active");
+      activeRow = row;
+    }
+    if (hasChildren && !collapsed.has(node.id)) {
+      const childContainer = container.createDiv({
+        cls: "lineage-document-outline-children"
+      });
+      for (const child of node.children)
+        renderNode(child, childContainer, depth + 1);
+    }
+  };
+  const render2 = () => {
+    if (disposed)
+      return;
+    list.empty();
+    activeRow = null;
+    const roots = buildTree(view.documentStore.getValue());
+    if (roots.length === 0) {
+      list.createDiv({
+        cls: "lineage-document-outline-empty",
+        text: "\u041D\u0435\u0442 \u0441\u0435\u043A\u0446\u0438\u0439"
+      });
+      return;
+    }
+    for (const root of roots)
+      renderNode(root, list, 0);
+    if (activeRow) {
+      requestAnimationFrame(() => {
+        if (activeRow && activeRow.isConnected)
+          activeRow.scrollIntoView({
+            block: "nearest",
+            inline: "nearest"
+          });
+      });
+    }
+  };
+  const schedule = () => {
+    if (disposed || frame !== null)
+      return;
+    frame = requestAnimationFrame(() => {
+      frame = null;
+      render2();
+    });
+  };
+  const sync = () => {
+    const viewSettings = view.plugin.settings.getValue().view;
+    const active = viewSettings.leftSidebarActiveTab === "structure";
+    tabBtn.classList.toggle("clickable-icon--active", active);
+    tabBtn.setAttribute("aria-pressed", active ? "true" : "false");
+    content.classList.toggle("is-hidden", !active);
+    if (active)
+      schedule();
+  };
+  tabBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    view.plugin.settings.dispatch({
+      type: "view/left-sidebar/set-active-tab",
+      payload: { tab: "structure" }
+    });
+    if (!view.plugin.settings.getValue().view.showLeftSidebar)
+      view.plugin.settings.dispatch({ type: "view/left-sidebar/toggle" });
+  });
+  const unsubDoc = view.documentStore.subscribe(() => schedule());
+  const unsubView = view.viewStore.subscribe(() => schedule());
+  const unsubSettings = view.plugin.settings.subscribe((_state, action) => {
+    if (!action)
+      return;
+    if (action.type === "view/left-sidebar/set-active-tab" || action.type === "view/left-sidebar/toggle") {
+      sync();
+    }
+  });
+  sync();
+  return () => {
+    disposed = true;
+    if (frame !== null)
+      cancelAnimationFrame(frame);
+    unsubDoc();
+    unsubView();
+    unsubSettings();
+    content.remove();
+    tabBtn.remove();
+  };
+};
+
 // src/stores/view/subscriptions/on-view-mount.ts
 var applySettingsToView = (view) => {
   const state2 = view.plugin.settings.getValue();
@@ -38845,7 +39313,10 @@ var applySettingsToView = (view) => {
   applyCardWidth(view, state2.view.cardWidth);
   applyCardIndentationWidth(view, state2.view.nodeIndentationWidth);
   applyCardsGap(view, state2.view.cardsGap);
-  view.containerEl.toggleClass("lineage-focus-mode", Boolean(state2.view.focusMode));
+  view.containerEl.toggleClass(
+    "lineage-focus-mode",
+    Boolean(state2.view.focusMode)
+  );
   applyThemePreset(view, state2.view.themePreset);
   if (!view.container)
     return;
@@ -39354,7 +39825,10 @@ var onPluginSettingsUpdate = (view, state2, action) => {
       });
     }
   } else if (type === "settings/view/toggle-focus-mode") {
-    view.containerEl.toggleClass("lineage-focus-mode", Boolean(state2.view.focusMode));
+    view.containerEl.toggleClass(
+      "lineage-focus-mode",
+      Boolean(state2.view.focusMode)
+    );
   } else if (type === "settings/view/set-theme-preset") {
     applyThemePreset(view, state2.view.themePreset);
   } else if (type === "settings/view/custom-theme/set" || type === "settings/view/custom-theme/reset") {
@@ -39392,7 +39866,7 @@ var onPluginStateUpdate = (view, action) => {
 };
 
 // src/stores/view/subscriptions/on-metadata-cache.ts
-var import_obsidian29 = require("obsidian");
+var import_obsidian33 = require("obsidian");
 var metadataCallback = (view, updatedFile) => {
   const viewFile = view.file;
   if (!viewFile)
@@ -39402,7 +39876,7 @@ var metadataCallback = (view, updatedFile) => {
   }
 };
 var vaultCallback = (view, affectedFile) => {
-  if (!(affectedFile instanceof import_obsidian29.TFile))
+  if (!(affectedFile instanceof import_obsidian33.TFile))
     return;
   const viewFile = view.file;
   if (!viewFile)
@@ -39492,7 +39966,7 @@ var viewSubscriptions = (view) => {
 };
 
 // src/obsidian/helpers/inline-editor/inline-editor.ts
-var import_obsidian32 = require("obsidian");
+var import_obsidian36 = require("obsidian");
 
 // src/obsidian/helpers/inline-editor/helpers/vim-enter-insert-mode.ts
 var vimEnterInsertMode = (plugin, view) => {
@@ -39553,13 +40027,13 @@ var fixVimCursorWhenZooming = (view) => {
 };
 
 // src/obsidian/helpers/inline-editor/helpers/lock-file.ts
-var import_obsidian30 = require("obsidian");
+var import_obsidian34 = require("obsidian");
 var noop2 = async () => {
 };
 var lockFile = (view) => {
   view.plugin.app.workspace.iterateAllLeaves((e) => {
     const leafView = e.view;
-    if (leafView instanceof import_obsidian30.MarkdownView) {
+    if (leafView instanceof import_obsidian34.MarkdownView) {
       if (leafView.file === view.file) {
         leafView.__setViewData__ = leafView.setViewData;
         leafView.setViewData = noop2;
@@ -39569,11 +40043,11 @@ var lockFile = (view) => {
 };
 
 // src/obsidian/helpers/inline-editor/helpers/unlock-file.ts
-var import_obsidian31 = require("obsidian");
+var import_obsidian35 = require("obsidian");
 var unlockFile = (view) => {
   view.plugin.app.workspace.iterateAllLeaves((e) => {
     const leafView = e.view;
-    if (leafView instanceof import_obsidian31.MarkdownView) {
+    if (leafView instanceof import_obsidian35.MarkdownView) {
       if (leafView.file === view.file) {
         if ("__setViewData__" in leafView) {
           leafView.setViewData = leafView.__setViewData__;
@@ -39745,7 +40219,7 @@ var InlineEditor = class {
     const workspace = this.view.plugin.app.workspace;
     this.containerEl = document.createElement("div");
     this.containerEl.addClasses(["lineage-inline-editor"]);
-    this.inlineView = new import_obsidian32.MarkdownView({
+    this.inlineView = new import_obsidian36.MarkdownView({
       containerEl: this.containerEl,
       app: this.view.plugin.app,
       workspace,
@@ -41170,7 +41644,7 @@ var DocumentSearch = class {
 _searchTriggeredMinimap = new WeakMap();
 
 // src/stores/view/subscriptions/effects/style-rules/style-rules-processor.ts
-var import_obsidian33 = require("obsidian");
+var import_obsidian37 = require("obsidian");
 var StyleRulesProcessor = class {
   constructor(view) {
     this.rules = [];
@@ -41194,7 +41668,7 @@ var StyleRulesProcessor = class {
       });
       this.rules = [];
     };
-    this.processRules = (0, import_obsidian33.debounce)(
+    this.processRules = (0, import_obsidian37.debounce)(
       async (action) => {
         let results = null;
         if (this.rules.length > 0) {
@@ -41818,8 +42292,6 @@ var actionPriorityRecord = {
   "settings/view/layout/set-limit-card-height": 10,
   "settings/view/set-zoom-level": 10,
   "settings/view/modes/toggle-outline-mode": 10,
-  "settings/view/toggle-focus-mode": 30,
-  "settings/view/toggle-document-outline": 10,
   "settings/view/set-node-indentation-width": 10
 };
 var actionPriority = new Map(
@@ -41976,8 +42448,8 @@ var refreshActiveViewOfDocument = (view) => {
 };
 
 // src/view/view.ts
-var LINEAGE_VIEW_TYPE = "lineage";
-var LineageView = class _LineageView extends import_obsidian34.TextFileView {
+var LINEAGE_VIEW_TYPE = "lineagex";
+var LineageView = class _LineageView extends import_obsidian38.TextFileView {
   constructor(leaf, plugin) {
     super(leaf);
     this.plugin = plugin;
@@ -42035,6 +42507,8 @@ var LineageView = class _LineageView extends import_obsidian34.TextFileView {
         }
       });
       invariant(this.container);
+      this.onDestroyCallbacks.add(initLineageHoverHighlight(this));
+      this.onDestroyCallbacks.add(initLineageBranchNavigator(this));
       this.onDestroyCallbacks.add(viewSubscriptions(this));
     };
     this.createStore = () => {
@@ -42068,13 +42542,13 @@ var LineageView = class _LineageView extends import_obsidian34.TextFileView {
       if (emptyStore || bodyHasChanged && !isEditing2) {
         loadFullDocument(this, body, frontmatter, format2, activeSection);
         if (this.isActive && event !== "view-mount") {
-          new import_obsidian34.Notice("Document updated externally");
+          new import_obsidian38.Notice("Document updated externally");
         }
       } else if (frontmatterHasChanged) {
         updateFrontmatter(this, frontmatter);
       }
     };
-    this.debouncedLoadDocumentToStore = (0, import_obsidian34.debounce)(
+    this.debouncedLoadDocumentToStore = (0, import_obsidian38.debounce)(
       this.loadDocumentToStore,
       250
     );
@@ -42514,7 +42988,7 @@ var updateState = (store, action) => {
     if (!store.documents[action.payload.path]) {
       store.documents[action.payload.path] = {
         documentFormat: action.payload.format,
-        viewType: "lineage",
+        viewType: "lineagex",
         activeSection: null,
         pinnedSections: {
           sections: [],
@@ -42623,11 +43097,20 @@ var updateState = (store, action) => {
     store.view.themePreset = action.payload.preset || "default";
   } else if (action.type === "settings/view/custom-theme/set") {
     const key = action.payload?.key;
-    if (key && Object.prototype.hasOwnProperty.call(LINEAGE_CUSTOM_THEME_DEFAULTS, key)) {
+    if (key && Object.prototype.hasOwnProperty.call(
+      LINEAGE_CUSTOM_THEME_DEFAULTS,
+      key
+    )) {
       const fallback = LINEAGE_CUSTOM_THEME_DEFAULTS[key];
-      const value = key === "radius" ? normalizeCustomThemeRadius(action.payload.value, fallback) : normalizeCustomThemeColor(action.payload.value, fallback);
+      const value = key === "radius" ? normalizeCustomThemeRadius(
+        action.payload.value,
+        fallback
+      ) : normalizeCustomThemeColor(
+        action.payload.value,
+        fallback
+      );
       store.view.customTheme = {
-        ...store.view.customTheme || {},
+        ...store.view.customTheme,
         [key]: value
       };
     }
@@ -42742,7 +43225,7 @@ var deepMerge = (target, ...sources) => {
 };
 
 // src/obsidian/events/workspace/register-file-menu-event.ts
-var import_obsidian37 = require("obsidian");
+var import_obsidian41 = require("obsidian");
 
 // src/obsidian/events/workspace/helpers/get-leaf-of-file.ts
 var getLeafOfFile = (plugin, file, viewType) => {
@@ -42760,7 +43243,7 @@ var toggleFileViewType = async (plugin, file, leaf) => {
   let fileLeaf = leaf || getLeafOfFile(plugin, file, currentViewType);
   if (!fileLeaf)
     fileLeaf = await openFile(plugin, file, "tab");
-  const newViewType = currentViewType === "markdown" ? "lineage" : "markdown";
+  const newViewType = currentViewType === "markdown" ? "lineagex" : "markdown";
   toggleObsidianViewType(plugin, fileLeaf, newViewType);
   setViewType(plugin, file.path, newViewType);
 };
@@ -42771,7 +43254,7 @@ var addToggleViewMenuItem = (menu, plugin, file, leaf) => {
     return;
   menu.addItem((item) => {
     if (!leaf) {
-      leaf = getLeafOfFile(plugin, file, "lineage");
+      leaf = getLeafOfFile(plugin, file, "lineagex");
     }
     const isTree = leaf && leaf.view.getViewType() === LINEAGE_VIEW_TYPE;
     item.setTitle(
@@ -42803,7 +43286,7 @@ var addFolderContextMenuItems = (menu, plugin, folder) => {
 };
 
 // src/obsidian/events/workspace/effects/import-from-gingko/import-from-gingko.ts
-var import_obsidian36 = require("obsidian");
+var import_obsidian40 = require("obsidian");
 
 // src/obsidian/events/workspace/effects/import-from-gingko/helpers/verify-json-file.ts
 var verifyJsonFile = (tree) => {
@@ -42846,10 +43329,10 @@ var mapFilesToGingkoFiles = async (plugin, files) => {
 };
 
 // src/obsidian/events/workspace/effects/create-new-folder.ts
-var import_obsidian35 = require("obsidian");
+var import_obsidian39 = require("obsidian");
 var createNewFolder = async (plugin, folder, basename) => {
   invariant(folder);
-  const children2 = folder.children.map((c) => c instanceof import_obsidian35.TFolder ? c.name : null).filter((f) => f);
+  const children2 = folder.children.map((c) => c instanceof import_obsidian39.TFolder ? c.name : null).filter((f) => f);
   const path = getUniqueFileName(folder.path, children2, basename);
   const createdFolder = await plugin.app.vault.createFolder(path);
   invariant(createdFolder);
@@ -42881,7 +43364,7 @@ var createLineageDocumentsFromGingkoFiles = async (plugin, files, folderPath) =>
       file.basename
     );
     setDocumentFormat(plugin, createdFile.path, "sections");
-    setViewType(plugin, createdFile.path, "lineage");
+    setViewType(plugin, createdFile.path, "lineagex");
   }
 };
 
@@ -42897,7 +43380,7 @@ var importFromGingko = async (plugin, files) => {
       gingkoFiles,
       parentFolder
     );
-    new import_obsidian36.Notice(
+    new import_obsidian40.Notice(
       `Imported ${gingkoFiles.length} Gingko file${gingkoFiles.length === 1 ? "" : "s"}`
     );
   } catch (e) {
@@ -42925,10 +43408,10 @@ var registerFileMenuEvent = (plugin) => {
     plugin.app.workspace.on(
       "file-menu",
       (menu, abstractFile, source, leaf) => {
-        if (abstractFile instanceof import_obsidian37.TFile) {
+        if (abstractFile instanceof import_obsidian41.TFile) {
           addToggleViewMenuItem(menu, plugin, abstractFile, leaf);
           addImportGinkgoMenuItem(menu, plugin, [abstractFile]);
-        } else if (abstractFile instanceof import_obsidian37.TFolder) {
+        } else if (abstractFile instanceof import_obsidian41.TFolder) {
           addFolderContextMenuItems(menu, plugin, abstractFile);
         }
       }
@@ -43056,6 +43539,16 @@ var createCommands2 = (plugin) => {
       if (checking)
         return Boolean(view);
       openCardEditorModal(view);
+    }
+  });
+  commands.push({
+    name: lang.cmd_open_branch_switcher,
+    icon: "list-tree",
+    checkCallback: (checking) => {
+      const view = getActiveLineageView(plugin);
+      if (checking)
+        return Boolean(view);
+      openBranchSwitcherModal(view);
     }
   });
   commands.push({
@@ -43242,19 +43735,6 @@ var createCommands2 = (plugin) => {
       plugin.settings.dispatch({ type: "view/left-sidebar/toggle" });
     }
   });
-  commands.push({
-    name: lang.cmd_space_between_cards,
-    icon: customIcons.gap.name,
-    checkCallback: (checking) => {
-      const view = getActiveLineageView(plugin);
-      if (checking) {
-        return Boolean(view);
-      }
-      view.plugin.settings.dispatch({
-        type: "view/modes/gap-between-cards/toggle"
-      });
-    }
-  });
   return commands;
 };
 var addCommands = (plugin) => {
@@ -43400,7 +43880,7 @@ var migrateSettings = (settings) => {
     if (typeof pref === "boolean") {
       settings.documents[path] = {
         documentFormat: "sections",
-        viewType: "lineage",
+        viewType: "lineagex",
         activeSection: null,
         pinnedSections: null,
         outline: null
@@ -43413,11 +43893,11 @@ var migrateSettings = (settings) => {
 };
 
 // src/obsidian/events/workspace/register-files-menu-event.ts
-var import_obsidian38 = require("obsidian");
+var import_obsidian42 = require("obsidian");
 var registerFilesMenuEvent = (plugin) => {
   plugin.registerEvent(
     plugin.app.workspace.on("files-menu", (menu, abstractFile) => {
-      const allFiles = abstractFile.every((af) => af instanceof import_obsidian38.TFile);
+      const allFiles = abstractFile.every((af) => af instanceof import_obsidian42.TFile);
       if (allFiles)
         addImportGinkgoMenuItem(menu, plugin, abstractFile);
     })
@@ -43446,10 +43926,10 @@ var removeHtmlElementMarkerInPreviewMode = (el) => {
 };
 
 // src/stores/plugin/subscriptions/on-vault-event.ts
-var import_obsidian39 = require("obsidian");
+var import_obsidian43 = require("obsidian");
 var onVaultEvent = (plugin) => {
   const onDeleteRef = plugin.app.vault.on("delete", (file) => {
-    if (file instanceof import_obsidian39.TFile) {
+    if (file instanceof import_obsidian43.TFile) {
       if (plugin.viewType[file.path]) {
         plugin.store.dispatch({
           type: "plugin/documents/unregister-document-store",
@@ -43467,7 +43947,7 @@ var onVaultEvent = (plugin) => {
     }
   });
   const onRenameRef = plugin.app.vault.on("rename", (file, oldPath) => {
-    if (file instanceof import_obsidian39.TFile) {
+    if (file instanceof import_obsidian43.TFile) {
       if (plugin.viewType[oldPath]) {
         plugin.store.dispatch({
           type: "plugin/documents/update-document-path",
@@ -43507,12 +43987,12 @@ var filterStaleDocuments = (settings, allFiles) => {
 };
 
 // src/stores/plugin/subscriptions/effects/remove-stale-documents/helpers/get-all-loaded-files.ts
-var import_obsidian40 = require("obsidian");
+var import_obsidian44 = require("obsidian");
 var getAllLoadedFiles = (plugin) => {
   const allFiles = plugin.app.vault.getAllLoadedFiles();
   const allPaths = /* @__PURE__ */ new Set();
   for (const maybeFile of allFiles) {
-    if (maybeFile instanceof import_obsidian40.TFile) {
+    if (maybeFile instanceof import_obsidian44.TFile) {
       allPaths.add(maybeFile.path);
     }
   }
@@ -43576,7 +44056,7 @@ var onWorkspaceEvent = (plugin) => {
 };
 
 // src/main.ts
-var Lineage = class extends import_obsidian41.Plugin {
+var Lineage = class extends import_obsidian45.Plugin {
   constructor() {
     super(...arguments);
     this.timeoutReferences = /* @__PURE__ */ new Set();
@@ -43636,7 +44116,7 @@ var Lineage = class extends import_obsidian41.Plugin {
   registerPatches() {
     this.register(around(this.app.workspace, { setActiveLeaf }));
     const setViewState = createSetViewState(this);
-    this.register(around(import_obsidian41.WorkspaceLeaf.prototype, { setViewState }));
+    this.register(around(import_obsidian45.WorkspaceLeaf.prototype, { setViewState }));
   }
   loadRibbonIcon() {
     this.addRibbonIcon(
@@ -44078,5 +44558,3 @@ lucide-svelte/dist/aliases.js:
    * See the LICENSE file in the root directory of this source tree.
    *)
 */
-
-/* nosourcemap */

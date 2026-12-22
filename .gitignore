@@ -1,6 +1,33 @@
-plugin/
-upstream-0.8.5/
-*.patch
-restore.sh
+# vscode
+.vscode
+
+# Intellij
+*.iml
+.idea
+
+# npm
+node_modules
+
+
+# Exclude sourcemaps
+*.map
+
+# obsidian
 data.json
+
+# Exclude macOS Finder (System Explorer) View States
 .DS_Store
+temp
+.idea
+references/*
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+.env
+
+# local legacy backup files (not part of the source repo)
+/plugin/
+/upstream-0.8.5/
+/*.patch
+/restore.sh

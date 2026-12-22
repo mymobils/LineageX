@@ -1,9 +1,9 @@
 {
-  "id": "lineagex",
-  "name": "LineageX",
-  "version": "0.9.0",
-  "minAppVersion": "0.15.0",
-  "description": "Lineage fork with custom themes, focus mode, paragraph splitting and a large card editor.",
-  "author": "ycnmhd (fork: mymobils)",
-  "isDesktopOnly": false
+	"id": "lineagex",
+	"name": "LineageX",
+	"version": "0.10.0",
+	"minAppVersion": "0.15.0",
+	"description": "LineageX: Lineage fork with themes, focus mode, branch navigation and a right-side card editor.",
+	"author": "ycnmhd (fork: mymobils)",
+	"isDesktopOnly": false
 }
