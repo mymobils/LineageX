@@ -1773,7 +1773,7 @@ span[data-section]::before {
   border-bottom-right-radius: 0 !important;
 }
 .lineage-view #columns-container:not(.outline-mode) .column:has(.lineage-card.active-parent) + .column:has(.lineage-card.active-node):has(+ .column .group-has-active-child) .lineage-card.active-node {
-  border-radius: var(--lineage-theme-radius, 10px) !important;
+  border-radius: 0 !important;
 }
 .lineage-view #columns-container:not(.outline-mode) .column:has(.lineage-card.active-parent) + .column:has(.lineage-card.active-node):not(:has(+ .column .group-has-active-child)) .lineage-card.active-node {
   border-top-left-radius: 0 !important;

@@ -1130,9 +1130,9 @@
   border-top-right-radius: 0 !important;
   border-bottom-right-radius: 0 !important;
 }
-/* Middle active node (parent on the left and children on the right): rounded on all corners */
+/* Middle active node (linked on both left and right): all corners are square */
 .lineage-view #columns-container:not(.outline-mode) .column:has(.lineage-card.active-parent) + .column:has(.lineage-card.active-node):has(+ .column .group-has-active-child) .lineage-card.active-node {
-  border-radius: var(--lineage-theme-radius, 10px) !important;
+  border-radius: 0 !important;
 }
 /* Rightmost active node (leaf with parent on the left): rounded only on the right */
 .lineage-view #columns-container:not(.outline-mode) .column:has(.lineage-card.active-parent) + .column:has(.lineage-card.active-node):not(:has(+ .column .group-has-active-child)) .lineage-card.active-node {
