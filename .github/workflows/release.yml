@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate plugin files
+        run: |
+          node --check main.js
+          python3 - <<'PY'
+          import json, os
+          m = json.load(open("manifest.json"))
+          for k in ("id", "name", "version", "minAppVersion", "description", "author"):
+              assert m.get(k), f"manifest.json: missing {k}"
+          for f in ("main.js", "styles.css", "manifest.json"):
+              assert os.path.isfile(f) and os.path.getsize(f) > 0, f"missing {f}"
+          tag = os.environ["GITHUB_REF_NAME"]
+          assert m["version"] == tag, f"manifest version {m['version']} != tag {tag}"
+          print(f"OK: {m['id']} {m['version']}")
+          PY
+
+      - name: Create draft release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          draft: true
+          prerelease: false
+          generate_release_notes: true
+          files: |
+            main.js
+            manifest.json
+            styles.css
