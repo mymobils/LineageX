@@ -140,6 +140,8 @@ export const lang = {
     modals_snapshots_extracted_node: 'Extracted section ',
 
     // export
+    cm_delete_node: 'Delete card',
+    cm_delete_selected_nodes: 'Delete selected cards',
     cm_export_document: 'Export document',
     cm_eject_document: 'Eject document',
     cm_export_selection: 'Export',
@@ -324,6 +326,19 @@ export const lang = {
 
     modals_hk_load_nav_while_editing_preset:
         "Apply preset: navigate while editing using 'Alt+Shift+Arrow keys'",
+
+    // plugin settings tab
+    settings_tab_title: 'LineageX',
+    settings_section_editing: 'Editing',
+    settings_general_edit_card_on: 'Edit card on',
+    settings_general_edit_card_on_desc:
+        'Choose whether a single click or a double click opens the card editor',
+    settings_general_edit_card_single_click: 'Single click',
+    settings_general_edit_card_double_click: 'Double click',
+    settings_section_documents: 'Documents',
+    settings_section_view: 'View',
+    settings_view_outline_mode: 'Outline mode',
+    settings_view_focus_mode: 'Focus mode',
 
     // lineagex additions
     cmd_toggle_focus_mode: 'Toggle focus mode',

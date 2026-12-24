@@ -5,6 +5,7 @@ import { copyActiveBranchesToClipboard } from 'src/view/actions/keyboard-shortcu
 import { copyActiveNodesToClipboard } from 'src/view/actions/keyboard-shortcuts/helpers/commands/commands/helpers/clipboard/copy-active-nodes-to-clipboard';
 import { cutNode } from 'src/view/actions/keyboard-shortcuts/helpers/commands/commands/helpers/cut-node';
 import { exportSelection } from 'src/view/actions/context-menu/card-context-menu/helpers/export-selection';
+import { deleteNodeImmediately } from 'src/view/actions/keyboard-shortcuts/helpers/commands/commands/helpers/delete-node';
 
 export const createMultipleNodesContextMenu = (view: LineageView) => {
     const menuItems: MenuItemObject[] = [
@@ -52,6 +53,17 @@ export const createMultipleNodesContextMenu = (view: LineageView) => {
                     action: () => exportSelection(view, false),
                 },
             ],
+        },
+        { type: 'separator' },
+        {
+            title: lang.cm_delete_selected_nodes,
+            icon: 'trash-2',
+            action: () =>
+                deleteNodeImmediately(
+                    view,
+                    view.viewStore.getValue().document.activeNode,
+                    true,
+                ),
         },
     ];
     return menuItems;

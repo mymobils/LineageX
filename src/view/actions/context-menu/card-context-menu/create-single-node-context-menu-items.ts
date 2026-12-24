@@ -16,6 +16,7 @@ import { exportSelection } from 'src/view/actions/context-menu/card-context-menu
 import { togglePinNode } from 'src/view/actions/context-menu/card-context-menu/create-sidebar-context-menu-items';
 import { openCardEditorModal } from 'src/lineagex/editor/card-page-view';
 import { toggleActiveTask } from 'src/lineagex/editor/task-actions';
+import { deleteNodeImmediately } from 'src/view/actions/keyboard-shortcuts/helpers/commands/commands/helpers/delete-node';
 
 type Props = {
     activeNode: string;
@@ -164,6 +165,12 @@ export const createSingleNodeContextMenuItems = (
                       },
                   ],
               },
+        { type: 'separator' },
+        {
+            title: lang.cm_delete_node,
+            icon: 'trash-2',
+            action: () => deleteNodeImmediately(view, activeNode),
+        },
     ];
     return menuItems;
 };

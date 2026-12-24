@@ -123,7 +123,7 @@ __export(main_exports, {
   default: () => Lineage
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian45 = require("obsidian");
+var import_obsidian46 = require("obsidian");
 
 // src/view/view.ts
 var import_obsidian38 = require("obsidian");
@@ -842,7 +842,7 @@ function make_dirty(component, i) {
   }
   component.$$.dirty[i / 31 | 0] |= 1 << i % 31;
 }
-function init(component, options, instance124, create_fragment126, not_equal, props, append_styles2 = null, dirty = [-1]) {
+function init(component, options, instance120, create_fragment122, not_equal, props, append_styles2 = null, dirty = [-1]) {
   const parent_component = current_component;
   set_current_component(component);
   const $$ = component.$$ = {
@@ -868,7 +868,7 @@ function init(component, options, instance124, create_fragment126, not_equal, pr
   };
   append_styles2 && append_styles2($$.root);
   let ready = false;
-  $$.ctx = instance124 ? instance124(component, options.props || {}, (i, ret, ...rest) => {
+  $$.ctx = instance120 ? instance120(component, options.props || {}, (i, ret, ...rest) => {
     const value = rest.length ? rest[0] : ret;
     if ($$.ctx && not_equal($$.ctx[i], $$.ctx[i] = value)) {
       if (!$$.skip_bound && $$.bound[i])
@@ -881,7 +881,7 @@ function init(component, options, instance124, create_fragment126, not_equal, pr
   $$.update();
   ready = true;
   run_all($$.before_update);
-  $$.fragment = create_fragment126 ? create_fragment126($$.ctx) : false;
+  $$.fragment = create_fragment122 ? create_fragment122($$.ctx) : false;
   if (options.target) {
     if (options.hydrate) {
       start_hydrating();
@@ -1282,6 +1282,8 @@ var lang = {
   cm_extract_section: "Extract section",
   modals_snapshots_extracted_node: "Extracted section ",
   // export
+  cm_delete_node: "Delete card",
+  cm_delete_selected_nodes: "Delete selected cards",
   cm_export_document: "Export document",
   cm_eject_document: "Eject document",
   cm_export_selection: "Export",
@@ -1437,6 +1439,17 @@ var lang = {
   modals_hk_reset_hotkeys: "Reset all hotkeys",
   modals_hk_load_alt_hotkeys_preset: "Apply preset: use 'Alt' as the primary modifier",
   modals_hk_load_nav_while_editing_preset: "Apply preset: navigate while editing using 'Alt+Shift+Arrow keys'",
+  // plugin settings tab
+  settings_tab_title: "LineageX",
+  settings_section_editing: "Editing",
+  settings_general_edit_card_on: "Edit card on",
+  settings_general_edit_card_on_desc: "Choose whether a single click or a double click opens the card editor",
+  settings_general_edit_card_single_click: "Single click",
+  settings_general_edit_card_double_click: "Double click",
+  settings_section_documents: "Documents",
+  settings_section_view: "View",
+  settings_view_outline_mode: "Outline mode",
+  settings_view_focus_mode: "Focus mode",
   // lineagex additions
   cmd_toggle_focus_mode: "Toggle focus mode",
   controls_toggle_focus_mode: "Focus mode",
@@ -6890,7 +6903,7 @@ var Pen = class extends SvelteComponent {
 };
 var pen_default = Pen;
 
-// node_modules/lucide-svelte/dist/icons/pencil.svelte
+// node_modules/lucide-svelte/dist/icons/pin.svelte
 function create_default_slot33(ctx) {
   let current;
   const default_slot_template = (
@@ -6960,7 +6973,7 @@ function create_fragment34(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "pencil" },
+    { name: "pin" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -7024,12 +7037,20 @@ function instance34($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   const iconNode = [
     [
-      "path",
+      "line",
       {
-        "d": "M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"
+        "x1": "12",
+        "x2": "12",
+        "y1": "17",
+        "y2": "22"
       }
     ],
-    ["path", { "d": "m15 5 4 4" }]
+    [
+      "path",
+      {
+        "d": "M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"
+      }
+    ]
   ];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
@@ -7039,15 +7060,15 @@ function instance34($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-var Pencil = class extends SvelteComponent {
+var Pin = class extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance34, create_fragment34, safe_not_equal, {});
   }
 };
-var pencil_default = Pencil;
+var pin_default = Pin;
 
-// node_modules/lucide-svelte/dist/icons/pin.svelte
+// node_modules/lucide-svelte/dist/icons/plus.svelte
 function create_default_slot34(ctx) {
   let current;
   const default_slot_template = (
@@ -7117,7 +7138,7 @@ function create_fragment35(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "pin" },
+    { name: "plus" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -7179,23 +7200,7 @@ function create_fragment35(ctx) {
 }
 function instance35($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
-  const iconNode = [
-    [
-      "line",
-      {
-        "x1": "12",
-        "x2": "12",
-        "y1": "17",
-        "y2": "22"
-      }
-    ],
-    [
-      "path",
-      {
-        "d": "M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"
-      }
-    ]
-  ];
+  const iconNode = [["path", { "d": "M5 12h14" }], ["path", { "d": "M12 5v14" }]];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
     if ("$$scope" in $$new_props)
@@ -7204,15 +7209,15 @@ function instance35($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-var Pin = class extends SvelteComponent {
+var Plus = class extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance35, create_fragment35, safe_not_equal, {});
   }
 };
-var pin_default = Pin;
+var plus_default = Plus;
 
-// node_modules/lucide-svelte/dist/icons/plus.svelte
+// node_modules/lucide-svelte/dist/icons/redo-2.svelte
 function create_default_slot35(ctx) {
   let current;
   const default_slot_template = (
@@ -7282,7 +7287,7 @@ function create_fragment36(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "plus" },
+    { name: "redo-2" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -7344,7 +7349,15 @@ function create_fragment36(ctx) {
 }
 function instance36($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
-  const iconNode = [["path", { "d": "M5 12h14" }], ["path", { "d": "M12 5v14" }]];
+  const iconNode = [
+    ["path", { "d": "m15 14 5-5-5-5" }],
+    [
+      "path",
+      {
+        "d": "M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"
+      }
+    ]
+  ];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
     if ("$$scope" in $$new_props)
@@ -7353,15 +7366,15 @@ function instance36($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-var Plus = class extends SvelteComponent {
+var Redo_2 = class extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance36, create_fragment36, safe_not_equal, {});
   }
 };
-var plus_default = Plus;
+var redo_2_default = Redo_2;
 
-// node_modules/lucide-svelte/dist/icons/redo-2.svelte
+// node_modules/lucide-svelte/dist/icons/rotate-ccw.svelte
 function create_default_slot36(ctx) {
   let current;
   const default_slot_template = (
@@ -7431,7 +7444,7 @@ function create_fragment37(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "redo-2" },
+    { name: "rotate-ccw" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -7494,13 +7507,13 @@ function create_fragment37(ctx) {
 function instance37($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   const iconNode = [
-    ["path", { "d": "m15 14 5-5-5-5" }],
     [
       "path",
       {
-        "d": "M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"
+        "d": "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
       }
-    ]
+    ],
+    ["path", { "d": "M3 3v5h5" }]
   ];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
@@ -7510,15 +7523,15 @@ function instance37($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-var Redo_2 = class extends SvelteComponent {
+var Rotate_ccw = class extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance37, create_fragment37, safe_not_equal, {});
   }
 };
-var redo_2_default = Redo_2;
+var rotate_ccw_default = Rotate_ccw;
 
-// node_modules/lucide-svelte/dist/icons/rotate-ccw.svelte
+// node_modules/lucide-svelte/dist/icons/rotate-cw.svelte
 function create_default_slot37(ctx) {
   let current;
   const default_slot_template = (
@@ -7588,7 +7601,7 @@ function create_fragment38(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "rotate-ccw" },
+    { name: "rotate-cw" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -7654,10 +7667,10 @@ function instance38($$self, $$props, $$invalidate) {
     [
       "path",
       {
-        "d": "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
+        "d": "M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"
       }
     ],
-    ["path", { "d": "M3 3v5h5" }]
+    ["path", { "d": "M21 3v5h-5" }]
   ];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
@@ -7667,15 +7680,15 @@ function instance38($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-var Rotate_ccw = class extends SvelteComponent {
+var Rotate_cw = class extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance38, create_fragment38, safe_not_equal, {});
   }
 };
-var rotate_ccw_default = Rotate_ccw;
+var rotate_cw_default = Rotate_cw;
 
-// node_modules/lucide-svelte/dist/icons/rotate-cw.svelte
+// node_modules/lucide-svelte/dist/icons/scan-search.svelte
 function create_default_slot38(ctx) {
   let current;
   const default_slot_template = (
@@ -7745,7 +7758,7 @@ function create_fragment39(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "rotate-cw" },
+    { name: "scan-search" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -7808,13 +7821,12 @@ function create_fragment39(ctx) {
 function instance39($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   const iconNode = [
-    [
-      "path",
-      {
-        "d": "M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"
-      }
-    ],
-    ["path", { "d": "M21 3v5h-5" }]
+    ["path", { "d": "M3 7V5a2 2 0 0 1 2-2h2" }],
+    ["path", { "d": "M17 3h2a2 2 0 0 1 2 2v2" }],
+    ["path", { "d": "M21 17v2a2 2 0 0 1-2 2h-2" }],
+    ["path", { "d": "M7 21H5a2 2 0 0 1-2-2v-2" }],
+    ["circle", { "cx": "12", "cy": "12", "r": "3" }],
+    ["path", { "d": "m16 16-1.9-1.9" }]
   ];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
@@ -7824,15 +7836,15 @@ function instance39($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-var Rotate_cw = class extends SvelteComponent {
+var Scan_search = class extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance39, create_fragment39, safe_not_equal, {});
   }
 };
-var rotate_cw_default = Rotate_cw;
+var scan_search_default = Scan_search;
 
-// node_modules/lucide-svelte/dist/icons/save.svelte
+// node_modules/lucide-svelte/dist/icons/scissors.svelte
 function create_default_slot39(ctx) {
   let current;
   const default_slot_template = (
@@ -7902,7 +7914,7 @@ function create_fragment40(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "save" },
+    { name: "scissors" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -7965,14 +7977,11 @@ function create_fragment40(ctx) {
 function instance40($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   const iconNode = [
-    [
-      "path",
-      {
-        "d": "M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"
-      }
-    ],
-    ["polyline", { "points": "17 21 17 13 7 13 7 21" }],
-    ["polyline", { "points": "7 3 7 8 15 8" }]
+    ["circle", { "cx": "6", "cy": "6", "r": "3" }],
+    ["path", { "d": "M8.12 8.12 12 12" }],
+    ["path", { "d": "M20 4 8.12 15.88" }],
+    ["circle", { "cx": "6", "cy": "18", "r": "3" }],
+    ["path", { "d": "M14.8 14.8 20 20" }]
   ];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
@@ -7982,15 +7991,15 @@ function instance40($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-var Save = class extends SvelteComponent {
+var Scissors = class extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance40, create_fragment40, safe_not_equal, {});
   }
 };
-var save_default = Save;
+var scissors_default = Scissors;
 
-// node_modules/lucide-svelte/dist/icons/scan-search.svelte
+// node_modules/lucide-svelte/dist/icons/search.svelte
 function create_default_slot40(ctx) {
   let current;
   const default_slot_template = (
@@ -8060,7 +8069,7 @@ function create_fragment41(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "scan-search" },
+    { name: "search" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -8123,12 +8132,8 @@ function create_fragment41(ctx) {
 function instance41($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   const iconNode = [
-    ["path", { "d": "M3 7V5a2 2 0 0 1 2-2h2" }],
-    ["path", { "d": "M17 3h2a2 2 0 0 1 2 2v2" }],
-    ["path", { "d": "M21 17v2a2 2 0 0 1-2 2h-2" }],
-    ["path", { "d": "M7 21H5a2 2 0 0 1-2-2v-2" }],
-    ["circle", { "cx": "12", "cy": "12", "r": "3" }],
-    ["path", { "d": "m16 16-1.9-1.9" }]
+    ["circle", { "cx": "11", "cy": "11", "r": "8" }],
+    ["path", { "d": "m21 21-4.3-4.3" }]
   ];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
@@ -8138,15 +8143,15 @@ function instance41($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-var Scan_search = class extends SvelteComponent {
+var Search = class extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance41, create_fragment41, safe_not_equal, {});
   }
 };
-var scan_search_default = Scan_search;
+var search_default = Search;
 
-// node_modules/lucide-svelte/dist/icons/scissors.svelte
+// node_modules/lucide-svelte/dist/icons/settings.svelte
 function create_default_slot41(ctx) {
   let current;
   const default_slot_template = (
@@ -8216,7 +8221,7 @@ function create_fragment42(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "scissors" },
+    { name: "settings" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -8279,11 +8284,13 @@ function create_fragment42(ctx) {
 function instance42($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   const iconNode = [
-    ["circle", { "cx": "6", "cy": "6", "r": "3" }],
-    ["path", { "d": "M8.12 8.12 12 12" }],
-    ["path", { "d": "M20 4 8.12 15.88" }],
-    ["circle", { "cx": "6", "cy": "18", "r": "3" }],
-    ["path", { "d": "M14.8 14.8 20 20" }]
+    [
+      "path",
+      {
+        "d": "M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+      }
+    ],
+    ["circle", { "cx": "12", "cy": "12", "r": "3" }]
   ];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
@@ -8293,15 +8300,15 @@ function instance42($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-var Scissors = class extends SvelteComponent {
+var Settings = class extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance42, create_fragment42, safe_not_equal, {});
   }
 };
-var scissors_default = Scissors;
+var settings_default = Settings;
 
-// node_modules/lucide-svelte/dist/icons/search.svelte
+// node_modules/lucide-svelte/dist/icons/split.svelte
 function create_default_slot42(ctx) {
   let current;
   const default_slot_template = (
@@ -8371,7 +8378,7 @@ function create_fragment43(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "search" },
+    { name: "split" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -8434,8 +8441,15 @@ function create_fragment43(ctx) {
 function instance43($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   const iconNode = [
-    ["circle", { "cx": "11", "cy": "11", "r": "8" }],
-    ["path", { "d": "m21 21-4.3-4.3" }]
+    ["path", { "d": "M16 3h5v5" }],
+    ["path", { "d": "M8 3H3v5" }],
+    [
+      "path",
+      {
+        "d": "M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"
+      }
+    ],
+    ["path", { "d": "m15 9 6-6" }]
   ];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
@@ -8445,15 +8459,15 @@ function instance43($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-var Search = class extends SvelteComponent {
+var Split = class extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance43, create_fragment43, safe_not_equal, {});
   }
 };
-var search_default = Search;
+var split_default = Split;
 
-// node_modules/lucide-svelte/dist/icons/settings.svelte
+// node_modules/lucide-svelte/dist/icons/text.svelte
 function create_default_slot43(ctx) {
   let current;
   const default_slot_template = (
@@ -8523,7 +8537,7 @@ function create_fragment44(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "settings" },
+    { name: "text" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -8586,13 +8600,9 @@ function create_fragment44(ctx) {
 function instance44($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   const iconNode = [
-    [
-      "path",
-      {
-        "d": "M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
-      }
-    ],
-    ["circle", { "cx": "12", "cy": "12", "r": "3" }]
+    ["path", { "d": "M17 6.1H3" }],
+    ["path", { "d": "M21 12.1H3" }],
+    ["path", { "d": "M15.1 18H3" }]
   ];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
@@ -8602,15 +8612,15 @@ function instance44($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-var Settings = class extends SvelteComponent {
+var Text = class extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance44, create_fragment44, safe_not_equal, {});
   }
 };
-var settings_default = Settings;
+var text_default = Text;
 
-// node_modules/lucide-svelte/dist/icons/split.svelte
+// node_modules/lucide-svelte/dist/icons/trash.svelte
 function create_default_slot44(ctx) {
   let current;
   const default_slot_template = (
@@ -8680,7 +8690,7 @@ function create_fragment45(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "split" },
+    { name: "trash" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -8743,15 +8753,19 @@ function create_fragment45(ctx) {
 function instance45($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   const iconNode = [
-    ["path", { "d": "M16 3h5v5" }],
-    ["path", { "d": "M8 3H3v5" }],
+    ["path", { "d": "M3 6h18" }],
     [
       "path",
       {
-        "d": "M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"
+        "d": "M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"
       }
     ],
-    ["path", { "d": "m15 9 6-6" }]
+    [
+      "path",
+      {
+        "d": "M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"
+      }
+    ]
   ];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
@@ -8761,15 +8775,15 @@ function instance45($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-var Split = class extends SvelteComponent {
+var Trash = class extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance45, create_fragment45, safe_not_equal, {});
   }
 };
-var split_default = Split;
+var trash_default = Trash;
 
-// node_modules/lucide-svelte/dist/icons/text.svelte
+// node_modules/lucide-svelte/dist/icons/undo-2.svelte
 function create_default_slot45(ctx) {
   let current;
   const default_slot_template = (
@@ -8839,7 +8853,7 @@ function create_fragment46(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "text" },
+    { name: "undo-2" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -8902,9 +8916,13 @@ function create_fragment46(ctx) {
 function instance46($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   const iconNode = [
-    ["path", { "d": "M17 6.1H3" }],
-    ["path", { "d": "M21 12.1H3" }],
-    ["path", { "d": "M15.1 18H3" }]
+    ["path", { "d": "M9 14 4 9l5-5" }],
+    [
+      "path",
+      {
+        "d": "M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"
+      }
+    ]
   ];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
@@ -8914,15 +8932,15 @@ function instance46($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-var Text = class extends SvelteComponent {
+var Undo_2 = class extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance46, create_fragment46, safe_not_equal, {});
   }
 };
-var text_default = Text;
+var undo_2_default = Undo_2;
 
-// node_modules/lucide-svelte/dist/icons/trash.svelte
+// node_modules/lucide-svelte/dist/icons/x.svelte
 function create_default_slot46(ctx) {
   let current;
   const default_slot_template = (
@@ -8992,7 +9010,7 @@ function create_fragment47(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "trash" },
+    { name: "x" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -9054,326 +9072,6 @@ function create_fragment47(ctx) {
 }
 function instance47($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
-  const iconNode = [
-    ["path", { "d": "M3 6h18" }],
-    [
-      "path",
-      {
-        "d": "M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"
-      }
-    ],
-    [
-      "path",
-      {
-        "d": "M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"
-      }
-    ]
-  ];
-  $$self.$$set = ($$new_props) => {
-    $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
-    if ("$$scope" in $$new_props)
-      $$invalidate(3, $$scope = $$new_props.$$scope);
-  };
-  $$props = exclude_internal_props($$props);
-  return [iconNode, $$props, slots, $$scope];
-}
-var Trash = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance47, create_fragment47, safe_not_equal, {});
-  }
-};
-var trash_default = Trash;
-
-// node_modules/lucide-svelte/dist/icons/undo-2.svelte
-function create_default_slot47(ctx) {
-  let current;
-  const default_slot_template = (
-    /*#slots*/
-    ctx[2].default
-  );
-  const default_slot = create_slot(
-    default_slot_template,
-    ctx,
-    /*$$scope*/
-    ctx[3],
-    null
-  );
-  return {
-    c() {
-      if (default_slot)
-        default_slot.c();
-    },
-    m(target, anchor) {
-      if (default_slot) {
-        default_slot.m(target, anchor);
-      }
-      current = true;
-    },
-    p(ctx2, dirty) {
-      if (default_slot) {
-        if (default_slot.p && (!current || dirty & /*$$scope*/
-        8)) {
-          update_slot_base(
-            default_slot,
-            default_slot_template,
-            ctx2,
-            /*$$scope*/
-            ctx2[3],
-            !current ? get_all_dirty_from_scope(
-              /*$$scope*/
-              ctx2[3]
-            ) : get_slot_changes(
-              default_slot_template,
-              /*$$scope*/
-              ctx2[3],
-              dirty,
-              null
-            ),
-            null
-          );
-        }
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(default_slot, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(default_slot, local);
-      current = false;
-    },
-    d(detaching) {
-      if (default_slot)
-        default_slot.d(detaching);
-    }
-  };
-}
-function create_fragment48(ctx) {
-  let icon;
-  let current;
-  const icon_spread_levels = [
-    { name: "undo-2" },
-    /*$$props*/
-    ctx[1],
-    { iconNode: (
-      /*iconNode*/
-      ctx[0]
-    ) }
-  ];
-  let icon_props = {
-    $$slots: { default: [create_default_slot47] },
-    $$scope: { ctx }
-  };
-  for (let i = 0; i < icon_spread_levels.length; i += 1) {
-    icon_props = assign(icon_props, icon_spread_levels[i]);
-  }
-  icon = new Icon_default({ props: icon_props });
-  return {
-    c() {
-      create_component(icon.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(icon, target, anchor);
-      current = true;
-    },
-    p(ctx2, [dirty]) {
-      const icon_changes = dirty & /*$$props, iconNode*/
-      3 ? get_spread_update(icon_spread_levels, [
-        icon_spread_levels[0],
-        dirty & /*$$props*/
-        2 && get_spread_object(
-          /*$$props*/
-          ctx2[1]
-        ),
-        dirty & /*iconNode*/
-        1 && { iconNode: (
-          /*iconNode*/
-          ctx2[0]
-        ) }
-      ]) : {};
-      if (dirty & /*$$scope*/
-      8) {
-        icon_changes.$$scope = { dirty, ctx: ctx2 };
-      }
-      icon.$set(icon_changes);
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(icon.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(icon.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(icon, detaching);
-    }
-  };
-}
-function instance48($$self, $$props, $$invalidate) {
-  let { $$slots: slots = {}, $$scope } = $$props;
-  const iconNode = [
-    ["path", { "d": "M9 14 4 9l5-5" }],
-    [
-      "path",
-      {
-        "d": "M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"
-      }
-    ]
-  ];
-  $$self.$$set = ($$new_props) => {
-    $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
-    if ("$$scope" in $$new_props)
-      $$invalidate(3, $$scope = $$new_props.$$scope);
-  };
-  $$props = exclude_internal_props($$props);
-  return [iconNode, $$props, slots, $$scope];
-}
-var Undo_2 = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance48, create_fragment48, safe_not_equal, {});
-  }
-};
-var undo_2_default = Undo_2;
-
-// node_modules/lucide-svelte/dist/icons/x.svelte
-function create_default_slot48(ctx) {
-  let current;
-  const default_slot_template = (
-    /*#slots*/
-    ctx[2].default
-  );
-  const default_slot = create_slot(
-    default_slot_template,
-    ctx,
-    /*$$scope*/
-    ctx[3],
-    null
-  );
-  return {
-    c() {
-      if (default_slot)
-        default_slot.c();
-    },
-    m(target, anchor) {
-      if (default_slot) {
-        default_slot.m(target, anchor);
-      }
-      current = true;
-    },
-    p(ctx2, dirty) {
-      if (default_slot) {
-        if (default_slot.p && (!current || dirty & /*$$scope*/
-        8)) {
-          update_slot_base(
-            default_slot,
-            default_slot_template,
-            ctx2,
-            /*$$scope*/
-            ctx2[3],
-            !current ? get_all_dirty_from_scope(
-              /*$$scope*/
-              ctx2[3]
-            ) : get_slot_changes(
-              default_slot_template,
-              /*$$scope*/
-              ctx2[3],
-              dirty,
-              null
-            ),
-            null
-          );
-        }
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(default_slot, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(default_slot, local);
-      current = false;
-    },
-    d(detaching) {
-      if (default_slot)
-        default_slot.d(detaching);
-    }
-  };
-}
-function create_fragment49(ctx) {
-  let icon;
-  let current;
-  const icon_spread_levels = [
-    { name: "x" },
-    /*$$props*/
-    ctx[1],
-    { iconNode: (
-      /*iconNode*/
-      ctx[0]
-    ) }
-  ];
-  let icon_props = {
-    $$slots: { default: [create_default_slot48] },
-    $$scope: { ctx }
-  };
-  for (let i = 0; i < icon_spread_levels.length; i += 1) {
-    icon_props = assign(icon_props, icon_spread_levels[i]);
-  }
-  icon = new Icon_default({ props: icon_props });
-  return {
-    c() {
-      create_component(icon.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(icon, target, anchor);
-      current = true;
-    },
-    p(ctx2, [dirty]) {
-      const icon_changes = dirty & /*$$props, iconNode*/
-      3 ? get_spread_update(icon_spread_levels, [
-        icon_spread_levels[0],
-        dirty & /*$$props*/
-        2 && get_spread_object(
-          /*$$props*/
-          ctx2[1]
-        ),
-        dirty & /*iconNode*/
-        1 && { iconNode: (
-          /*iconNode*/
-          ctx2[0]
-        ) }
-      ]) : {};
-      if (dirty & /*$$scope*/
-      8) {
-        icon_changes.$$scope = { dirty, ctx: ctx2 };
-      }
-      icon.$set(icon_changes);
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(icon.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(icon.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(icon, detaching);
-    }
-  };
-}
-function instance49($$self, $$props, $$invalidate) {
-  let { $$slots: slots = {}, $$scope } = $$props;
   const iconNode = [["path", { "d": "M18 6 6 18" }], ["path", { "d": "m6 6 12 12" }]];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
@@ -9386,7 +9084,7 @@ function instance49($$self, $$props, $$invalidate) {
 var X = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance49, create_fragment49, safe_not_equal, {});
+    init(this, options, instance47, create_fragment47, safe_not_equal, {});
   }
 };
 var x_default = X;
@@ -9536,7 +9234,7 @@ var derived2 = (source, mapper) => {
 var uiControlsStore = (view) => derived2(view.viewStore, (state2) => state2.ui.controls);
 
 // src/view/components/container/shared/button.svelte
-function create_fragment50(ctx) {
+function create_fragment48(ctx) {
   let button;
   let button_class_value;
   let current;
@@ -9680,7 +9378,7 @@ function create_fragment50(ctx) {
     }
   };
 }
-function instance50($$self, $$props, $$invalidate) {
+function instance48($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   let { label } = $$props;
   let { tooltipPosition } = $$props;
@@ -9718,7 +9416,7 @@ function instance50($$self, $$props, $$invalidate) {
 var Button = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance50, create_fragment50, safe_not_equal, {
+    init(this, options, instance48, create_fragment48, safe_not_equal, {
       label: 0,
       tooltipPosition: 1,
       disabled: 2,
@@ -11127,7 +10825,7 @@ function create_if_block(ctx) {
     }
   };
 }
-function create_default_slot49(ctx) {
+function create_default_slot47(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
@@ -11211,7 +10909,7 @@ function create_each_block_1(key_1, ctx) {
         ctx[16].label
       ),
       tooltipPosition: "left",
-      $$slots: { default: [create_default_slot49] },
+      $$slots: { default: [create_default_slot47] },
       $$scope: { ctx }
     }
   });
@@ -11366,7 +11064,7 @@ function create_each_block2(key_1, ctx) {
     }
   };
 }
-function create_fragment51(ctx) {
+function create_fragment49(ctx) {
   let div1;
   let div0;
   let button_1;
@@ -11477,7 +11175,7 @@ function create_fragment51(ctx) {
     }
   };
 }
-function instance51($$self, $$props, $$invalidate) {
+function instance49($$self, $$props, $$invalidate) {
   let $showControls;
   let $buttons;
   let $activeStates;
@@ -11520,7 +11218,7 @@ function instance51($$self, $$props, $$invalidate) {
 var Vertical_toolbar = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance51, create_fragment51, safe_not_equal, {}, add_css);
+    init(this, options, instance49, create_fragment49, safe_not_equal, {}, add_css);
   }
 };
 var vertical_toolbar_default = Vertical_toolbar;
@@ -12099,7 +11797,7 @@ function create_if_block_3(ctx) {
     }
   };
 }
-function create_default_slot50(ctx) {
+function create_default_slot48(ctx) {
   let current_block_type_index;
   let if_block;
   let t;
@@ -12195,7 +11893,7 @@ function create_each_block3(key_1, ctx) {
           ctx[19].id
         ]
       ),
-      $$slots: { default: [create_default_slot50] },
+      $$slots: { default: [create_default_slot48] },
       $$scope: { ctx }
     }
   });
@@ -12264,7 +11962,7 @@ function create_each_block3(key_1, ctx) {
     }
   };
 }
-function create_fragment52(ctx) {
+function create_fragment50(ctx) {
   let div;
   let current;
   let if_block = (
@@ -12328,7 +12026,7 @@ function create_fragment52(ctx) {
     }
   };
 }
-function instance52($$self, $$props, $$invalidate) {
+function instance50($$self, $$props, $$invalidate) {
   let $keyboardStore;
   let $buttons;
   let $activeStates;
@@ -12423,7 +12121,7 @@ function instance52($$self, $$props, $$invalidate) {
 var Zoom_buttons = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance52, create_fragment52, safe_not_equal, {}, add_css2);
+    init(this, options, instance50, create_fragment50, safe_not_equal, {}, add_css2);
   }
 };
 var zoom_buttons_default = Zoom_buttons;
@@ -12545,7 +12243,7 @@ function create_if_block3(ctx) {
     }
   };
 }
-function create_fragment53(ctx) {
+function create_fragment51(ctx) {
   let div1;
   let t;
   let div0;
@@ -12674,7 +12372,7 @@ function create_fragment53(ctx) {
     }
   };
 }
-function instance53($$self, $$props, $$invalidate) {
+function instance51($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   let { isInSidebar } = $$props;
   let { nodeId } = $$props;
@@ -12691,7 +12389,7 @@ function instance53($$self, $$props, $$invalidate) {
 var Draggable = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance53, create_fragment53, safe_not_equal, { isInSidebar: 0, nodeId: 1 }, add_css3);
+    init(this, options, instance51, create_fragment51, safe_not_equal, { isInSidebar: 0, nodeId: 1 }, add_css3);
   }
 };
 var draggable_default = Draggable;
@@ -12759,7 +12457,7 @@ var expandableTextareaAction = (el) => {
 function add_css4(target) {
   append_styles(target, "svelte-lini95", ".editor-container.svelte-lini95{width:100%;min-height:var(--min-node-height);height:fit-content;overflow:hidden;display:flex}.apply-style-rule.svelte-lini95{& .view-content {\n            background-color: transparent !important;\n        }}");
 }
-function create_fragment54(ctx) {
+function create_fragment52(ctx) {
   let div;
   let div_class_value;
   let expandableTextareaAction_action;
@@ -12812,7 +12510,7 @@ function create_fragment54(ctx) {
     }
   };
 }
-function instance54($$self, $$props, $$invalidate) {
+function instance52($$self, $$props, $$invalidate) {
   let { nodeId } = $$props;
   let { style } = $$props;
   $$self.$$set = ($$props2) => {
@@ -12826,7 +12524,7 @@ function instance54($$self, $$props, $$invalidate) {
 var Inline_editor = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance54, create_fragment54, safe_not_equal, { nodeId: 0, style: 1 }, add_css4);
+    init(this, options, instance52, create_fragment52, safe_not_equal, { nodeId: 0, style: 1 }, add_css4);
   }
 };
 var inline_editor_default = Inline_editor;
@@ -13188,7 +12886,7 @@ var enableEditModeInMainSplit = (view, nodeId) => {
 function add_css5(target) {
   append_styles(target, "svelte-1wqkxy4", ".lng-prev.svelte-1wqkxy4{width:100%;min-height:var(--min-node-height);font-size:var(--font-text-size);padding:6px 6px 10px 12px;color-scheme:light}");
 }
-function create_fragment55(ctx) {
+function create_fragment53(ctx) {
   let div;
   let div_class_value;
   let markdownPreviewAction_action;
@@ -13245,7 +12943,7 @@ function create_fragment55(ctx) {
     }
   };
 }
-function instance55($$self, $$props, $$invalidate) {
+function instance53($$self, $$props, $$invalidate) {
   let { nodeId } = $$props;
   let { isInSidebar } = $$props;
   let { active } = $$props;
@@ -13312,14 +13010,14 @@ function instance55($$self, $$props, $$invalidate) {
 var Content = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance55, create_fragment55, safe_not_equal, { nodeId: 0, isInSidebar: 3, active: 4 }, add_css5);
+    init(this, options, instance53, create_fragment53, safe_not_equal, { nodeId: 0, isInSidebar: 3, active: 4 }, add_css5);
   }
 };
 var content_default = Content;
 
 // src/view/components/container/column/components/group/components/card/components/card-buttons/shared/floating-button.svelte
 var import_classnames = __toESM(require_classnames());
-function create_fragment56(ctx) {
+function create_fragment54(ctx) {
   let button;
   let button_class_value;
   let current;
@@ -13442,7 +13140,7 @@ function create_fragment56(ctx) {
     }
   };
 }
-function instance56($$self, $$props, $$invalidate) {
+function instance54($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   let { classes = "" } = $$props;
   let { position } = $$props;
@@ -13473,351 +13171,10 @@ function instance56($$self, $$props, $$invalidate) {
 var Floating_button = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance56, create_fragment56, safe_not_equal, { classes: 0, position: 1, label: 2 });
+    init(this, options, instance54, create_fragment54, safe_not_equal, { classes: 0, position: 1, label: 2 });
   }
 };
 var floating_button_default = Floating_button;
-
-// src/view/actions/keyboard-shortcuts/helpers/commands/commands/helpers/delete-node.ts
-var deleteNode = (view, nodeId, includeSelection = false) => {
-  const documentStore = view.documentStore;
-  const viewState = view.viewStore.getValue();
-  if (viewState.document.pendingConfirmation.deleteNode.has(nodeId)) {
-    const selectedNodes = includeSelection ? viewState.document.selectedNodes : void 0;
-    documentStore.dispatch({
-      type: "document/delete-node",
-      payload: {
-        activeNodeId: nodeId,
-        selectedNodes
-      }
-    });
-    view.viewStore.dispatch({
-      type: "view/delete-node/reset-confirmation"
-    });
-  } else {
-    view.viewStore.dispatch({
-      type: "view/delete-node/confirm",
-      payload: {
-        id: nodeId,
-        includeSelection
-      }
-    });
-  }
-};
-
-// src/view/components/container/column/components/group/components/card/components/card-buttons/card-buttons/components/delete-node-button.svelte
-function create_default_slot51(ctx) {
-  let trashicon;
-  let current;
-  trashicon = new trash_default({ props: { class: "svg-con" } });
-  return {
-    c() {
-      create_component(trashicon.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(trashicon, target, anchor);
-      current = true;
-    },
-    p: noop,
-    i(local) {
-      if (current)
-        return;
-      transition_in(trashicon.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(trashicon.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(trashicon, detaching);
-    }
-  };
-}
-function create_fragment57(ctx) {
-  let floatingbutton;
-  let current;
-  floatingbutton = new floating_button_default({
-    props: {
-      label: lang.card_btn_delete,
-      position: "up-right",
-      classes: "delete-card-button",
-      $$slots: { default: [create_default_slot51] },
-      $$scope: { ctx }
-    }
-  });
-  floatingbutton.$on(
-    "click",
-    /*_deleteNode*/
-    ctx[0]
-  );
-  return {
-    c() {
-      create_component(floatingbutton.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(floatingbutton, target, anchor);
-      current = true;
-    },
-    p(ctx2, [dirty]) {
-      const floatingbutton_changes = {};
-      if (dirty & /*$$scope*/
-      8) {
-        floatingbutton_changes.$$scope = { dirty, ctx: ctx2 };
-      }
-      floatingbutton.$set(floatingbutton_changes);
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(floatingbutton.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(floatingbutton.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(floatingbutton, detaching);
-    }
-  };
-}
-function instance57($$self, $$props, $$invalidate) {
-  let { nodeId } = $$props;
-  const view = getView();
-  const _deleteNode = (e) => {
-    e.stopPropagation();
-    deleteNode(view, nodeId);
-  };
-  $$self.$$set = ($$props2) => {
-    if ("nodeId" in $$props2)
-      $$invalidate(1, nodeId = $$props2.nodeId);
-  };
-  return [_deleteNode, nodeId];
-}
-var Delete_node_button = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance57, create_fragment57, safe_not_equal, { nodeId: 1 });
-  }
-};
-var delete_node_button_default = Delete_node_button;
-
-// src/view/components/container/column/components/group/components/card/components/card-buttons/card-buttons/components/edit-node-button.svelte
-function create_else_block3(ctx) {
-  let pencilicon;
-  let current;
-  pencilicon = new pencil_default({ props: { class: "svg-icon" } });
-  return {
-    c() {
-      create_component(pencilicon.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(pencilicon, target, anchor);
-      current = true;
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(pencilicon.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(pencilicon.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(pencilicon, detaching);
-    }
-  };
-}
-function create_if_block4(ctx) {
-  let saveicon;
-  let current;
-  saveicon = new save_default({ props: { class: "svg-con" } });
-  return {
-    c() {
-      create_component(saveicon.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(saveicon, target, anchor);
-      current = true;
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(saveicon.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(saveicon.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(saveicon, detaching);
-    }
-  };
-}
-function create_default_slot52(ctx) {
-  let current_block_type_index;
-  let if_block;
-  let if_block_anchor;
-  let current;
-  const if_block_creators = [create_if_block4, create_else_block3];
-  const if_blocks = [];
-  function select_block_type(ctx2, dirty) {
-    if (
-      /*editing*/
-      ctx2[0]
-    )
-      return 0;
-    return 1;
-  }
-  current_block_type_index = select_block_type(ctx, -1);
-  if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
-  return {
-    c() {
-      if_block.c();
-      if_block_anchor = empty();
-    },
-    m(target, anchor) {
-      if_blocks[current_block_type_index].m(target, anchor);
-      insert(target, if_block_anchor, anchor);
-      current = true;
-    },
-    p(ctx2, dirty) {
-      let previous_block_index = current_block_type_index;
-      current_block_type_index = select_block_type(ctx2, dirty);
-      if (current_block_type_index !== previous_block_index) {
-        group_outros();
-        transition_out(if_blocks[previous_block_index], 1, 1, () => {
-          if_blocks[previous_block_index] = null;
-        });
-        check_outros();
-        if_block = if_blocks[current_block_type_index];
-        if (!if_block) {
-          if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx2);
-          if_block.c();
-        } else {
-        }
-        transition_in(if_block, 1);
-        if_block.m(if_block_anchor.parentNode, if_block_anchor);
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(if_block);
-      current = true;
-    },
-    o(local) {
-      transition_out(if_block);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(if_block_anchor);
-      }
-      if_blocks[current_block_type_index].d(detaching);
-    }
-  };
-}
-function create_fragment58(ctx) {
-  let floatingbutton;
-  let current;
-  floatingbutton = new floating_button_default({
-    props: {
-      label: (
-        /*editing*/
-        ctx[0] ? lang.card_btn_save : lang.card_btn_edit
-      ),
-      position: "down-right",
-      $$slots: { default: [create_default_slot52] },
-      $$scope: { ctx }
-    }
-  });
-  floatingbutton.$on(
-    "click",
-    /*handleClick*/
-    ctx[1]
-  );
-  return {
-    c() {
-      create_component(floatingbutton.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(floatingbutton, target, anchor);
-      current = true;
-    },
-    p(ctx2, [dirty]) {
-      const floatingbutton_changes = {};
-      if (dirty & /*editing*/
-      1)
-        floatingbutton_changes.label = /*editing*/
-        ctx2[0] ? lang.card_btn_save : lang.card_btn_edit;
-      if (dirty & /*$$scope, editing*/
-      257) {
-        floatingbutton_changes.$$scope = { dirty, ctx: ctx2 };
-      }
-      floatingbutton.$set(floatingbutton_changes);
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(floatingbutton.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(floatingbutton.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(floatingbutton, detaching);
-    }
-  };
-}
-function instance58($$self, $$props, $$invalidate) {
-  let { editing } = $$props;
-  let { nodeId } = $$props;
-  let { isInSidebar } = $$props;
-  const view = getView();
-  const viewStore = view.viewStore;
-  const enableEditMode3 = (e) => {
-    e.stopPropagation();
-    if (isInSidebar) {
-      enableEditModeInSidebar(view, nodeId);
-    } else {
-      enableEditModeInMainSplit(view, nodeId);
-    }
-  };
-  const saveNode = (e) => {
-    e.stopPropagation();
-    saveNodeContent(view);
-  };
-  const handleClick = (e) => {
-    if (editing) {
-      saveNode(e);
-    } else {
-      enableEditMode3(e);
-    }
-  };
-  $$self.$$set = ($$props2) => {
-    if ("editing" in $$props2)
-      $$invalidate(0, editing = $$props2.editing);
-    if ("nodeId" in $$props2)
-      $$invalidate(2, nodeId = $$props2.nodeId);
-    if ("isInSidebar" in $$props2)
-      $$invalidate(3, isInSidebar = $$props2.isInSidebar);
-  };
-  return [editing, handleClick, nodeId, isInSidebar];
-}
-var Edit_node_button = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance58, create_fragment58, safe_not_equal, { editing: 0, nodeId: 2, isInSidebar: 3 });
-  }
-};
-var edit_node_button_default = Edit_node_button;
 
 // src/view/actions/keyboard-shortcuts/helpers/commands/commands/helpers/is-editing.ts
 var isEditing = (view) => {
@@ -13847,7 +13204,7 @@ var saveNodeAndInsertNode = (view, direction, content = "", activeNodeId) => {
 };
 
 // src/view/components/container/column/components/group/components/card/components/card-buttons/card-buttons/components/create-card-button.svelte
-function create_default_slot53(ctx) {
+function create_default_slot49(ctx) {
   let switch_instance;
   let switch_instance_anchor;
   let current;
@@ -13923,7 +13280,7 @@ function create_default_slot53(ctx) {
     }
   };
 }
-function create_fragment59(ctx) {
+function create_fragment55(ctx) {
   let floatingbutton;
   let current;
   floatingbutton = new floating_button_default({
@@ -13939,7 +13296,7 @@ function create_fragment59(ctx) {
         /*position*/
         ctx[0]
       ),
-      $$slots: { default: [create_default_slot53] },
+      $$slots: { default: [create_default_slot49] },
       $$scope: { ctx }
     }
   });
@@ -13990,7 +13347,7 @@ function create_fragment59(ctx) {
     }
   };
 }
-function instance59($$self, $$props, $$invalidate) {
+function instance55($$self, $$props, $$invalidate) {
   let { nodeId } = $$props;
   let { position } = $$props;
   const view = getView();
@@ -14019,7 +13376,7 @@ function instance59($$self, $$props, $$invalidate) {
 var Create_card_button = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance59, create_fragment59, safe_not_equal, { nodeId: 4, position: 0 });
+    init(this, options, instance55, create_fragment55, safe_not_equal, { nodeId: 4, position: 0 });
   }
 };
 var create_card_button_default = Create_card_button;
@@ -14042,7 +13399,7 @@ var focusContainer = (view) => {
 };
 
 // src/view/components/container/column/components/group/components/card/components/card-buttons/card-buttons/components/focus-card-button.svelte
-function create_default_slot54(ctx) {
+function create_default_slot50(ctx) {
   let focus;
   let current;
   focus = new focus_default({ props: { class: "svg-icon" } });
@@ -14070,14 +13427,14 @@ function create_default_slot54(ctx) {
     }
   };
 }
-function create_fragment60(ctx) {
+function create_fragment56(ctx) {
   let floatingbutton;
   let current;
   floatingbutton = new floating_button_default({
     props: {
       label: lang.card_btn_scroll_to_reveal,
       position: "up-right",
-      $$slots: { default: [create_default_slot54] },
+      $$slots: { default: [create_default_slot50] },
       $$scope: { ctx }
     }
   });
@@ -14117,7 +13474,7 @@ function create_fragment60(ctx) {
     }
   };
 }
-function instance60($$self, $$props, $$invalidate) {
+function instance56($$self, $$props, $$invalidate) {
   let { nodeId } = $$props;
   const view = getView();
   const focusCard = () => {
@@ -14136,13 +13493,13 @@ function instance60($$self, $$props, $$invalidate) {
 var Focus_card_button = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance60, create_fragment60, safe_not_equal, { nodeId: 1 });
+    init(this, options, instance56, create_fragment56, safe_not_equal, { nodeId: 1 });
   }
 };
 var focus_card_button_default = Focus_card_button;
 
 // src/view/components/container/column/components/group/components/card/components/card-buttons/card-buttons/components/collapse-card-button.svelte
-function create_else_block4(ctx) {
+function create_else_block3(ctx) {
   let minus;
   let current;
   minus = new minus_default({ props: { class: "svg-icon" } });
@@ -14169,7 +13526,7 @@ function create_else_block4(ctx) {
     }
   };
 }
-function create_if_block5(ctx) {
+function create_if_block4(ctx) {
   let plus;
   let current;
   plus = new plus_default({ props: { class: "svg-icon" } });
@@ -14196,12 +13553,12 @@ function create_if_block5(ctx) {
     }
   };
 }
-function create_default_slot55(ctx) {
+function create_default_slot51(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block5, create_else_block4];
+  const if_block_creators = [create_if_block4, create_else_block3];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -14260,7 +13617,7 @@ function create_default_slot55(ctx) {
     }
   };
 }
-function create_fragment61(ctx) {
+function create_fragment57(ctx) {
   let floatingbutton;
   let current;
   floatingbutton = new floating_button_default({
@@ -14270,7 +13627,7 @@ function create_fragment61(ctx) {
         ctx[0] ? lang.card_btn_expand_node : lang.card_btn_collapse_node
       ),
       position: "collapse",
-      $$slots: { default: [create_default_slot55] },
+      $$slots: { default: [create_default_slot51] },
       $$scope: { ctx }
     }
   });
@@ -14314,7 +13671,7 @@ function create_fragment61(ctx) {
     }
   };
 }
-function instance61($$self, $$props, $$invalidate) {
+function instance57($$self, $$props, $$invalidate) {
   let { nodeId } = $$props;
   let { collapsed } = $$props;
   const view = getView();
@@ -14335,113 +13692,18 @@ function instance61($$self, $$props, $$invalidate) {
 var Collapse_card_button = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance61, create_fragment61, safe_not_equal, { nodeId: 2, collapsed: 0 });
+    init(this, options, instance57, create_fragment57, safe_not_equal, { nodeId: 2, collapsed: 0 });
   }
 };
 var collapse_card_button_default = Collapse_card_button;
 
 // src/view/components/container/column/components/group/components/card/components/card-buttons/card-buttons/card-buttons.svelte
 function create_if_block_12(ctx) {
-  let t;
-  let editnodebutton;
-  let current;
-  let if_block = !/*editing*/
-  ctx[0] && create_if_block_22(ctx);
-  editnodebutton = new edit_node_button_default({
-    props: {
-      editing: (
-        /*editing*/
-        ctx[0]
-      ),
-      nodeId: (
-        /*nodeId*/
-        ctx[1]
-      ),
-      isInSidebar: (
-        /*isInSidebar*/
-        ctx[3]
-      )
-    }
-  });
-  return {
-    c() {
-      if (if_block)
-        if_block.c();
-      t = space();
-      create_component(editnodebutton.$$.fragment);
-    },
-    m(target, anchor) {
-      if (if_block)
-        if_block.m(target, anchor);
-      insert(target, t, anchor);
-      mount_component(editnodebutton, target, anchor);
-      current = true;
-    },
-    p(ctx2, dirty) {
-      if (!/*editing*/
-      ctx2[0]) {
-        if (if_block) {
-          if_block.p(ctx2, dirty);
-          if (dirty & /*editing*/
-          1) {
-            transition_in(if_block, 1);
-          }
-        } else {
-          if_block = create_if_block_22(ctx2);
-          if_block.c();
-          transition_in(if_block, 1);
-          if_block.m(t.parentNode, t);
-        }
-      } else if (if_block) {
-        group_outros();
-        transition_out(if_block, 1, 1, () => {
-          if_block = null;
-        });
-        check_outros();
-      }
-      const editnodebutton_changes = {};
-      if (dirty & /*editing*/
-      1)
-        editnodebutton_changes.editing = /*editing*/
-        ctx2[0];
-      if (dirty & /*nodeId*/
-      2)
-        editnodebutton_changes.nodeId = /*nodeId*/
-        ctx2[1];
-      if (dirty & /*isInSidebar*/
-      8)
-        editnodebutton_changes.isInSidebar = /*isInSidebar*/
-        ctx2[3];
-      editnodebutton.$set(editnodebutton_changes);
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(if_block);
-      transition_in(editnodebutton.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(if_block);
-      transition_out(editnodebutton.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(t);
-      }
-      if (if_block)
-        if_block.d(detaching);
-      destroy_component(editnodebutton, detaching);
-    }
-  };
-}
-function create_if_block_22(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block_32, create_else_block5];
+  const if_block_creators = [create_if_block_22, create_else_block4];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (!/*isInSidebar*/
@@ -14501,7 +13763,7 @@ function create_if_block_22(ctx) {
     }
   };
 }
-function create_else_block5(ctx) {
+function create_else_block4(ctx) {
   let focuscardbutton;
   let current;
   focuscardbutton = new focus_card_button_default({ props: { nodeId: (
@@ -14539,14 +13801,12 @@ function create_else_block5(ctx) {
     }
   };
 }
-function create_if_block_32(ctx) {
+function create_if_block_22(ctx) {
   let createcardbutton0;
   let t0;
   let createcardbutton1;
   let t1;
   let createcardbutton2;
-  let t2;
-  let deletenodebutton;
   let current;
   createcardbutton0 = new create_card_button_default({
     props: {
@@ -14575,10 +13835,6 @@ function create_if_block_32(ctx) {
       )
     }
   });
-  deletenodebutton = new delete_node_button_default({ props: { nodeId: (
-    /*nodeId*/
-    ctx[1]
-  ) } });
   return {
     c() {
       create_component(createcardbutton0.$$.fragment);
@@ -14586,8 +13842,6 @@ function create_if_block_32(ctx) {
       create_component(createcardbutton1.$$.fragment);
       t1 = space();
       create_component(createcardbutton2.$$.fragment);
-      t2 = space();
-      create_component(deletenodebutton.$$.fragment);
     },
     m(target, anchor) {
       mount_component(createcardbutton0, target, anchor);
@@ -14595,8 +13849,6 @@ function create_if_block_32(ctx) {
       mount_component(createcardbutton1, target, anchor);
       insert(target, t1, anchor);
       mount_component(createcardbutton2, target, anchor);
-      insert(target, t2, anchor);
-      mount_component(deletenodebutton, target, anchor);
       current = true;
     },
     p(ctx2, dirty) {
@@ -14618,12 +13870,6 @@ function create_if_block_32(ctx) {
         createcardbutton2_changes.nodeId = /*nodeId*/
         ctx2[1];
       createcardbutton2.$set(createcardbutton2_changes);
-      const deletenodebutton_changes = {};
-      if (dirty & /*nodeId*/
-      2)
-        deletenodebutton_changes.nodeId = /*nodeId*/
-        ctx2[1];
-      deletenodebutton.$set(deletenodebutton_changes);
     },
     i(local) {
       if (current)
@@ -14631,30 +13877,26 @@ function create_if_block_32(ctx) {
       transition_in(createcardbutton0.$$.fragment, local);
       transition_in(createcardbutton1.$$.fragment, local);
       transition_in(createcardbutton2.$$.fragment, local);
-      transition_in(deletenodebutton.$$.fragment, local);
       current = true;
     },
     o(local) {
       transition_out(createcardbutton0.$$.fragment, local);
       transition_out(createcardbutton1.$$.fragment, local);
       transition_out(createcardbutton2.$$.fragment, local);
-      transition_out(deletenodebutton.$$.fragment, local);
       current = false;
     },
     d(detaching) {
       if (detaching) {
         detach(t0);
         detach(t1);
-        detach(t2);
       }
       destroy_component(createcardbutton0, detaching);
       destroy_component(createcardbutton1, detaching);
       destroy_component(createcardbutton2, detaching);
-      destroy_component(deletenodebutton, detaching);
     }
   };
 }
-function create_if_block6(ctx) {
+function create_if_block5(ctx) {
   let collapsecardbutton;
   let current;
   collapsecardbutton = new collapse_card_button_default({
@@ -14704,19 +13946,20 @@ function create_if_block6(ctx) {
     }
   };
 }
-function create_fragment62(ctx) {
+function create_fragment58(ctx) {
   let t;
   let if_block1_anchor;
   let current;
   let if_block0 = (
     /*active*/
     (ctx[5] === "node" /* node */ || /*alwaysShowCardButtons*/
-    ctx[6]) && create_if_block_12(ctx)
+    ctx[6]) && !/*editing*/
+    ctx[0] && create_if_block_12(ctx)
   );
   let if_block1 = (
     /*outlineMode*/
     ctx[7] && /*hasChildren*/
-    ctx[2] && create_if_block6(ctx)
+    ctx[2] && create_if_block5(ctx)
   );
   return {
     c() {
@@ -14739,13 +13982,14 @@ function create_fragment62(ctx) {
     p(ctx2, [dirty]) {
       if (
         /*active*/
-        ctx2[5] === "node" /* node */ || /*alwaysShowCardButtons*/
-        ctx2[6]
+        (ctx2[5] === "node" /* node */ || /*alwaysShowCardButtons*/
+        ctx2[6]) && !/*editing*/
+        ctx2[0]
       ) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
-          if (dirty & /*active, alwaysShowCardButtons*/
-          96) {
+          if (dirty & /*active, alwaysShowCardButtons, editing*/
+          97) {
             transition_in(if_block0, 1);
           }
         } else {
@@ -14773,7 +14017,7 @@ function create_fragment62(ctx) {
             transition_in(if_block1, 1);
           }
         } else {
-          if_block1 = create_if_block6(ctx2);
+          if_block1 = create_if_block5(ctx2);
           if_block1.c();
           transition_in(if_block1, 1);
           if_block1.m(if_block1_anchor.parentNode, if_block1_anchor);
@@ -14810,7 +14054,7 @@ function create_fragment62(ctx) {
     }
   };
 }
-function instance62($$self, $$props, $$invalidate) {
+function instance58($$self, $$props, $$invalidate) {
   let { editing } = $$props;
   let { nodeId } = $$props;
   let { hasChildren } = $$props;
@@ -14851,7 +14095,7 @@ function instance62($$self, $$props, $$invalidate) {
 var Card_buttons = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance62, create_fragment62, safe_not_equal, {
+    init(this, options, instance58, create_fragment58, safe_not_equal, {
       editing: 0,
       nodeId: 1,
       hasChildren: 2,
@@ -14944,7 +14188,7 @@ function create_if_block_13(ctx) {
     }
   };
 }
-function create_if_block7(ctx) {
+function create_if_block6(ctx) {
   let div;
   return {
     c() {
@@ -15022,14 +14266,14 @@ function create_if_block_23(ctx) {
     }
   };
 }
-function create_fragment63(ctx) {
+function create_fragment59(ctx) {
   let if_block_anchor;
   function select_block_type(ctx2, dirty) {
     if (!/*editing*/
     ctx2[0] && /*hasActiveChildren*/
     ctx2[1] && /*active*/
     ctx2[2] === "node" /* node */)
-      return create_if_block7;
+      return create_if_block6;
     if (
       /*active*/
       ctx2[2] === "parent" /* parent */
@@ -15074,7 +14318,7 @@ function create_fragment63(ctx) {
     }
   };
 }
-function instance63($$self, $$props, $$invalidate) {
+function instance59($$self, $$props, $$invalidate) {
   let { editing } = $$props;
   let { hasActiveChildren } = $$props;
   let { active } = $$props;
@@ -15100,8 +14344,8 @@ var Bridges = class extends SvelteComponent {
     init(
       this,
       options,
-      instance63,
-      create_fragment63,
+      instance59,
+      create_fragment59,
       safe_not_equal,
       {
         editing: 0,
@@ -15474,7 +14718,7 @@ var findHtmlElementPosition = (view, nodeId) => {
 function add_css7(target) {
   append_styles(target, "svelte-180w9t5", ".pin-indicator.svelte-180w9t5{position:absolute;left:-20px;top:0px;cursor:default;& svg {\n            fill: var(--text-muted);\n            color: var(--text-muted);\n           width:16px !important;\n           height:16px !important;\n\n        }}");
 }
-function create_fragment64(ctx) {
+function create_fragment60(ctx) {
   let span;
   let pin;
   let current;
@@ -15512,7 +14756,7 @@ function create_fragment64(ctx) {
 var Pin_indicator = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, null, create_fragment64, safe_not_equal, {}, add_css7);
+    init(this, options, null, create_fragment60, safe_not_equal, {}, add_css7);
   }
 };
 var pin_indicator_default = Pin_indicator;
@@ -15521,7 +14765,7 @@ var pin_indicator_default = Pin_indicator;
 function add_css8(target) {
   append_styles(target, "svelte-1cmrwyv", ".tree-index.svelte-1cmrwyv{position:absolute;bottom:3px;right:8px;opacity:0.8;font-size:12px;cursor:pointer}.is-active.svelte-1cmrwyv{opacity:0.3}.is-active-child.svelte-1cmrwyv{opacity:0.3}.is-active-parent.svelte-1cmrwyv{opacity:0.6}");
 }
-function create_if_block8(ctx) {
+function create_if_block7(ctx) {
   let pin;
   let current;
   pin = new pin_indicator_default({});
@@ -15548,7 +14792,7 @@ function create_if_block8(ctx) {
     }
   };
 }
-function create_fragment65(ctx) {
+function create_fragment61(ctx) {
   let div;
   let t0;
   let span;
@@ -15560,7 +14804,7 @@ function create_fragment65(ctx) {
   let dispose;
   let if_block = (
     /*pinned*/
-    ctx[2] && create_if_block8(ctx)
+    ctx[2] && create_if_block7(ctx)
   );
   return {
     c() {
@@ -15612,7 +14856,7 @@ function create_fragment65(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block8(ctx2);
+          if_block = create_if_block7(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(div, t0);
@@ -15664,7 +14908,7 @@ function create_fragment65(ctx) {
     }
   };
 }
-function instance64($$self, $$props, $$invalidate) {
+function instance60($$self, $$props, $$invalidate) {
   const view = getView();
   let { nodeId } = $$props;
   let { activeStatus } = $$props;
@@ -15706,8 +14950,8 @@ var Tree_index_button = class extends SvelteComponent {
     init(
       this,
       options,
-      instance64,
-      create_fragment65,
+      instance60,
+      create_fragment61,
       safe_not_equal,
       {
         nodeId: 5,
@@ -15722,7 +14966,7 @@ var Tree_index_button = class extends SvelteComponent {
 var tree_index_button_default = Tree_index_button;
 
 // src/view/components/container/column/components/group/components/card/components/card-style.svelte
-function create_fragment66(ctx) {
+function create_fragment62(ctx) {
   let div;
   let div_style_value;
   let div_class_value;
@@ -15758,7 +15002,7 @@ function create_fragment66(ctx) {
     }
   };
 }
-function instance65($$self, $$props, $$invalidate) {
+function instance61($$self, $$props, $$invalidate) {
   let { style } = $$props;
   $$self.$$set = ($$props2) => {
     if ("style" in $$props2)
@@ -15769,13 +15013,13 @@ function instance65($$self, $$props, $$invalidate) {
 var Card_style = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance65, create_fragment66, safe_not_equal, { style: 0 });
+    init(this, options, instance61, create_fragment62, safe_not_equal, { style: 0 });
   }
 };
 var card_style_default = Card_style;
 
 // src/lineagex/cards/edge-create.ts
-var CARD_EDGE_CREATE_THRESHOLD = 16;
+var CARD_EDGE_CREATE_THRESHOLD = 10;
 var getCardCreateEdge = (rect, clientX, clientY, threshold = CARD_EDGE_CREATE_THRESHOLD) => {
   const rightDistance = rect.right - clientX;
   const bottomDistance = rect.bottom - clientY;
@@ -15831,7 +15075,7 @@ function create_if_block_14(ctx) {
     }
   };
 }
-function create_else_block6(ctx) {
+function create_else_block5(ctx) {
   let draggable2;
   let current;
   draggable2 = new draggable_default({
@@ -15844,7 +15088,7 @@ function create_else_block6(ctx) {
         /*isInSidebar*/
         ctx[11]
       ),
-      $$slots: { default: [create_default_slot56] },
+      $$slots: { default: [create_default_slot52] },
       $$scope: { ctx }
     }
   });
@@ -15867,7 +15111,7 @@ function create_else_block6(ctx) {
         draggable_changes.isInSidebar = /*isInSidebar*/
         ctx2[11];
       if (dirty & /*$$scope, node, isInSidebar, active*/
-      134219781) {
+      268437509) {
         draggable_changes.$$scope = { dirty, ctx: ctx2 };
       }
       draggable2.$set(draggable_changes);
@@ -15887,7 +15131,7 @@ function create_else_block6(ctx) {
     }
   };
 }
-function create_if_block9(ctx) {
+function create_if_block8(ctx) {
   let inlineeditor;
   let current;
   inlineeditor = new inline_editor_default({
@@ -15937,7 +15181,7 @@ function create_if_block9(ctx) {
     }
   };
 }
-function create_default_slot56(ctx) {
+function create_default_slot52(ctx) {
   let content;
   let current;
   content = new content_default({
@@ -15995,7 +15239,7 @@ function create_default_slot56(ctx) {
     }
   };
 }
-function create_fragment67(ctx) {
+function create_fragment63(ctx) {
   let div;
   let t0;
   let current_block_type_index;
@@ -16016,7 +15260,7 @@ function create_fragment67(ctx) {
     /*style*/
     ctx[13] && create_if_block_14(ctx)
   );
-  const if_block_creators = [create_if_block9, create_else_block6];
+  const if_block_creators = [create_if_block8, create_else_block5];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -16439,7 +15683,7 @@ function create_fragment67(ctx) {
     }
   };
 }
-function instance66($$self, $$props, $$invalidate) {
+function instance62($$self, $$props, $$invalidate) {
   let { node } = $$props;
   let { editing } = $$props;
   let { active } = $$props;
@@ -16470,11 +15714,23 @@ function instance66($$self, $$props, $$invalidate) {
   const isEdgeBlockedTarget = (target) => {
     if (!(target instanceof HTMLElement))
       return false;
-    return Boolean(target.closest("button, a, input, label, .lineage-floating-button, .tree-index, .collapse-button"));
+    return Boolean(target.closest("button, a, input, textarea, select, label, .task-list-item-checkbox, .lineage-floating-button, .tree-index, .collapse-button, .lineage-inline-editor, .editor-container, .cm-editor, .cm-scroller, .cm-content, .modal"));
+  };
+  const isOverScrollbar = (target, e) => {
+    if (!(target instanceof HTMLElement))
+      return false;
+    const scroller = target.closest(".lng-prev");
+    if (!(scroller instanceof HTMLElement))
+      return false;
+    if (scroller.scrollHeight <= scroller.clientHeight)
+      return false;
+    const rect = scroller.getBoundingClientRect();
+    return e.clientX >= rect.left + scroller.clientWidth;
   };
   const getEdgeForEvent = (e) => {
-    if (isInSidebar || isEdgeBlockedTarget(e.target))
+    if (editing || isInSidebar || isEdgeBlockedTarget(e.target) || isOverScrollbar(e.target, e)) {
       return null;
+    }
     const card = e.currentTarget;
     return getCardCreateEdge(card.getBoundingClientRect(), e.clientX, e.clientY);
   };
@@ -16487,8 +15743,11 @@ function instance66($$self, $$props, $$invalidate) {
     $$invalidate(19, createEdge = null);
   };
   const handleCardClickCapture = (e) => {
-    if (isInSidebar || isEdgeBlockedTarget(e.target))
+    if (e.button !== 0)
       return;
+    if (editing || isInSidebar || isEdgeBlockedTarget(e.target) || isOverScrollbar(e.target, e)) {
+      return;
+    }
     const edge = getEdgeForEvent(e);
     if (!edge)
       return;
@@ -16542,6 +15801,12 @@ function instance66($$self, $$props, $$invalidate) {
       $:
         $$invalidate(18, depth = section ? section.split(".").length - 1 : 0);
     }
+    if ($$self.$$.dirty & /*editing*/
+    2) {
+      $:
+        if (editing)
+          $$invalidate(19, createEdge = null);
+    }
   };
   return [
     node,
@@ -16576,8 +15841,8 @@ var Card = class extends SvelteComponent {
     init(
       this,
       options,
-      instance66,
-      create_fragment67,
+      instance62,
+      create_fragment63,
       safe_not_equal,
       {
         node: 0,
@@ -16694,7 +15959,7 @@ function get_each_context4(ctx, list, i) {
   child_ctx[27] = list[i];
   return child_ctx;
 }
-function create_if_block10(ctx) {
+function create_if_block9(ctx) {
   let div;
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
@@ -17173,7 +16438,7 @@ function create_each_block4(key_1, ctx) {
     }
   };
 }
-function create_fragment68(ctx) {
+function create_fragment64(ctx) {
   let show_if = (
     /*$nodes*/
     ctx[22].length > 0 && /*searchQuery*/
@@ -17187,7 +16452,7 @@ function create_fragment68(ctx) {
   );
   let if_block_anchor;
   let current;
-  let if_block = show_if && create_if_block10(ctx);
+  let if_block = show_if && create_if_block9(ctx);
   return {
     c() {
       if (if_block)
@@ -17220,7 +16485,7 @@ function create_fragment68(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block10(ctx2);
+          if_block = create_if_block9(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -17252,7 +16517,7 @@ function create_fragment68(ctx) {
     }
   };
 }
-function instance67($$self, $$props, $$invalidate) {
+function instance63($$self, $$props, $$invalidate) {
   let $nodes;
   let { groupId } = $$props;
   let { columnId } = $$props;
@@ -17361,7 +16626,7 @@ function instance67($$self, $$props, $$invalidate) {
 var Group = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance67, create_fragment68, safe_not_equal, {
+    init(this, options, instance63, create_fragment64, safe_not_equal, {
       groupId: 0,
       columnId: 24,
       activeChildGroups: 1,
@@ -17399,7 +16664,7 @@ function get_each_context5(ctx, list, i) {
   child_ctx[26] = list[i];
   return child_ctx;
 }
-function create_if_block11(ctx) {
+function create_if_block10(ctx) {
   let group_1;
   let current;
   group_1 = new group_default({
@@ -17626,7 +16891,7 @@ function create_each_block5(key_1, ctx) {
   );
   let if_block_anchor;
   let current;
-  let if_block = show_if && create_if_block11(ctx);
+  let if_block = show_if && create_if_block10(ctx);
   return {
     key: key_1,
     first: null,
@@ -17661,7 +16926,7 @@ function create_each_block5(key_1, ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block11(ctx);
+          if_block = create_if_block10(ctx);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -17694,7 +16959,7 @@ function create_each_block5(key_1, ctx) {
     }
   };
 }
-function create_fragment69(ctx) {
+function create_fragment65(ctx) {
   let div2;
   let div0;
   let t0;
@@ -17794,7 +17059,7 @@ function create_fragment69(ctx) {
     }
   };
 }
-function instance68($$self, $$props, $$invalidate) {
+function instance64($$self, $$props, $$invalidate) {
   let $groups;
   let { columnId } = $$props;
   let { activeChildGroups } = $$props;
@@ -17904,8 +17169,8 @@ var Column = class extends SvelteComponent {
     init(
       this,
       options,
-      instance68,
-      create_fragment69,
+      instance64,
+      create_fragment65,
       safe_not_equal,
       {
         columnId: 0,
@@ -18046,7 +17311,7 @@ var singleColumnStore = (view) => derived2(view.documentStore, (state2) => {
 });
 
 // src/view/components/container/buffers/columns-buffer.svelte
-function create_fragment70(ctx) {
+function create_fragment66(ctx) {
   let div;
   return {
     c() {
@@ -18071,7 +17336,7 @@ function create_fragment70(ctx) {
 var Columns_buffer = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, null, create_fragment70, safe_not_equal, {});
+    init(this, options, null, create_fragment66, safe_not_equal, {});
   }
 };
 var columns_buffer_default = Columns_buffer;
@@ -18276,8 +17541,8 @@ function add_css11(target) {
 }
 function get_each_context6(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[41] = list[i];
-  child_ctx[43] = i;
+  child_ctx[42] = list[i];
+  child_ctx[44] = i;
   return child_ctx;
 }
 function create_each_block6(key_1, ctx) {
@@ -18288,7 +17553,7 @@ function create_each_block6(key_1, ctx) {
     props: {
       columnId: (
         /*column*/
-        ctx[41].id
+        ctx[42].id
       ),
       dndChildGroups: (
         /*$dnd*/
@@ -18352,7 +17617,7 @@ function create_each_block6(key_1, ctx) {
       ),
       firstColumn: (
         /*i*/
-        ctx[43] === 0
+        ctx[44] === 0
       ),
       styleRules: (
         /*$styleRules*/
@@ -18399,7 +17664,7 @@ function create_each_block6(key_1, ctx) {
       if (dirty[0] & /*$columns*/
       512)
         column_1_changes.columnId = /*column*/
-        ctx[41].id;
+        ctx[42].id;
       if (dirty[0] & /*$dnd*/
       2)
         column_1_changes.dndChildGroups = /*$dnd*/
@@ -18463,7 +17728,7 @@ function create_each_block6(key_1, ctx) {
       if (dirty[0] & /*$columns*/
       512)
         column_1_changes.firstColumn = /*i*/
-        ctx[43] === 0;
+        ctx[44] === 0;
       if (dirty[0] & /*$styleRules*/
       131072)
         column_1_changes.styleRules = /*$styleRules*/
@@ -18508,7 +17773,7 @@ function create_each_block6(key_1, ctx) {
     }
   };
 }
-function create_fragment71(ctx) {
+function create_fragment67(ctx) {
   let div1;
   let div0;
   let columnsbuffer0;
@@ -18531,7 +17796,7 @@ function create_fragment71(ctx) {
   );
   const get_key = (ctx2) => (
     /*column*/
-    ctx2[41].id
+    ctx2[42].id
   );
   for (let i = 0; i < each_value.length; i += 1) {
     let child_ctx = get_each_context6(ctx, each_value, i);
@@ -18645,7 +17910,7 @@ function create_fragment71(ctx) {
     }
   };
 }
-function instance69($$self, $$props, $$invalidate) {
+function instance65($$self, $$props, $$invalidate) {
   let pinnedNodes;
   let $dnd;
   let $pinnedNodesArray;
@@ -18721,10 +17986,22 @@ function instance69($$self, $$props, $$invalidate) {
     view.alignBranch.align({ type: "view/align-branch/center-node" });
   };
   let containerRef = null;
+  const saveOnOutsidePointerDown = (event) => {
+    const target = event.target;
+    if (!target || !containerRef || containerRef.contains(target))
+      return;
+    if (!view.viewStore.getValue().document.editing.activeNodeId)
+      return;
+    saveNodeContent(view);
+  };
   onMount(() => {
     $$invalidate(38, view.container = containerRef, view);
     view.alignBranch.align({ type: "view/life-cycle/mount" });
     focusContainer(view);
+    document.addEventListener("pointerdown", saveOnOutsidePointerDown, true);
+  });
+  onDestroy(() => {
+    document.removeEventListener("pointerdown", saveOnOutsidePointerDown, true);
   });
   function div1_binding($$value) {
     binding_callbacks[$$value ? "unshift" : "push"](() => {
@@ -18806,13 +18083,13 @@ function instance69($$self, $$props, $$invalidate) {
 var Container = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance69, create_fragment71, safe_not_equal, { outlineMode: 0 }, add_css11, [-1, -1]);
+    init(this, options, instance65, create_fragment67, safe_not_equal, { outlineMode: 0 }, add_css11, [-1, -1]);
   }
 };
 var container_default = Container;
 
 // src/view/components/container/container-wrapper.svelte
-function create_if_block12(ctx) {
+function create_if_block11(ctx) {
   let container;
   let current;
   container = new container_default({
@@ -18852,11 +18129,11 @@ function create_if_block12(ctx) {
     }
   };
 }
-function create_fragment72(ctx) {
+function create_fragment68(ctx) {
   let if_block_anchor;
   let current;
   let if_block = !/*unmounting*/
-  ctx[0] && create_if_block12(ctx);
+  ctx[0] && create_if_block11(ctx);
   return {
     c() {
       if (if_block)
@@ -18879,7 +18156,7 @@ function create_fragment72(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block12(ctx2);
+          if_block = create_if_block11(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -18911,7 +18188,7 @@ function create_fragment72(ctx) {
     }
   };
 }
-function instance70($$self, $$props, $$invalidate) {
+function instance66($$self, $$props, $$invalidate) {
   let $outlineMode;
   const view = getView();
   let unmounting = false;
@@ -18939,7 +18216,7 @@ function instance70($$self, $$props, $$invalidate) {
 var Container_wrapper = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance70, create_fragment72, safe_not_equal, {});
+    init(this, options, instance66, create_fragment68, safe_not_equal, {});
   }
 };
 var container_wrapper_default = Container_wrapper;
@@ -18948,7 +18225,7 @@ var container_wrapper_default = Container_wrapper;
 function add_css12(target) {
   append_styles(target, "svelte-pls2d1", ".separator.svelte-pls2d1{padding:2px 1px;color:var(--text-faint);min-width:8px}.breadcrumbs-item.svelte-pls2d1{height:30px;color:var(--text-muted);cursor:pointer;padding:2px 6px;max-width:350px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:25px}.breadcrumbs-item.svelte-pls2d1:hover{background-color:var(--interactive-hover)}.breadcrumbs-item.svelte-pls2d1:first-child{padding-left:8px}.breadcrumbs-item.svelte-pls2d1:last-child{padding-right:8px}.section-number.svelte-pls2d1{font-style:italic;color:var(--text-faint)}");
 }
-function create_if_block13(ctx) {
+function create_if_block12(ctx) {
   let span;
   return {
     c() {
@@ -18966,7 +18243,7 @@ function create_if_block13(ctx) {
     }
   };
 }
-function create_fragment73(ctx) {
+function create_fragment69(ctx) {
   let t0;
   let span;
   let t1_value = (
@@ -18981,7 +18258,7 @@ function create_fragment73(ctx) {
   let dispose;
   let if_block = (
     /*index*/
-    ctx[0] > 0 && create_if_block13(ctx)
+    ctx[0] > 0 && create_if_block12(ctx)
   );
   return {
     c() {
@@ -19020,7 +18297,7 @@ function create_fragment73(ctx) {
       ) {
         if (if_block) {
         } else {
-          if_block = create_if_block13(ctx2);
+          if_block = create_if_block12(ctx2);
           if_block.c();
           if_block.m(t0.parentNode, t0);
         }
@@ -19059,7 +18336,7 @@ function create_fragment73(ctx) {
     }
   };
 }
-function instance71($$self, $$props, $$invalidate) {
+function instance67($$self, $$props, $$invalidate) {
   let { parentId } = $$props;
   let { index } = $$props;
   let { section } = $$props;
@@ -19090,8 +18367,8 @@ var Breadcrumbs_item = class extends SvelteComponent {
     init(
       this,
       options,
-      instance71,
-      create_fragment73,
+      instance67,
+      create_fragment69,
       safe_not_equal,
       {
         parentId: 4,
@@ -19203,7 +18480,7 @@ function create_each_block7(key_1, ctx) {
     }
   };
 }
-function create_fragment74(ctx) {
+function create_fragment70(ctx) {
   let div1;
   let div0;
   let each_blocks = [];
@@ -19278,7 +18555,7 @@ function create_fragment74(ctx) {
     }
   };
 }
-function instance72($$self, $$props, $$invalidate) {
+function instance68($$self, $$props, $$invalidate) {
   let $activeBranch;
   let $contents;
   let $sections;
@@ -19294,7 +18571,7 @@ function instance72($$self, $$props, $$invalidate) {
 var Breadcrumbs = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance72, create_fragment74, safe_not_equal, {}, add_css13);
+    init(this, options, instance68, create_fragment70, safe_not_equal, {}, add_css13);
   }
 };
 var breadcrumbs_default = Breadcrumbs;
@@ -19334,7 +18611,7 @@ function create_default_slot_12(ctx) {
     }
   };
 }
-function create_default_slot57(ctx) {
+function create_default_slot53(ctx) {
   let arrowright;
   let current;
   arrowright = new arrow_right_default({ props: { class: "svg-icon", size: "12" } });
@@ -19362,7 +18639,7 @@ function create_default_slot57(ctx) {
     }
   };
 }
-function create_fragment75(ctx) {
+function create_fragment71(ctx) {
   let div;
   let button0;
   let t;
@@ -19389,7 +18666,7 @@ function create_fragment75(ctx) {
       ctx[0].state.canGoForward,
       label: lang.tlb_navigation_navigate_forward,
       tooltipPosition: "bottom",
-      $$slots: { default: [create_default_slot57] },
+      $$slots: { default: [create_default_slot53] },
       $$scope: { ctx }
     }
   });
@@ -19456,7 +18733,7 @@ function create_fragment75(ctx) {
     }
   };
 }
-function instance73($$self, $$props, $$invalidate) {
+function instance69($$self, $$props, $$invalidate) {
   let $navigationHistory;
   const view = getView();
   const viewStore = view.viewStore;
@@ -19483,7 +18760,7 @@ function instance73($$self, $$props, $$invalidate) {
 var Navigation_buttons = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance73, create_fragment75, safe_not_equal, {}, add_css14);
+    init(this, options, instance69, create_fragment71, safe_not_equal, {}, add_css14);
   }
 };
 var navigation_buttons_default = Navigation_buttons;
@@ -19492,7 +18769,7 @@ var navigation_buttons_default = Navigation_buttons;
 function add_css15(target) {
   append_styles(target, "svelte-17l9x5j", ".search-container.svelte-17l9x5j{display:flex;align-items:center;justify-content:center;gap:var(--size-4-2)}");
 }
-function create_default_slot58(ctx) {
+function create_default_slot54(ctx) {
   let search_1;
   let current;
   search_1 = new search_default({ props: { class: "svg-icon", size: "12" } });
@@ -19520,7 +18797,7 @@ function create_default_slot58(ctx) {
     }
   };
 }
-function create_fragment76(ctx) {
+function create_fragment72(ctx) {
   let div;
   let button;
   let current;
@@ -19532,7 +18809,7 @@ function create_fragment76(ctx) {
       ),
       label: lang.tlb_search_toggle,
       tooltipPosition: "bottom",
-      $$slots: { default: [create_default_slot58] },
+      $$slots: { default: [create_default_slot54] },
       $$scope: { ctx }
     }
   });
@@ -19582,7 +18859,7 @@ function create_fragment76(ctx) {
     }
   };
 }
-function instance74($$self, $$props, $$invalidate) {
+function instance70($$self, $$props, $$invalidate) {
   let $search;
   const view = getView();
   const viewStore = view.viewStore;
@@ -19596,7 +18873,7 @@ function instance74($$self, $$props, $$invalidate) {
 var Search_toggle = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance74, create_fragment76, safe_not_equal, {}, add_css15);
+    init(this, options, instance70, create_fragment72, safe_not_equal, {}, add_css15);
   }
 };
 var search_toggle_default = Search_toggle;
@@ -19605,7 +18882,7 @@ var search_toggle_default = Search_toggle;
 function add_css16(target) {
   append_styles(target, "svelte-krr6j1", ".search-input-element.svelte-krr6j1{height:34px;padding-right:74px !important;padding-left:12px;min-width:250px}@media(max-width: 568px){.search-input-element.svelte-krr6j1{width:100%;min-width:50px}.search-input-wrapper.svelte-krr6j1{width:100%}}.search-input-wrapper.svelte-krr6j1{max-width:100%}.search-input-container.svelte-krr6j1::before{display:none}.no-results.svelte-krr6j1{box-shadow:0 0 0 2px var(--color-red) !important}");
 }
-function create_if_block14(ctx) {
+function create_if_block13(ctx) {
   let div;
   let eye;
   let div_aria_label_value;
@@ -19664,7 +18941,7 @@ function create_if_block14(ctx) {
     }
   };
 }
-function create_fragment77(ctx) {
+function create_fragment73(ctx) {
   let div2;
   let input;
   let input_autofocus_value;
@@ -19686,7 +18963,7 @@ function create_fragment77(ctx) {
   let dispose;
   let if_block = (
     /*$search*/
-    ctx[0].query.length > 0 && create_if_block14(ctx)
+    ctx[0].query.length > 0 && create_if_block13(ctx)
   );
   text_1 = new text_default({ props: { class: "svg-icon" } });
   return {
@@ -19789,7 +19066,7 @@ function create_fragment77(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block14(ctx2);
+          if_block = create_if_block13(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(div2, t2);
@@ -19831,7 +19108,7 @@ function create_fragment77(ctx) {
     }
   };
 }
-function instance75($$self, $$props, $$invalidate) {
+function instance71($$self, $$props, $$invalidate) {
   let $search;
   const view = getView();
   const viewStore = view.viewStore;
@@ -19877,7 +19154,7 @@ function instance75($$self, $$props, $$invalidate) {
 var Search_input = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance75, create_fragment77, safe_not_equal, {}, add_css16);
+    init(this, options, instance71, create_fragment73, safe_not_equal, {}, add_css16);
   }
 };
 var search_input_default = Search_input;
@@ -19886,7 +19163,7 @@ var search_input_default = Search_input;
 function add_css17(target) {
   append_styles(target, "svelte-lmpj5w", ".badge-container.svelte-lmpj5w{position:relative;display:inline-block}");
 }
-function create_default_slot59(ctx) {
+function create_default_slot55(ctx) {
   let panelleftdashed;
   let current;
   panelleftdashed = new panel_left_dashed_default({ props: { class: "svg-icon", size: "32" } });
@@ -19914,7 +19191,7 @@ function create_default_slot59(ctx) {
     }
   };
 }
-function create_fragment78(ctx) {
+function create_fragment74(ctx) {
   let div1;
   let div0;
   let button;
@@ -19927,7 +19204,7 @@ function create_fragment78(ctx) {
       ),
       label: lang.toolbar_toggle_left_sidebar,
       tooltipPosition: "bottom",
-      $$slots: { default: [create_default_slot59] },
+      $$slots: { default: [create_default_slot55] },
       $$scope: { ctx }
     }
   });
@@ -19981,7 +19258,7 @@ function create_fragment78(ctx) {
     }
   };
 }
-function instance76($$self, $$props, $$invalidate) {
+function instance72($$self, $$props, $$invalidate) {
   let $show;
   const view = getView();
   const show = ShowLeftSidebarStore(view);
@@ -19994,7 +19271,7 @@ function instance76($$self, $$props, $$invalidate) {
 var Left_sidebar_toggle = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance76, create_fragment78, safe_not_equal, {}, add_css17);
+    init(this, options, instance72, create_fragment74, safe_not_equal, {}, add_css17);
   }
 };
 var left_sidebar_toggle_default = Left_sidebar_toggle;
@@ -20056,7 +19333,7 @@ function create_default_slot_13(ctx) {
     }
   };
 }
-function create_default_slot60(ctx) {
+function create_default_slot56(ctx) {
   let chevrondown;
   let current;
   chevrondown = new chevron_down_default({ props: { class: "svg-icon", size: "12" } });
@@ -20084,7 +19361,7 @@ function create_default_slot60(ctx) {
     }
   };
 }
-function create_fragment79(ctx) {
+function create_fragment75(ctx) {
   let div1;
   let button0;
   let t0;
@@ -20124,7 +19401,7 @@ function create_fragment79(ctx) {
       ),
       label: lang.tlb_search_next_result,
       tooltipPosition: "bottom",
-      $$slots: { default: [create_default_slot60] },
+      $$slots: { default: [create_default_slot56] },
       $$scope: { ctx }
     }
   });
@@ -20206,7 +19483,7 @@ function create_fragment79(ctx) {
     }
   };
 }
-function instance77($$self, $$props, $$invalidate) {
+function instance73($$self, $$props, $$invalidate) {
   let $activeNode;
   const view = getView();
   let { results } = $$props;
@@ -20257,7 +19534,7 @@ function instance77($$self, $$props, $$invalidate) {
 var Search_navigation_buttons = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance77, create_fragment79, safe_not_equal, { results: 5 }, add_css18);
+    init(this, options, instance73, create_fragment75, safe_not_equal, { results: 5 }, add_css18);
   }
 };
 var search_navigation_buttons_default = Search_navigation_buttons;
@@ -20330,7 +19607,7 @@ function create_default_slot_14(ctx) {
     }
   };
 }
-function create_default_slot61(ctx) {
+function create_default_slot57(ctx) {
   let redoicon;
   let current;
   redoicon = new redo_2_default({ props: { class: "svg-icon", size: "12" } });
@@ -20358,7 +19635,7 @@ function create_default_slot61(ctx) {
     }
   };
 }
-function create_fragment80(ctx) {
+function create_fragment76(ctx) {
   let div;
   let button0;
   let t0;
@@ -20404,7 +19681,7 @@ function create_fragment80(ctx) {
       ctx[0].state.canGoForward,
       label: lang.controls_history_redo,
       tooltipPosition: "bottom",
-      $$slots: { default: [create_default_slot61] },
+      $$slots: { default: [create_default_slot57] },
       $$scope: { ctx }
     }
   });
@@ -20488,7 +19765,7 @@ function create_fragment80(ctx) {
     }
   };
 }
-function instance78($$self, $$props, $$invalidate) {
+function instance74($$self, $$props, $$invalidate) {
   let $history;
   const view = getView();
   const history = historyStore(view);
@@ -20522,13 +19799,13 @@ function instance78($$self, $$props, $$invalidate) {
 var Document_history_buttons = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance78, create_fragment80, safe_not_equal, {}, add_css19);
+    init(this, options, instance74, create_fragment76, safe_not_equal, {}, add_css19);
   }
 };
 var document_history_buttons_default = Document_history_buttons;
 
 // src/view/components/container/toolbar/components/large-editor-toggle.svelte
-function create_default_slot62(ctx) {
+function create_default_slot58(ctx) {
   let filepen;
   let current;
   filepen = new file_pen_default({ props: { class: "svg-icon", size: "16" } });
@@ -20556,7 +19833,7 @@ function create_default_slot62(ctx) {
     }
   };
 }
-function create_fragment81(ctx) {
+function create_fragment77(ctx) {
   let div;
   let button;
   let current;
@@ -20564,7 +19841,7 @@ function create_fragment81(ctx) {
     props: {
       label: lang.controls_edit_in_large_editor,
       tooltipPosition: "bottom",
-      $$slots: { default: [create_default_slot62] },
+      $$slots: { default: [create_default_slot58] },
       $$scope: { ctx }
     }
   });
@@ -20610,7 +19887,7 @@ function create_fragment81(ctx) {
     }
   };
 }
-function instance79($$self) {
+function instance75($$self) {
   const view = getView();
   const click_handler = () => openCardEditorModal(view);
   return [view, click_handler];
@@ -20618,7 +19895,7 @@ function instance79($$self) {
 var Large_editor_toggle = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance79, create_fragment81, safe_not_equal, {});
+    init(this, options, instance75, create_fragment77, safe_not_equal, {});
   }
 };
 var large_editor_toggle_default = Large_editor_toggle;
@@ -20836,7 +20113,7 @@ var cutSearchResults = async (view) => {
 function add_css20(target) {
   append_styles(target, "svelte-17l9x5j", ".search-container.svelte-17l9x5j{display:flex;align-items:center;justify-content:center;gap:var(--size-4-2)}");
 }
-function create_default_slot63(ctx) {
+function create_default_slot59(ctx) {
   let copy;
   let current;
   copy = new copy_default({ props: { class: "svg-icon", size: "12" } });
@@ -20864,7 +20141,7 @@ function create_default_slot63(ctx) {
     }
   };
 }
-function create_fragment82(ctx) {
+function create_fragment78(ctx) {
   let div;
   let button;
   let current;
@@ -20872,7 +20149,7 @@ function create_fragment82(ctx) {
     props: {
       label: "Search actions",
       tooltipPosition: "bottom",
-      $$slots: { default: [create_default_slot63] },
+      $$slots: { default: [create_default_slot59] },
       $$scope: { ctx }
     }
   });
@@ -20918,7 +20195,7 @@ function create_fragment82(ctx) {
     }
   };
 }
-function instance80($$self) {
+function instance76($$self) {
   const view = getView();
   const showContextMenu2 = (e) => {
     const menu = new import_obsidian9.Menu();
@@ -20944,7 +20221,7 @@ function instance80($$self) {
 var Search_actions = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance80, create_fragment82, safe_not_equal, {}, add_css20);
+    init(this, options, instance76, create_fragment78, safe_not_equal, {}, add_css20);
   }
 };
 var search_actions_default = Search_actions;
@@ -20953,7 +20230,7 @@ var search_actions_default = Search_actions;
 function add_css21(target) {
   append_styles(target, "svelte-scr2c", ".navigation-history-container.svelte-scr2c{z-index:var(--z-index-breadcrumbs);left:var(--size-4-2);top:var(--size-4-2);display:flex;position:absolute;gap:var(--size-4-2);flex-wrap:wrap;max-width:90%}");
 }
-function create_if_block15(ctx) {
+function create_if_block14(ctx) {
   let searchinput;
   let t;
   let if_block_anchor;
@@ -21142,7 +20419,7 @@ function create_if_block_24(ctx) {
     }
   };
 }
-function create_fragment83(ctx) {
+function create_fragment79(ctx) {
   let div;
   let leftsidebartoggle;
   let t0;
@@ -21162,7 +20439,7 @@ function create_fragment83(ctx) {
   searchtoggle = new search_toggle_default({});
   let if_block = (
     /*$search*/
-    ctx[0].showInput && create_if_block15(ctx)
+    ctx[0].showInput && create_if_block14(ctx)
   );
   return {
     c() {
@@ -21209,7 +20486,7 @@ function create_fragment83(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block15(ctx2);
+          if_block = create_if_block14(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(div, null);
@@ -21256,7 +20533,7 @@ function create_fragment83(ctx) {
     }
   };
 }
-function instance81($$self, $$props, $$invalidate) {
+function instance77($$self, $$props, $$invalidate) {
   let $search;
   const view = getView();
   const search2 = searchStore(view);
@@ -21266,7 +20543,7 @@ function instance81($$self, $$props, $$invalidate) {
 var Toolbar = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance81, create_fragment83, safe_not_equal, {}, add_css21);
+    init(this, options, instance77, create_fragment79, safe_not_equal, {}, add_css21);
   }
 };
 var toolbar_default = Toolbar;
@@ -21728,7 +21005,7 @@ function get_each_context_12(ctx, list, i) {
   child_ctx[9] = list[i];
   return child_ctx;
 }
-function create_else_block7(ctx) {
+function create_else_block6(ctx) {
   let switch_instance;
   let switch_instance_anchor;
   let current;
@@ -21798,7 +21075,7 @@ function create_else_block7(ctx) {
     }
   };
 }
-function create_if_block16(ctx) {
+function create_if_block15(ctx) {
   let html_tag;
   let raw_value = (
     /*button*/
@@ -21831,12 +21108,12 @@ function create_if_block16(ctx) {
     }
   };
 }
-function create_default_slot64(ctx) {
+function create_default_slot60(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block16, create_else_block7];
+  const if_block_creators = [create_if_block15, create_else_block6];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if ("svg" in /*button*/
@@ -21931,7 +21208,7 @@ function create_each_block_12(key_1, ctx) {
         ctx[9].label
       ),
       tooltipPosition: "left",
-      $$slots: { default: [create_default_slot64] },
+      $$slots: { default: [create_default_slot60] },
       $$scope: { ctx }
     }
   });
@@ -22089,7 +21366,7 @@ function create_each_block8(key_1, ctx) {
     }
   };
 }
-function create_fragment84(ctx) {
+function create_fragment80(ctx) {
   let div0;
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
@@ -22189,7 +21466,7 @@ function create_fragment84(ctx) {
     }
   };
 }
-function instance82($$self, $$props, $$invalidate) {
+function instance78($$self, $$props, $$invalidate) {
   let $buttons;
   let { close } = $$props;
   let { plugin } = $$props;
@@ -22224,7 +21501,7 @@ function instance82($$self, $$props, $$invalidate) {
 var Vertical_toolbar_icons_selection_modal = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance82, create_fragment84, safe_not_equal, { close: 0, plugin: 4 }, add_css22);
+    init(this, options, instance78, create_fragment80, safe_not_equal, { close: 0, plugin: 4 }, add_css22);
   }
 };
 var vertical_toolbar_icons_selection_modal_default = Vertical_toolbar_icons_selection_modal;
@@ -22433,7 +21710,7 @@ function create_each_block9(ctx) {
     }
   };
 }
-function create_fragment85(ctx) {
+function create_fragment81(ctx) {
   let div2;
   let div1;
   let div0;
@@ -22501,7 +21778,7 @@ function create_fragment85(ctx) {
     }
   };
 }
-function instance83($$self, $$props, $$invalidate) {
+function instance79($$self, $$props, $$invalidate) {
   let { setActiveTab } = $$props;
   let { activeTab } = $$props;
   const tabs = ["General", "Appearance", "Layout"];
@@ -22517,7 +21794,7 @@ function instance83($$self, $$props, $$invalidate) {
 var Vertical_tab_header = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance83, create_fragment85, safe_not_equal, { setActiveTab: 0, activeTab: 1 }, add_css23);
+    init(this, options, instance79, create_fragment81, safe_not_equal, { setActiveTab: 0, activeTab: 1 }, add_css23);
   }
 };
 var vertical_tab_header_default = Vertical_tab_header;
@@ -22529,7 +21806,7 @@ var ActiveSettingsTabStore = writable("General");
 function add_css24(target) {
   append_styles(target, "svelte-rqy3yr", ".lineage-vertical-tabs-container.svelte-rqy3yr{display:flex}.lineage-vertical-tab-content.svelte-rqy3yr{height:auto;display:grid;flex-direction:column;width:500px;overflow-y:auto;padding-top:var(--size-4-8);padding-bottom:var(--size-4-12);padding-inline-start:var(--size-4-12);padding-inline-end:var(--size-4-12);grid-template-areas:'main';& > div {\n            grid-area: main;\n        }}");
 }
-function create_fragment86(ctx) {
+function create_fragment82(ctx) {
   let div2;
   let div1;
   let verticaltabheader;
@@ -22616,7 +21893,7 @@ function create_fragment86(ctx) {
     }
   };
 }
-function instance84($$self, $$props, $$invalidate) {
+function instance80($$self, $$props, $$invalidate) {
   let $ActiveSettingsTabStore;
   component_subscribe($$self, ActiveSettingsTabStore, ($$value) => $$invalidate(0, $ActiveSettingsTabStore = $$value));
   const setActiveTab = (tab) => {
@@ -22627,7 +21904,7 @@ function instance84($$self, $$props, $$invalidate) {
 var Settings2 = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance84, create_fragment86, safe_not_equal, {}, add_css24);
+    init(this, options, instance80, create_fragment82, safe_not_equal, {}, add_css24);
   }
 };
 var settings_default2 = Settings2;
@@ -22717,7 +21994,7 @@ var import_obsidian19 = require("obsidian");
 function add_css25(target) {
   append_styles(target, "svelte-8u3rmg", ":root{--icon-wrapper-width:32px}.snapshot.svelte-8u3rmg{padding:var(--size-4-2);cursor:pointer;display:flex;align-items:center;border-radius:4px;gap:4px;height:66px;flex:1;background-color:var(--background-secondary)}.selected.svelte-8u3rmg{background-color:var(--nav-item-background-selected)}.icon-wrapper.svelte-8u3rmg{width:32px;display:flex;align-items:center;justify-content:center}.snapshot-content.svelte-8u3rmg{display:flex;flex-direction:column;gap:5px;flex:1}.snapshot-body.svelte-8u3rmg{display:flex;justify-content:space-between;gap:5px;width:100%}.snapshot-label.svelte-8u3rmg{font-size:14px;color:var(--color-base-70);display:block;flex:1;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.snapshot-card-content.svelte-8u3rmg{font-size:14px;color:var(--color-base-60);display:block;white-space:nowrap;overflow:hidden;max-width:200px;text-overflow:ellipsis;font-style:italic;opacity:0.9}@media(max-width: 720px){.snapshot-card-content.svelte-8u3rmg{max-width:30vw}}.snapshot-context.svelte-8u3rmg{display:flex;flex-direction:column;align-items:end;height:100%;justify-content:space-between}.snapshot-section-number.svelte-8u3rmg{font-size:11px;color:var(--color-base-60);min-width:16px;text-align:left;margin-left:auto}.snapshot-time.svelte-8u3rmg{font-size:11px;color:var(--color-base-60)}");
 }
-function create_else_block8(ctx) {
+function create_else_block7(ctx) {
   let switch_instance;
   let switch_instance_anchor;
   let current;
@@ -22786,7 +22063,7 @@ function create_else_block8(ctx) {
     }
   };
 }
-function create_if_block17(ctx) {
+function create_if_block16(ctx) {
   let html_tag;
   let raw_value = (
     /*info*/
@@ -22814,7 +22091,7 @@ function create_if_block17(ctx) {
     }
   };
 }
-function create_fragment87(ctx) {
+function create_fragment83(ctx) {
   let div6;
   let div0;
   let current_block_type_index;
@@ -22847,7 +22124,7 @@ function create_fragment87(ctx) {
   let current;
   let mounted;
   let dispose;
-  const if_block_creators = [create_if_block17, create_else_block8];
+  const if_block_creators = [create_if_block16, create_else_block7];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if ("iconHtml" in /*info*/
@@ -22986,7 +22263,7 @@ function create_fragment87(ctx) {
     }
   };
 }
-function instance85($$self, $$props, $$invalidate) {
+function instance81($$self, $$props, $$invalidate) {
   let { snapshot } = $$props;
   let { active } = $$props;
   const view = getView();
@@ -23028,7 +22305,7 @@ function instance85($$self, $$props, $$invalidate) {
 var Snapshot_button = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance85, create_fragment87, safe_not_equal, { snapshot: 0, active: 1 }, add_css25);
+    init(this, options, instance81, create_fragment83, safe_not_equal, { snapshot: 0, active: 1 }, add_css25);
   }
 };
 var snapshot_button_default = Snapshot_button;
@@ -23126,7 +22403,7 @@ function create_each_block10(key_1, ctx) {
     }
   };
 }
-function create_fragment88(ctx) {
+function create_fragment84(ctx) {
   let div1;
   let div0;
   let each_blocks = [];
@@ -23210,7 +22487,7 @@ function create_fragment88(ctx) {
   };
 }
 var func = (a, b) => b.created - a.created;
-function instance86($$self, $$props, $$invalidate) {
+function instance82($$self, $$props, $$invalidate) {
   let $history;
   const view = getView();
   const history = historyStore(view);
@@ -23220,7 +22497,7 @@ function instance86($$self, $$props, $$invalidate) {
 var File_histoy = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance86, create_fragment88, safe_not_equal, {}, add_css26);
+    init(this, options, instance82, create_fragment84, safe_not_equal, {}, add_css26);
   }
 };
 var file_histoy_default = File_histoy;
@@ -23238,7 +22515,7 @@ var modKeyDictionary = {
 function add_css27(target) {
   append_styles(target, "svelte-12gga04", ".editor-state.svelte-12gga04{display:flex;align-items:center;justify-content:center;padding:2px;background-color:var(--color-base-100);color:var(--color-base-00);& svg {\n            width: 14px;\n            height: 14px;\n        }}");
 }
-function create_fragment89(ctx) {
+function create_fragment85(ctx) {
   let kbd;
   let raw_value = (
     /*cursorIcon*/
@@ -23315,7 +22592,7 @@ function create_fragment89(ctx) {
     }
   };
 }
-function instance87($$self, $$props, $$invalidate) {
+function instance83($$self, $$props, $$invalidate) {
   let { hotkey } = $$props;
   let { onClick = void 0 } = $$props;
   const classes = {
@@ -23349,7 +22626,7 @@ function instance87($$self, $$props, $$invalidate) {
 var Render_editor_state = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance87, create_fragment89, safe_not_equal, { hotkey: 0, onClick: 5 }, add_css27);
+    init(this, options, instance83, create_fragment85, safe_not_equal, { hotkey: 0, onClick: 5 }, add_css27);
   }
 };
 var render_editor_state_default = Render_editor_state;
@@ -23414,7 +22691,7 @@ function create_if_block_25(ctx) {
     }
   };
 }
-function create_else_block9(ctx) {
+function create_else_block8(ctx) {
   let t0;
   let kbd;
   let t1_value = (
@@ -23540,7 +22817,7 @@ function create_else_block9(ctx) {
     }
   };
 }
-function create_if_block18(ctx) {
+function create_if_block17(ctx) {
   let kbd;
   return {
     c() {
@@ -23630,7 +22907,7 @@ function create_each_block11(ctx) {
     }
   };
 }
-function create_fragment90(ctx) {
+function create_fragment86(ctx) {
   let div;
   let button;
   let pen;
@@ -23647,7 +22924,7 @@ function create_fragment90(ctx) {
     /*hotkey*/
     ctx[2].key && create_if_block_25(ctx)
   );
-  const if_block_creators = [create_if_block18, create_else_block9];
+  const if_block_creators = [create_if_block17, create_else_block8];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (!/*hotkey*/
@@ -23768,7 +23045,7 @@ function create_fragment90(ctx) {
     }
   };
 }
-function instance88($$self, $$props, $$invalidate) {
+function instance84($$self, $$props, $$invalidate) {
   let { enableEditing } = $$props;
   let { makeBlank } = $$props;
   let { hotkey } = $$props;
@@ -23788,8 +23065,8 @@ var Render_hotkey = class extends SvelteComponent {
     init(
       this,
       options,
-      instance88,
-      create_fragment90,
+      instance84,
+      create_fragment86,
       safe_not_equal,
       {
         enableEditing: 0,
@@ -23825,7 +23102,7 @@ var updateViewHotkeysDictionary = (hotkeys) => {
 };
 
 // src/view/components/container/modals/hotkeys/components/hotkey/editor-state/edit-editor-state.svelte
-function create_fragment91(ctx) {
+function create_fragment87(ctx) {
   let editorstate;
   let current;
   editorstate = new render_editor_state_default({
@@ -23871,7 +23148,7 @@ function create_fragment91(ctx) {
     }
   };
 }
-function instance89($$self, $$props, $$invalidate) {
+function instance85($$self, $$props, $$invalidate) {
   let { hotkey } = $$props;
   let { commandName } = $$props;
   let { isPrimary } = $$props;
@@ -23898,7 +23175,7 @@ function instance89($$self, $$props, $$invalidate) {
 var Edit_editor_state = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance89, create_fragment91, safe_not_equal, { hotkey: 0, commandName: 2, isPrimary: 3 });
+    init(this, options, instance85, create_fragment87, safe_not_equal, { hotkey: 0, commandName: 2, isPrimary: 3 });
   }
 };
 var edit_editor_state_default = Edit_editor_state;
@@ -23907,7 +23184,7 @@ var edit_editor_state_default = Edit_editor_state;
 function add_css29(target) {
   append_styles(target, "svelte-1xi2oy8", ".container.svelte-1xi2oy8{display:flex;gap:5px;align-items:center;justify-content:center}.hotkey-container.svelte-1xi2oy8{display:flex;flex-direction:column;align-items:center;gap:5px}.input.svelte-1xi2oy8{width:115px;height:25px;text-align:center;font-size:14px}.modifiers.svelte-1xi2oy8{display:flex;gap:5px;width:100%;justify-content:center}.disabled.svelte-1xi2oy8{background-color:var(--color-base-50)}button.svelte-1xi2oy8:disabled{cursor:not-allowed}.save-and-cancel-buttons.svelte-1xi2oy8{display:flex;gap:5px;flex-direction:column}.hotkey-button.svelte-1xi2oy8{background-color:transparent;color:var(--color-base-25);border:none;width:20px;height:20px;box-shadow:none;padding:2px;cursor:pointer}.hotkey-key.svelte-1xi2oy8{color:lightgrey;background-color:#175c5a;border-color:#227f7d}");
 }
-function create_if_block19(ctx) {
+function create_if_block18(ctx) {
   let kbd;
   let t_value = "Ctrl" /* Ctrl */ + "";
   let t;
@@ -23950,7 +23227,7 @@ function create_if_block19(ctx) {
     }
   };
 }
-function create_fragment92(ctx) {
+function create_fragment88(ctx) {
   let div3;
   let editeditorstate;
   let t0;
@@ -24002,7 +23279,7 @@ function create_fragment92(ctx) {
       )
     }
   });
-  let if_block = isMacLike && create_if_block19(ctx);
+  let if_block = isMacLike && create_if_block18(ctx);
   x = new x_default({ props: { class: "svg-icon", size: 8 } });
   rotateccw = new rotate_ccw_default({ props: { class: "svg-icon", size: 8 } });
   return {
@@ -24212,7 +23489,7 @@ function create_fragment92(ctx) {
     }
   };
 }
-function instance90($$self, $$props, $$invalidate) {
+function instance86($$self, $$props, $$invalidate) {
   let { hotkey } = $$props;
   let { commandName } = $$props;
   let { isPrimary } = $$props;
@@ -24331,8 +23608,8 @@ var Edit_hotkey = class extends SvelteComponent {
     init(
       this,
       options,
-      instance90,
-      create_fragment92,
+      instance86,
+      create_fragment88,
       safe_not_equal,
       {
         hotkey: 0,
@@ -24351,7 +23628,7 @@ var import_classnames4 = __toESM(require_classnames());
 function add_css30(target) {
   append_styles(target, "svelte-1ctyvzu", ".hotkey.svelte-1ctyvzu{padding:5px;background-color:var(--color-base-50);display:flex;gap:5px;border-radius:3px;width:fit-content;position:relative}.editing.svelte-1ctyvzu{background-color:var(--color-base-60)}.hotkey--is-custom.svelte-1ctyvzu{background-color:var(--custom-hotkey-bg)}.obsidian-conflict.svelte-1ctyvzu{background-color:var(--color-red)}.plugin-conflict.svelte-1ctyvzu{background-color:var(--color-orange)}");
 }
-function create_else_block10(ctx) {
+function create_else_block9(ctx) {
   let renderhotkey;
   let current;
   renderhotkey = new render_hotkey_default({
@@ -24401,7 +23678,7 @@ function create_else_block10(ctx) {
     }
   };
 }
-function create_if_block20(ctx) {
+function create_if_block19(ctx) {
   let edithotkey;
   let current;
   edithotkey = new edit_hotkey_default({
@@ -24463,14 +23740,14 @@ function create_if_block20(ctx) {
     }
   };
 }
-function create_fragment93(ctx) {
+function create_fragment89(ctx) {
   let div;
   let current_block_type_index;
   let if_block;
   let div_aria_label_value;
   let div_class_value;
   let current;
-  const if_block_creators = [create_if_block20, create_else_block10];
+  const if_block_creators = [create_if_block19, create_else_block9];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -24574,7 +23851,7 @@ function create_fragment93(ctx) {
     }
   };
 }
-function instance91($$self, $$props, $$invalidate) {
+function instance87($$self, $$props, $$invalidate) {
   let $editing;
   let { hotkey } = $$props;
   let { commandName } = $$props;
@@ -24616,7 +23893,7 @@ function instance91($$self, $$props, $$invalidate) {
 var Hotkey = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance91, create_fragment93, safe_not_equal, { hotkey: 0, commandName: 1, isPrimary: 2 }, add_css30);
+    init(this, options, instance87, create_fragment89, safe_not_equal, { hotkey: 0, commandName: 1, isPrimary: 2 }, add_css30);
   }
 };
 var hotkey_default = Hotkey;
@@ -24719,7 +23996,7 @@ function get_each_context12(ctx, list, i) {
   child_ctx[4] = i;
   return child_ctx;
 }
-function create_if_block21(ctx) {
+function create_if_block20(ctx) {
   let span;
   let info;
   let current;
@@ -24808,7 +24085,7 @@ function create_each_block12(ctx) {
     }
   };
 }
-function create_fragment94(ctx) {
+function create_fragment90(ctx) {
   let div1;
   let span;
   let t0_value = getDynamicLabel(
@@ -24826,7 +24103,7 @@ function create_fragment94(ctx) {
   let t2;
   let div0;
   let current;
-  let if_block = show_if && create_if_block21(ctx);
+  let if_block = show_if && create_if_block20(ctx);
   let each_value = ensure_array_like(
     /*commandHotkeys*/
     ctx[0].hotkeys
@@ -24893,7 +24170,7 @@ function create_fragment94(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block21(ctx2);
+          if_block = create_if_block20(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(span, null);
@@ -24958,7 +24235,7 @@ function create_fragment94(ctx) {
     }
   };
 }
-function instance92($$self, $$props, $$invalidate) {
+function instance88($$self, $$props, $$invalidate) {
   let { commandHotkeys } = $$props;
   let { labelState } = $$props;
   $$self.$$set = ($$props2) => {
@@ -24972,7 +24249,7 @@ function instance92($$self, $$props, $$invalidate) {
 var Command = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance92, create_fragment94, safe_not_equal, { commandHotkeys: 0, labelState: 1 }, add_css31);
+    init(this, options, instance88, create_fragment90, safe_not_equal, { commandHotkeys: 0, labelState: 1 }, add_css31);
   }
 };
 var command_default = Command;
@@ -25046,7 +24323,7 @@ function create_each_block13(key_1, ctx) {
     }
   };
 }
-function create_fragment95(ctx) {
+function create_fragment91(ctx) {
   let div2;
   let div0;
   let t0;
@@ -25141,7 +24418,7 @@ function create_fragment95(ctx) {
     }
   };
 }
-function instance93($$self, $$props, $$invalidate) {
+function instance89($$self, $$props, $$invalidate) {
   let { group } = $$props;
   let { labelState } = $$props;
   let { groupName } = $$props;
@@ -25158,7 +24435,7 @@ function instance93($$self, $$props, $$invalidate) {
 var Group2 = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance93, create_fragment95, safe_not_equal, { group: 0, labelState: 1, groupName: 2 }, add_css32);
+    init(this, options, instance89, create_fragment91, safe_not_equal, { group: 0, labelState: 1, groupName: 2 }, add_css32);
   }
 };
 var group_default2 = Group2;
@@ -25167,7 +24444,7 @@ var group_default2 = Group2;
 function add_css33(target) {
   append_styles(target, "svelte-105pskz", ".front.svelte-105pskz{display:flex;justify-content:space-between;align-items:center;width:100%}.search-input-container.svelte-105pskz{width:100%}");
 }
-function create_fragment96(ctx) {
+function create_fragment92(ctx) {
   let div2;
   let div1;
   let input;
@@ -25245,7 +24522,7 @@ function create_fragment96(ctx) {
     }
   };
 }
-function instance94($$self, $$props, $$invalidate) {
+function instance90($$self, $$props, $$invalidate) {
   let searchTerm = "";
   const view = getView();
   function input_input_handler() {
@@ -25271,7 +24548,7 @@ function instance94($$self, $$props, $$invalidate) {
 var Front = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance94, create_fragment96, safe_not_equal, {}, add_css33);
+    init(this, options, instance90, create_fragment92, safe_not_equal, {}, add_css33);
   }
 };
 var front_default = Front;
@@ -25357,7 +24634,7 @@ var AltPrimaryModifier = {
 function add_css34(target) {
   append_styles(target, "svelte-183y6er", ".hotkeys-status-bar.svelte-183y6er{display:flex;align-items:center}.conflicts-indicator.svelte-183y6er{font-size:12px;color:var(--color-red)}.hotkeys-menu.svelte-183y6er{margin-left:auto;padding:3px;cursor:pointer;transition:opacity ease 100ms;opacity:0.7;& svg {\n            width: 14px;\n            height: 14px;\n        };&:hover {\n            opacity: 1;\n        }}");
 }
-function create_if_block22(ctx) {
+function create_if_block21(ctx) {
   let span;
   let t0;
   let t1;
@@ -25406,7 +24683,7 @@ function create_if_block22(ctx) {
     }
   };
 }
-function create_fragment97(ctx) {
+function create_fragment93(ctx) {
   let div;
   let t;
   let span;
@@ -25416,7 +24693,7 @@ function create_fragment97(ctx) {
   let dispose;
   let if_block = (
     /*conflicts*/
-    ctx[0] && create_if_block22(ctx)
+    ctx[0] && create_if_block21(ctx)
   );
   settings = new settings_default({ props: { class: "svg-icon" } });
   return {
@@ -25456,7 +24733,7 @@ function create_fragment97(ctx) {
         if (if_block) {
           if_block.p(ctx2, dirty);
         } else {
-          if_block = create_if_block22(ctx2);
+          if_block = create_if_block21(ctx2);
           if_block.c();
           if_block.m(div, t);
         }
@@ -25487,7 +24764,7 @@ function create_fragment97(ctx) {
     }
   };
 }
-function instance95($$self, $$props, $$invalidate) {
+function instance91($$self, $$props, $$invalidate) {
   let { conflicts } = $$props;
   const view = getView();
   const showMenu = (e) => {
@@ -25518,7 +24795,7 @@ function instance95($$self, $$props, $$invalidate) {
 var Status_bar = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance95, create_fragment97, safe_not_equal, { conflicts: 0 }, add_css34);
+    init(this, options, instance91, create_fragment93, safe_not_equal, { conflicts: 0 }, add_css34);
   }
 };
 var status_bar_default = Status_bar;
@@ -27114,6 +26391,46 @@ var scrollCommands = () => {
   ];
 };
 
+// src/view/actions/keyboard-shortcuts/helpers/commands/commands/helpers/delete-node.ts
+var deleteNode = (view, nodeId, includeSelection = false) => {
+  const documentStore = view.documentStore;
+  const viewState = view.viewStore.getValue();
+  if (viewState.document.pendingConfirmation.deleteNode.has(nodeId)) {
+    const selectedNodes = includeSelection ? viewState.document.selectedNodes : void 0;
+    documentStore.dispatch({
+      type: "document/delete-node",
+      payload: {
+        activeNodeId: nodeId,
+        selectedNodes
+      }
+    });
+    view.viewStore.dispatch({
+      type: "view/delete-node/reset-confirmation"
+    });
+  } else {
+    view.viewStore.dispatch({
+      type: "view/delete-node/confirm",
+      payload: {
+        id: nodeId,
+        includeSelection
+      }
+    });
+  }
+};
+var deleteNodeImmediately = (view, nodeId, includeSelection = false) => {
+  saveNodeContent(view);
+  const viewState = view.viewStore.getValue();
+  const selectedNodes = includeSelection && viewState.document.selectedNodes.size > 0 ? new Set(viewState.document.selectedNodes) : void 0;
+  view.viewStore.dispatch({ type: "view/delete-node/reset-confirmation" });
+  view.documentStore.dispatch({
+    type: "document/delete-node",
+    payload: {
+      activeNodeId: nodeId,
+      selectedNodes
+    }
+  });
+};
+
 // src/view/modals/split-node-modal/split-node-modal.ts
 var import_obsidian24 = require("obsidian");
 
@@ -27126,7 +26443,7 @@ var getModalState = () => {
 function add_css35(target) {
   append_styles(target, "svelte-20u69o", ".preview.svelte-20u69o{flex-grow:1;max-height:500px;overflow:auto}");
 }
-function create_if_block23(ctx) {
+function create_if_block22(ctx) {
   let p;
   return {
     c() {
@@ -27144,12 +26461,12 @@ function create_if_block23(ctx) {
     }
   };
 }
-function create_fragment98(ctx) {
+function create_fragment94(ctx) {
   let div0;
   let t;
   let div1;
   let if_block = !/*$mode*/
-  ctx[0] && create_if_block23(ctx);
+  ctx[0] && create_if_block22(ctx);
   return {
     c() {
       div0 = element("div");
@@ -27173,7 +26490,7 @@ function create_fragment98(ctx) {
       ctx2[0]) {
         if (if_block) {
         } else {
-          if_block = create_if_block23(ctx2);
+          if_block = create_if_block22(ctx2);
           if_block.c();
           if_block.m(div0, null);
         }
@@ -27200,7 +26517,7 @@ function create_fragment98(ctx) {
     }
   };
 }
-function instance96($$self, $$props, $$invalidate) {
+function instance92($$self, $$props, $$invalidate) {
   let $mode;
   let $content;
   const state2 = getModalState();
@@ -27213,7 +26530,7 @@ function instance96($$self, $$props, $$invalidate) {
 var Content_preview = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance96, create_fragment98, safe_not_equal, {}, add_css35);
+    init(this, options, instance92, create_fragment94, safe_not_equal, {}, add_css35);
   }
 };
 var content_preview_default = Content_preview;
@@ -27308,7 +26625,7 @@ function create_each_block14(ctx) {
     }
   };
 }
-function create_fragment99(ctx) {
+function create_fragment95(ctx) {
   let div2;
   let div0;
   let t0;
@@ -27424,7 +26741,7 @@ function create_fragment99(ctx) {
     }
   };
 }
-function instance97($$self, $$props, $$invalidate) {
+function instance93($$self, $$props, $$invalidate) {
   let $mode;
   const state2 = getModalState();
   const props = getModalProps();
@@ -27453,7 +26770,7 @@ function instance97($$self, $$props, $$invalidate) {
 var Modal_buttons = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance97, create_fragment99, safe_not_equal, {}, add_css36);
+    init(this, options, instance93, create_fragment95, safe_not_equal, {}, add_css36);
   }
 };
 var modal_buttons_default = Modal_buttons;
@@ -27462,7 +26779,7 @@ var modal_buttons_default = Modal_buttons;
 function add_css37(target) {
   append_styles(target, "svelte-1axt1o3", ".split-content-modal.svelte-1axt1o3{display:flex;flex-direction:column}");
 }
-function create_fragment100(ctx) {
+function create_fragment96(ctx) {
   let div;
   let content;
   let t;
@@ -27507,7 +26824,7 @@ function create_fragment100(ctx) {
     }
   };
 }
-function instance98($$self, $$props, $$invalidate) {
+function instance94($$self, $$props, $$invalidate) {
   let { state: state2 } = $$props;
   let { props } = $$props;
   setContext("modal-state", state2);
@@ -27523,7 +26840,7 @@ function instance98($$self, $$props, $$invalidate) {
 var Modal_content = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance98, create_fragment100, safe_not_equal, { state: 0, props: 1 }, add_css37);
+    init(this, options, instance94, create_fragment96, safe_not_equal, { state: 0, props: 1 }, add_css37);
   }
 };
 var modal_content_default = Modal_content;
@@ -28902,7 +28219,7 @@ function create_each_block15(key_1, ctx) {
     }
   };
 }
-function create_fragment101(ctx) {
+function create_fragment97(ctx) {
   let div1;
   let front;
   let t0;
@@ -29010,7 +28327,7 @@ function create_fragment101(ctx) {
     }
   };
 }
-function instance99($$self, $$props, $$invalidate) {
+function instance95($$self, $$props, $$invalidate) {
   let $outlineMode;
   let $store;
   const view = getView();
@@ -29032,7 +28349,7 @@ function instance99($$self, $$props, $$invalidate) {
 var Hotkeys = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance99, create_fragment101, safe_not_equal, {}, add_css38);
+    init(this, options, instance95, create_fragment97, safe_not_equal, {}, add_css38);
   }
 };
 var hotkeys_default = Hotkeys;
@@ -29253,7 +28570,7 @@ function create_each_block16(ctx) {
     }
   };
 }
-function create_fragment102(ctx) {
+function create_fragment98(ctx) {
   let div1;
   let div0;
   let div0_style_value;
@@ -29330,7 +28647,7 @@ function create_fragment102(ctx) {
     }
   };
 }
-function instance100($$self, $$props, $$invalidate) {
+function instance96($$self, $$props, $$invalidate) {
   let $activeCardRange;
   let $searchResultsRanges;
   const view = getView();
@@ -29375,7 +28692,7 @@ function instance100($$self, $$props, $$invalidate) {
 var Indicators = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance100, create_fragment102, safe_not_equal, {}, add_css39);
+    init(this, options, instance96, create_fragment98, safe_not_equal, {}, add_css39);
   }
 };
 var indicators_default = Indicators;
@@ -29958,7 +29275,7 @@ var MinimapScrollOffsetStore = (view) => derived2(view.getMinimapStore(), (state
 function add_css40(target) {
   append_styles(target, "svelte-lp1si7", ":root{--scroll-indicator-color:rgba(255, 255, 255, 0.2)}.minimap-container.svelte-lp1si7{position:relative;height:100%;width:184px;padding:4px;background:var(--background-primary);overflow:hidden;flex:0 0 auto}canvas.svelte-lp1si7{width:176px;margin-right:4px}.canvas-container.svelte-lp1si7{transition:transform 0.1s ease-out;width:176px}.scroll-indicator.svelte-lp1si7{position:absolute;right:0;top:0;width:4px;background:var(--color-base-50);border-radius:2px;transition:transform 0.1s ease-out}");
 }
-function create_fragment103(ctx) {
+function create_fragment99(ctx) {
   let div2;
   let div0;
   let indicators;
@@ -30059,7 +29376,7 @@ function create_fragment103(ctx) {
     }
   };
 }
-function instance101($$self, $$props, $$invalidate) {
+function instance97($$self, $$props, $$invalidate) {
   let $containerOffset;
   let $thumbHeight;
   let $thumbPosition;
@@ -30102,7 +29419,7 @@ function instance101($$self, $$props, $$invalidate) {
 var Minimap = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance101, create_fragment103, safe_not_equal, {}, add_css40);
+    init(this, options, instance97, create_fragment99, safe_not_equal, {}, add_css40);
   }
 };
 var minimap_default = Minimap;
@@ -30111,7 +29428,7 @@ var minimap_default = Minimap;
 function add_css41(target) {
   append_styles(target, "svelte-wtyjlq", ".lineage-right-sidebar.svelte-wtyjlq{--node-width:calc(var(--sidebar-width) - 40px);flex:0 0 auto;width:var(--animated-sidebar-width);position:relative;overflow:hidden;transition:width 0.3s ease}");
 }
-function create_if_block24(ctx) {
+function create_if_block23(ctx) {
   let minimap;
   let current;
   minimap = new minimap_default({});
@@ -30138,14 +29455,14 @@ function create_if_block24(ctx) {
     }
   };
 }
-function create_fragment104(ctx) {
+function create_fragment100(ctx) {
   let div;
   let div_class_value;
   let div_style_value;
   let current;
   let if_block = (
     /*showMinimap*/
-    ctx[2] && create_if_block24(ctx)
+    ctx[2] && create_if_block23(ctx)
   );
   return {
     c() {
@@ -30174,7 +29491,7 @@ function create_fragment104(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block24(ctx2);
+          if_block = create_if_block23(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(div, null);
@@ -30213,7 +29530,7 @@ function create_fragment104(ctx) {
   };
 }
 var MIN_WIDTH = 184;
-function instance102($$self, $$props, $$invalidate) {
+function instance98($$self, $$props, $$invalidate) {
   let $showSidebarStore;
   let animatedSidebarWidth = 0;
   let sidebarWidth = MIN_WIDTH;
@@ -30275,7 +29592,7 @@ function instance102($$self, $$props, $$invalidate) {
 var Right_sidebar = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance102, create_fragment104, safe_not_equal, {}, add_css41);
+    init(this, options, instance98, create_fragment100, safe_not_equal, {}, add_css41);
   }
 };
 var right_sidebar_default = Right_sidebar;
@@ -30382,7 +29699,7 @@ var clickAndDrag = (element2, view) => {
 function add_css42(target) {
   append_styles(target, "svelte-1scmxe1", ".lineage-view .clickable-icon.svelte-1scmxe1{cursor:pointer}.theme-dark{& .lineage-view .sidebar-tabs-header .clickable-icon {\n            color: var(--color-base-60);\n        };& .lineage-view .sidebar-tabs-header .clickable-icon:active {\n            color: var(--icon-color-active);\n        }}.theme-light{& .lineage-view .sidebar-tabs-header .clickable-icon {\n            color: var(--color-base-10);\n        };& .lineage-view .sidebar-tabs-header .clickable-icon:active {\n            color: var(--color-base-10);\n        }}.clickable-icon--active.svelte-1scmxe1{color:var(--icon-color-active);background-color:rgba(0, 0, 0, 0.3);background-blend-mode:multiply}");
 }
-function create_fragment105(ctx) {
+function create_fragment101(ctx) {
   let button;
   let button_class_value;
   let current;
@@ -30492,7 +29809,7 @@ function create_fragment105(ctx) {
     }
   };
 }
-function instance103($$self, $$props, $$invalidate) {
+function instance99($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   let { onClick } = $$props;
   let { label } = $$props;
@@ -30512,7 +29829,7 @@ function instance103($$self, $$props, $$invalidate) {
 var Clickable_icon = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance103, create_fragment105, safe_not_equal, { onClick: 0, label: 1, isActive: 2 }, add_css42);
+    init(this, options, instance99, create_fragment101, safe_not_equal, { onClick: 0, label: 1, isActive: 2 }, add_css42);
   }
 };
 var clickable_icon_default = Clickable_icon;
@@ -30549,7 +29866,7 @@ function create_default_slot_15(ctx) {
     }
   };
 }
-function create_default_slot65(ctx) {
+function create_default_slot61(ctx) {
   let clock;
   let current;
   clock = new clock_default({ props: { class: "svg-icon" } });
@@ -30577,7 +29894,7 @@ function create_default_slot65(ctx) {
     }
   };
 }
-function create_fragment106(ctx) {
+function create_fragment102(ctx) {
   let div1;
   let div0;
   let clickableicon0;
@@ -30610,7 +29927,7 @@ function create_fragment106(ctx) {
         /*func_1*/
         ctx[4]
       ),
-      $$slots: { default: [create_default_slot65] },
+      $$slots: { default: [create_default_slot61] },
       $$scope: { ctx }
     }
   });
@@ -30675,7 +29992,7 @@ function create_fragment106(ctx) {
     }
   };
 }
-function instance104($$self, $$props, $$invalidate) {
+function instance100($$self, $$props, $$invalidate) {
   let $activeTab;
   const view = getView();
   const activeTab = LeftSidebarActiveTabStore(view);
@@ -30693,7 +30010,7 @@ function instance104($$self, $$props, $$invalidate) {
 var Tab_header = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance104, create_fragment106, safe_not_equal, {}, add_css43);
+    init(this, options, instance100, create_fragment102, safe_not_equal, {}, add_css43);
   }
 };
 var tab_header_default = Tab_header;
@@ -30702,7 +30019,7 @@ var tab_header_default = Tab_header;
 var ActivePinnedCardStore = (view) => derived2(view.viewStore, (state2) => state2.pinnedNodes.activeNode);
 
 // src/view/components/container/left-sidebar/components/no-items/no-items.svelte
-function create_fragment107(ctx) {
+function create_fragment103(ctx) {
   let div;
   let t_value = (
     /*variant*/
@@ -30734,7 +30051,7 @@ function create_fragment107(ctx) {
     }
   };
 }
-function instance105($$self, $$props, $$invalidate) {
+function instance101($$self, $$props, $$invalidate) {
   let { variant } = $$props;
   $$self.$$set = ($$props2) => {
     if ("variant" in $$props2)
@@ -30745,7 +30062,7 @@ function instance105($$self, $$props, $$invalidate) {
 var No_items = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance105, create_fragment107, safe_not_equal, { variant: 0 });
+    init(this, options, instance101, create_fragment103, safe_not_equal, { variant: 0 });
   }
 };
 var no_items_default = No_items;
@@ -30808,7 +30125,7 @@ function get_each_context17(ctx, list, i) {
   child_ctx[13] = list[i];
   return child_ctx;
 }
-function create_else_block11(ctx) {
+function create_else_block10(ctx) {
   let noitems;
   let current;
   noitems = new no_items_default({ props: { variant: "pinned" } });
@@ -30836,7 +30153,7 @@ function create_else_block11(ctx) {
     }
   };
 }
-function create_if_block25(ctx) {
+function create_if_block24(ctx) {
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
   let each_1_anchor;
@@ -31048,7 +30365,7 @@ function create_each_block17(key_1, ctx) {
     }
   };
 }
-function create_fragment108(ctx) {
+function create_fragment104(ctx) {
   let div;
   let current_block_type_index;
   let if_block;
@@ -31056,7 +30373,7 @@ function create_fragment108(ctx) {
   let current;
   let mounted;
   let dispose;
-  const if_block_creators = [create_if_block25, create_else_block11];
+  const if_block_creators = [create_if_block24, create_else_block10];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -31125,7 +30442,7 @@ function create_fragment108(ctx) {
     }
   };
 }
-function instance106($$self, $$props, $$invalidate) {
+function instance102($$self, $$props, $$invalidate) {
   let $pinnedNodesArray;
   let $activePinnedCard;
   let $editingStateStore;
@@ -31163,7 +30480,7 @@ function instance106($$self, $$props, $$invalidate) {
 var Pinned_cards_sidebar = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance106, create_fragment108, safe_not_equal, {}, add_css44);
+    init(this, options, instance102, create_fragment104, safe_not_equal, {}, add_css44);
   }
 };
 var pinned_cards_sidebar_default = Pinned_cards_sidebar;
@@ -31194,7 +30511,7 @@ function get_each_context18(ctx, list, i) {
   child_ctx[15] = list[i];
   return child_ctx;
 }
-function create_else_block12(ctx) {
+function create_else_block11(ctx) {
   let noitems;
   let current;
   noitems = new no_items_default({ props: { variant: "recent" } });
@@ -31222,7 +30539,7 @@ function create_else_block12(ctx) {
     }
   };
 }
-function create_if_block26(ctx) {
+function create_if_block25(ctx) {
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
   let each_1_anchor;
@@ -31434,12 +30751,12 @@ function create_each_block18(key_1, ctx) {
     }
   };
 }
-function create_fragment109(ctx) {
+function create_fragment105(ctx) {
   let div;
   let current_block_type_index;
   let if_block;
   let current;
-  const if_block_creators = [create_if_block26, create_else_block12];
+  const if_block_creators = [create_if_block25, create_else_block11];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -31505,7 +30822,7 @@ function create_fragment109(ctx) {
   };
 }
 var RECENT_NODES_LIMIT = 30;
-function instance107($$self, $$props, $$invalidate) {
+function instance103($$self, $$props, $$invalidate) {
   let $activeRecentCard;
   let $editingStateStore;
   let $pendingConfirmation;
@@ -31575,7 +30892,7 @@ function instance107($$self, $$props, $$invalidate) {
 var Recent_cards = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance107, create_fragment109, safe_not_equal, {}, add_css45);
+    init(this, options, instance103, create_fragment105, safe_not_equal, {}, add_css45);
   }
 };
 var recent_cards_default = Recent_cards;
@@ -31611,7 +30928,7 @@ function create_if_block_18(ctx) {
     }
   };
 }
-function create_if_block27(ctx) {
+function create_if_block26(ctx) {
   let pinnedcards;
   let current;
   pinnedcards = new pinned_cards_sidebar_default({});
@@ -31638,7 +30955,7 @@ function create_if_block27(ctx) {
     }
   };
 }
-function create_fragment110(ctx) {
+function create_fragment106(ctx) {
   let div1;
   let tabheader;
   let t0;
@@ -31652,7 +30969,7 @@ function create_fragment110(ctx) {
   let mounted;
   let dispose;
   tabheader = new tab_header_default({});
-  const if_block_creators = [create_if_block27, create_if_block_18];
+  const if_block_creators = [create_if_block26, create_if_block_18];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -31770,7 +31087,7 @@ function create_fragment110(ctx) {
   };
 }
 var MIN_WIDTH2 = 250;
-function instance108($$self, $$props, $$invalidate) {
+function instance104($$self, $$props, $$invalidate) {
   let $limitPreviewHeight;
   let $activeTab;
   let animatedSidebarWidth = 0;
@@ -31837,7 +31154,7 @@ function instance108($$self, $$props, $$invalidate) {
 var Left_sidebar = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance108, create_fragment110, safe_not_equal, {}, add_css46);
+    init(this, options, instance104, create_fragment106, safe_not_equal, {}, add_css46);
   }
 };
 var left_sidebar_default = Left_sidebar;
@@ -32066,6 +31383,16 @@ var createMultipleNodesContextMenu = (view) => {
           action: () => exportSelection(view, false)
         }
       ]
+    },
+    { type: "separator" },
+    {
+      title: lang.cm_delete_selected_nodes,
+      icon: "trash-2",
+      action: () => deleteNodeImmediately(
+        view,
+        view.viewStore.getValue().document.activeNode,
+        true
+      )
     }
   ];
   return menuItems;
@@ -32424,6 +31751,12 @@ var createSingleNodeContextMenuItems = (view, { hasChildren, isPinned, activeNod
           action: () => exportSelection(view, false)
         }
       ]
+    },
+    { type: "separator" },
+    {
+      title: lang.cm_delete_node,
+      icon: "trash-2",
+      action: () => deleteNodeImmediately(view, activeNode)
     }
   ];
   return menuItems;
@@ -32834,7 +32167,7 @@ var showContextMenu = (element2, view) => {
 function add_css47(target) {
   append_styles(target, "svelte-gs5nl7", ".hide.svelte-gs5nl7{display:none}#dnd-edge-top.svelte-gs5nl7,#dnd-edge-bottom.svelte-gs5nl7{height:40px;position:absolute;left:0;right:0;z-index:100;background-color:var(--color-base-20);opacity:0.1}#dnd-edge-top.svelte-gs5nl7{top:0}#dnd-edge-bottom.svelte-gs5nl7{bottom:0}#dnd-edge-left.svelte-gs5nl7,#dnd-edge-right.svelte-gs5nl7{width:40px;position:absolute;top:40px;bottom:40px;z-index:100;background-color:var(--color-base-20);opacity:0.1}#dnd-edge-left.svelte-gs5nl7{left:0}#dnd-edge-right.svelte-gs5nl7{right:0}");
 }
-function create_fragment111(ctx) {
+function create_fragment107(ctx) {
   let div0;
   let div0_class_value;
   let t0;
@@ -32930,7 +32263,7 @@ function create_fragment111(ctx) {
     }
   };
 }
-function instance109($$self, $$props, $$invalidate) {
+function instance105($$self, $$props, $$invalidate) {
   let $dnd;
   const view = getView();
   const dnd = dndStore(view);
@@ -32940,7 +32273,7 @@ function instance109($$self, $$props, $$invalidate) {
 var Dnd_edges = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance109, create_fragment111, safe_not_equal, {}, add_css47);
+    init(this, options, instance105, create_fragment107, safe_not_equal, {}, add_css47);
   }
 };
 var dnd_edges_default = Dnd_edges;
@@ -32962,7 +32295,7 @@ var ActiveStyleRulesTab = (view) => derived2(view.plugin.settings, (state2) => {
 function add_css48(target) {
   append_styles(target, "svelte-1pay5a3", ".rule-info.svelte-1pay5a3{width:fit-content;padding-top:4px;padding-bottom:4px;padding-right:8px;border-right:1px solid var(--text-faint);display:flex;align-items:center;justify-content:center}");
 }
-function create_fragment112(ctx) {
+function create_fragment108(ctx) {
   let div;
   let navigationbuttons;
   let current;
@@ -33009,7 +32342,7 @@ function create_fragment112(ctx) {
     }
   };
 }
-function instance110($$self, $$props, $$invalidate) {
+function instance106($$self, $$props, $$invalidate) {
   let { rule } = $$props;
   let { results } = $$props;
   $$self.$$set = ($$props2) => {
@@ -33023,7 +32356,7 @@ function instance110($$self, $$props, $$invalidate) {
 var Rule_info = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance110, create_fragment112, safe_not_equal, { rule: 1, results: 0 }, add_css48);
+    init(this, options, instance106, create_fragment108, safe_not_equal, { rule: 1, results: 0 }, add_css48);
   }
 };
 var rule_info_default = Rule_info;
@@ -33246,7 +32579,7 @@ function create_each_block_2(ctx) {
     }
   };
 }
-function create_else_block13(ctx) {
+function create_else_block12(ctx) {
   let each_1_anchor;
   let each_value_1 = ensure_array_like(numericOperators);
   let each_blocks = [];
@@ -33433,7 +32766,7 @@ function create_if_block_19(ctx) {
     }
   };
 }
-function create_if_block28(ctx) {
+function create_if_block27(ctx) {
   let input;
   let input_value_value;
   let input_placeholder_value;
@@ -33484,7 +32817,7 @@ function create_if_block28(ctx) {
     }
   };
 }
-function create_fragment113(ctx) {
+function create_fragment109(ctx) {
   let div2;
   let div0;
   let select0;
@@ -33520,14 +32853,14 @@ function create_fragment113(ctx) {
       ctx2[1]
     )
       return create_if_block_26;
-    return create_else_block13;
+    return create_else_block12;
   }
   let current_block_type = select_block_type(ctx, -1);
   let if_block0 = current_block_type(ctx);
   let if_block1 = show_if && create_if_block_19(ctx);
   let if_block2 = (
     /*operatorIsBetween*/
-    ctx[2] && create_if_block28(ctx)
+    ctx[2] && create_if_block27(ctx)
   );
   return {
     c() {
@@ -33685,7 +33018,7 @@ function create_fragment113(ctx) {
         if (if_block2) {
           if_block2.p(ctx2, dirty);
         } else {
-          if_block2 = create_if_block28(ctx2);
+          if_block2 = create_if_block27(ctx2);
           if_block2.c();
           if_block2.m(div1, null);
         }
@@ -33712,7 +33045,7 @@ function create_fragment113(ctx) {
     }
   };
 }
-function instance111($$self, $$props, $$invalidate) {
+function instance107($$self, $$props, $$invalidate) {
   let operatorIsBetween;
   let isStringCondition;
   let { rule } = $$props;
@@ -33739,7 +33072,7 @@ function instance111($$self, $$props, $$invalidate) {
 var Rule_editor = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance111, create_fragment113, safe_not_equal, { rule: 0 }, add_css49);
+    init(this, options, instance107, create_fragment109, safe_not_equal, { rule: 0 }, add_css49);
   }
 };
 var rule_editor_default = Rule_editor;
@@ -33803,7 +33136,7 @@ function create_each_block20(ctx) {
     }
   };
 }
-function create_fragment114(ctx) {
+function create_fragment110(ctx) {
   let div1;
   let input;
   let input_value_value;
@@ -33896,7 +33229,7 @@ function create_fragment114(ctx) {
     }
   };
 }
-function instance112($$self, $$props, $$invalidate) {
+function instance108($$self, $$props, $$invalidate) {
   let { rule } = $$props;
   const view = getView();
   const h = ruleStyleEditorEventHandlers(view, rule.id);
@@ -33909,7 +33242,7 @@ function instance112($$self, $$props, $$invalidate) {
 var Rule_style_editor = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance112, create_fragment114, safe_not_equal, { rule: 0 }, add_css50);
+    init(this, options, instance108, create_fragment110, safe_not_equal, { rule: 0 }, add_css50);
   }
 };
 var rule_style_editor_default = Rule_style_editor;
@@ -33997,7 +33330,7 @@ var import_obsidian32 = require("obsidian");
 function add_css51(target) {
   append_styles(target, "svelte-1gydyks", ".rule-actions.svelte-1gydyks{display:flex;align-items:center;padding-top:4px;padding-bottom:4px;padding-left:8px;border-left:1px solid var(--text-faint);justify-content:center}");
 }
-function create_fragment115(ctx) {
+function create_fragment111(ctx) {
   let div1;
   let input;
   let input_checked_value;
@@ -34075,7 +33408,7 @@ function create_fragment115(ctx) {
     }
   };
 }
-function instance113($$self, $$props, $$invalidate) {
+function instance109($$self, $$props, $$invalidate) {
   let { rule } = $$props;
   const view = getView();
   const toggleRule = (e) => {
@@ -34159,7 +33492,7 @@ function instance113($$self, $$props, $$invalidate) {
 var Rule_actions = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance113, create_fragment115, safe_not_equal, { rule: 0 }, add_css51);
+    init(this, options, instance109, create_fragment111, safe_not_equal, { rule: 0 }, add_css51);
   }
 };
 var rule_actions_default = Rule_actions;
@@ -34168,7 +33501,7 @@ var rule_actions_default = Rule_actions;
 function add_css52(target) {
   append_styles(target, "svelte-13uscz", ".rule-container.svelte-13uscz{margin-top:10px;display:flex;border-radius:4px;overflow:hidden;background-color:var(--color-base-20);padding:12px;gap:8px;flex-wrap:wrap}.drag-handle.svelte-13uscz{cursor:grab;color:var(--text-muted);padding:4px;display:flex;align-items:center}.drag-handle.svelte-13uscz:hover{color:var(--text-normal)}.rule-container.svelte-13uscz:nth-child(-n + 1){margin-top:0}");
 }
-function create_fragment116(ctx) {
+function create_fragment112(ctx) {
   let div1;
   let div0;
   let gripvertical;
@@ -34353,7 +33686,7 @@ function create_fragment116(ctx) {
     }
   };
 }
-function instance114($$self, $$props, $$invalidate) {
+function instance110($$self, $$props, $$invalidate) {
   let { setDraggedRule } = $$props;
   let { setDropTarget } = $$props;
   let { resetDragState } = $$props;
@@ -34380,8 +33713,8 @@ var Style_rule = class extends SvelteComponent {
     init(
       this,
       options,
-      instance114,
-      create_fragment116,
+      instance110,
+      create_fragment112,
       safe_not_equal,
       {
         setDraggedRule: 0,
@@ -34434,7 +33767,7 @@ function create_if_block_110(ctx) {
     }
   };
 }
-function create_if_block29(ctx) {
+function create_if_block28(ctx) {
   let div;
   let mounted;
   let dispose;
@@ -34468,7 +33801,7 @@ function create_if_block29(ctx) {
     }
   };
 }
-function create_fragment117(ctx) {
+function create_fragment113(ctx) {
   let t0;
   let t1;
   let if_block1_anchor;
@@ -34490,7 +33823,7 @@ function create_fragment117(ctx) {
   );
   let if_block1 = (
     /*dropPosition*/
-    ctx[0] === "after" && create_if_block29(ctx)
+    ctx[0] === "after" && create_if_block28(ctx)
   );
   return {
     c() {
@@ -34563,7 +33896,7 @@ function create_fragment117(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block29(ctx2);
+          if_block1 = create_if_block28(ctx2);
           if_block1.c();
           if_block1.m(if_block1_anchor.parentNode, if_block1_anchor);
         }
@@ -34599,7 +33932,7 @@ function create_fragment117(ctx) {
 }
 var dragover_handler = (e) => e.preventDefault();
 var dragover_handler_1 = (e) => e.preventDefault();
-function instance115($$self, $$props, $$invalidate) {
+function instance111($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   var _a;
   let { rule } = $$props;
@@ -34654,8 +33987,8 @@ var Drop_target = class extends SvelteComponent {
     init(
       this,
       options,
-      instance115,
-      create_fragment117,
+      instance111,
+      create_fragment113,
       safe_not_equal,
       {
         rule: 2,
@@ -34673,7 +34006,7 @@ var drop_target_default = Drop_target;
 function add_css54(target) {
   append_styles(target, "svelte-1tkjjmq", ".pane-empty.svelte-1tkjjmq{height:100%;flex:1;display:flex;align-items:center;justify-content:center}");
 }
-function create_fragment118(ctx) {
+function create_fragment114(ctx) {
   let div2;
   let div0;
   let stylerulecontainer;
@@ -34742,7 +34075,7 @@ function create_fragment118(ctx) {
     }
   };
 }
-function instance116($$self) {
+function instance112($$self) {
   const rule = {
     style: { color: "", styleVariant: "left-border" },
     enabled: false,
@@ -34765,7 +34098,7 @@ function instance116($$self) {
 var Empty_list = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance116, create_fragment118, safe_not_equal, {}, add_css54);
+    init(this, options, instance112, create_fragment114, safe_not_equal, {}, add_css54);
   }
 };
 var empty_list_default = Empty_list;
@@ -34779,7 +34112,7 @@ function get_each_context21(ctx, list, i) {
   child_ctx[9] = list[i];
   return child_ctx;
 }
-function create_else_block14(ctx) {
+function create_else_block13(ctx) {
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
   let each_1_anchor;
@@ -34849,7 +34182,7 @@ function create_else_block14(ctx) {
     }
   };
 }
-function create_if_block30(ctx) {
+function create_if_block29(ctx) {
   let emptylist;
   let current;
   emptylist = new empty_list_default({});
@@ -34966,7 +34299,7 @@ function create_if_block_111(ctx) {
         /*$dragState*/
         ctx[1].draggedRule
       ),
-      $$slots: { default: [create_default_slot66] },
+      $$slots: { default: [create_default_slot62] },
       $$scope: { ctx }
     }
   });
@@ -35013,7 +34346,7 @@ function create_if_block_111(ctx) {
     }
   };
 }
-function create_default_slot66(ctx) {
+function create_default_slot62(ctx) {
   let stylerulecontainer;
   let t;
   let current;
@@ -35183,7 +34516,7 @@ function create_each_block21(key_1, ctx) {
     }
   };
 }
-function create_fragment119(ctx) {
+function create_fragment115(ctx) {
   let div;
   let current_block_type_index;
   let if_block;
@@ -35191,7 +34524,7 @@ function create_fragment119(ctx) {
   let current;
   let mounted;
   let dispose;
-  const if_block_creators = [create_if_block30, create_else_block14];
+  const if_block_creators = [create_if_block29, create_else_block13];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -35271,7 +34604,7 @@ function create_fragment119(ctx) {
     }
   };
 }
-function instance117($$self, $$props, $$invalidate) {
+function instance113($$self, $$props, $$invalidate) {
   let $dragState;
   let $allMatches;
   let { rules } = $$props;
@@ -35319,7 +34652,7 @@ function instance117($$self, $$props, $$invalidate) {
 var Style_rules_list = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance117, create_fragment119, safe_not_equal, { rules: 0 }, add_css55);
+    init(this, options, instance113, create_fragment115, safe_not_equal, { rules: 0 }, add_css55);
   }
 };
 var style_rules_list_default = Style_rules_list;
@@ -35328,7 +34661,7 @@ var style_rules_list_default = Style_rules_list;
 function add_css56(target) {
   append_styles(target, "svelte-77s61g", ".modal-footer.svelte-77s61g{width:100%;padding-bottom:10px;display:flex;justify-content:end}.add-rule.svelte-77s61g{border:none;border-radius:4px;cursor:pointer;align-self:end;margin-right:10px;padding:8px}");
 }
-function create_fragment120(ctx) {
+function create_fragment116(ctx) {
   let div;
   let button;
   let mounted;
@@ -35366,7 +34699,7 @@ function create_fragment120(ctx) {
     }
   };
 }
-function instance118($$self) {
+function instance114($$self) {
   const view = getView();
   const addRule = () => {
     var _a;
@@ -35381,7 +34714,7 @@ function instance118($$self) {
 var Style_rules_footer = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance118, create_fragment120, safe_not_equal, {}, add_css56);
+    init(this, options, instance114, create_fragment116, safe_not_equal, {}, add_css56);
   }
 };
 var style_rules_footer_default = Style_rules_footer;
@@ -35390,7 +34723,7 @@ var style_rules_footer_default = Style_rules_footer;
 function add_css57(target) {
   append_styles(target, "svelte-1l68k51", ".drag-handle.svelte-1l68k51.svelte-1l68k51{position:absolute;left:0;top:0;bottom:0;width:8px;cursor:grab;background-color:transparent;z-index:1}.lineage-modal.svelte-1l68k51:hover .drag-handle.svelte-1l68k51{background-size:2px 4px;background-image:linear-gradient(\n            0deg,\n            hsla(0, 0%, 60%, 0.35) 20%,\n            transparent 40%\n        )}.drag-handle.svelte-1l68k51.svelte-1l68k51:active{cursor:grabbing}");
 }
-function create_fragment121(ctx) {
+function create_fragment117(ctx) {
   let div1;
   let div0;
   let t;
@@ -35485,7 +34818,7 @@ function create_fragment121(ctx) {
     }
   };
 }
-function instance119($$self, $$props, $$invalidate) {
+function instance115($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   let modal;
   let startX;
@@ -35541,7 +34874,7 @@ function instance119($$self, $$props, $$invalidate) {
 var Draggable_modal = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance119, create_fragment121, safe_not_equal, {}, add_css57);
+    init(this, options, instance115, create_fragment117, safe_not_equal, {}, add_css57);
   }
 };
 var draggable_modal_default = Draggable_modal;
@@ -35550,7 +34883,7 @@ var draggable_modal_default = Draggable_modal;
 function add_css58(target) {
   append_styles(target, "svelte-y9i24n", ".lineage-view .clickable-icon.svelte-y9i24n{cursor:pointer}.clickable-icon--active.svelte-y9i24n{color:var(--icon-color-active);background-color:rgba(0, 0, 0, 0.3);background-blend-mode:multiply}");
 }
-function create_fragment122(ctx) {
+function create_fragment118(ctx) {
   let button;
   let button_class_value;
   let current;
@@ -35660,7 +34993,7 @@ function create_fragment122(ctx) {
     }
   };
 }
-function instance120($$self, $$props, $$invalidate) {
+function instance116($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   let { onClick } = $$props;
   let { label } = $$props;
@@ -35680,7 +35013,7 @@ function instance120($$self, $$props, $$invalidate) {
 var Clickable_icon2 = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance120, create_fragment122, safe_not_equal, { onClick: 0, label: 1, isActive: 2 }, add_css58);
+    init(this, options, instance116, create_fragment118, safe_not_equal, { onClick: 0, label: 1, isActive: 2 }, add_css58);
   }
 };
 var clickable_icon_default2 = Clickable_icon2;
@@ -35717,7 +35050,7 @@ function create_default_slot_16(ctx) {
     }
   };
 }
-function create_default_slot67(ctx) {
+function create_default_slot63(ctx) {
   let filetext;
   let current;
   filetext = new file_text_default({ props: { class: "svg-icon" } });
@@ -35745,7 +35078,7 @@ function create_default_slot67(ctx) {
     }
   };
 }
-function create_fragment123(ctx) {
+function create_fragment119(ctx) {
   let div1;
   let div0;
   let clickableicon0;
@@ -35778,7 +35111,7 @@ function create_fragment123(ctx) {
         /*func_1*/
         ctx[4]
       ),
-      $$slots: { default: [create_default_slot67] },
+      $$slots: { default: [create_default_slot63] },
       $$scope: { ctx }
     }
   });
@@ -35843,7 +35176,7 @@ function create_fragment123(ctx) {
     }
   };
 }
-function instance121($$self, $$props, $$invalidate) {
+function instance117($$self, $$props, $$invalidate) {
   let $activeTab;
   const view = getView();
   const activeTab = ActiveStyleRulesTab(view);
@@ -35861,7 +35194,7 @@ function instance121($$self, $$props, $$invalidate) {
 var Tab_header2 = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance121, create_fragment123, safe_not_equal, {}, add_css59);
+    init(this, options, instance117, create_fragment119, safe_not_equal, {}, add_css59);
   }
 };
 var tab_header_default2 = Tab_header2;
@@ -35870,7 +35203,7 @@ var tab_header_default2 = Tab_header2;
 function add_css60(target) {
   append_styles(target, "svelte-rft3in", ".modal-content.svelte-rft3in{max-width:100%;height:230px;overflow:auto}");
 }
-function create_else_block15(ctx) {
+function create_else_block14(ctx) {
   let styleruleslist;
   let current;
   styleruleslist = new style_rules_list_default({
@@ -35910,7 +35243,7 @@ function create_else_block15(ctx) {
     }
   };
 }
-function create_if_block31(ctx) {
+function create_if_block30(ctx) {
   let styleruleslist;
   let current;
   styleruleslist = new style_rules_list_default({
@@ -35950,7 +35283,7 @@ function create_if_block31(ctx) {
     }
   };
 }
-function create_default_slot68(ctx) {
+function create_default_slot64(ctx) {
   let tabheader;
   let t0;
   let div;
@@ -35960,7 +35293,7 @@ function create_default_slot68(ctx) {
   let stylerulesfooter;
   let current;
   tabheader = new tab_header_default2({});
-  const if_block_creators = [create_if_block31, create_else_block15];
+  const if_block_creators = [create_if_block30, create_else_block14];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -36040,12 +35373,12 @@ function create_default_slot68(ctx) {
     }
   };
 }
-function create_fragment124(ctx) {
+function create_fragment120(ctx) {
   let draggablemodal;
   let current;
   draggablemodal = new draggable_modal_default({
     props: {
-      $$slots: { default: [create_default_slot68] },
+      $$slots: { default: [create_default_slot64] },
       $$scope: { ctx }
     }
   });
@@ -36080,7 +35413,7 @@ function create_fragment124(ctx) {
     }
   };
 }
-function instance122($$self, $$props, $$invalidate) {
+function instance118($$self, $$props, $$invalidate) {
   let $activeTab;
   let $documentRules;
   let $globalRules;
@@ -36103,7 +35436,7 @@ function instance122($$self, $$props, $$invalidate) {
 var Style_rules = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance122, create_fragment124, safe_not_equal, {}, add_css60);
+    init(this, options, instance118, create_fragment120, safe_not_equal, {}, add_css60);
   }
 };
 var style_rules_default = Style_rules;
@@ -36112,7 +35445,7 @@ var style_rules_default = Style_rules;
 function add_css61(target) {
   append_styles(target, "svelte-1g9h6to", ".lineage-main.svelte-1g9h6to{--z-index-breadcrumbs:10;display:flex;height:100%;flex:1 1 auto;width:0;position:relative}.lineage-view.svelte-1g9h6to{background-color:var(--background-container);display:flex;height:100%;width:100%}");
 }
-function create_if_block_33(ctx) {
+function create_if_block_32(ctx) {
   let stylerules;
   let current;
   stylerules = new style_rules_default({});
@@ -36193,7 +35526,7 @@ function create_if_block_112(ctx) {
     }
   };
 }
-function create_if_block32(ctx) {
+function create_if_block31(ctx) {
   let filehistory;
   let current;
   filehistory = new file_histoy_default({});
@@ -36220,7 +35553,7 @@ function create_if_block32(ctx) {
     }
   };
 }
-function create_fragment125(ctx) {
+function create_fragment121(ctx) {
   let div1;
   let leftsidebar;
   let t0;
@@ -36255,7 +35588,7 @@ function create_fragment125(ctx) {
   breadcrumbs = new breadcrumbs_default({});
   verticaltoolbar = new vertical_toolbar_default({});
   zoombuttons = new zoom_buttons_default({});
-  const if_block_creators = [create_if_block32, create_if_block_112, create_if_block_28, create_if_block_33];
+  const if_block_creators = [create_if_block31, create_if_block_112, create_if_block_28, create_if_block_32];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -36460,7 +35793,7 @@ function create_fragment125(ctx) {
     }
   };
 }
-function instance123($$self, $$props, $$invalidate) {
+function instance119($$self, $$props, $$invalidate) {
   let $controls;
   let { plugin } = $$props;
   let { view } = $$props;
@@ -36479,7 +35812,7 @@ function instance123($$self, $$props, $$invalidate) {
 var Main = class extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance123, create_fragment125, safe_not_equal, { plugin: 3, view: 0 }, add_css61);
+    init(this, options, instance119, create_fragment121, safe_not_equal, { plugin: 3, view: 0 }, add_css61);
   }
 };
 var main_default = Main;
@@ -43082,6 +42415,13 @@ var persistCollapsedSections2 = (state2, action) => {
   }
 };
 
+// src/lineagex/settings/edit-mode.ts
+var getCardEditTrigger = (singleClickToEdit) => singleClickToEdit ? "single" : "double";
+var isSingleClickEditTrigger = (trigger) => trigger === "single";
+var applySingleClickToEdit = (settings, enabled) => {
+  settings.view.singleClickToEdit = enabled;
+};
+
 // src/stores/settings/settings-reducer.ts
 var updateState = (store, action) => {
   if (action.type === "settings/documents/delete-document-preferences") {
@@ -43220,7 +42560,9 @@ var updateState = (store, action) => {
   } else if (action.type === "settings/view/custom-theme/reset") {
     store.view.customTheme = { ...LINEAGE_CUSTOM_THEME_DEFAULTS };
   } else if (action.type === "settings/view/toggle-single-click-to-edit") {
-    store.view.singleClickToEdit = !store.view.singleClickToEdit;
+    applySingleClickToEdit(store, !store.view.singleClickToEdit);
+  } else if (action.type === "settings/view/set-single-click-to-edit") {
+    applySingleClickToEdit(store, action.payload.enabled);
   } else if (action.type === "settings/view/toggle-document-outline") {
     store.view.showDocumentOutline = !store.view.showDocumentOutline;
   } else if (action.type === "settings/view/set-node-indentation-width") {
@@ -44158,8 +43500,110 @@ var onWorkspaceEvent = (plugin) => {
   plugin.registerEvent(onResizeRef);
 };
 
+// src/lineagex/settings/settings-tab.ts
+var import_obsidian45 = require("obsidian");
+var LineageSettingsTab = class extends import_obsidian45.PluginSettingTab {
+  constructor(app, plugin) {
+    super(app, plugin);
+    this.plugin = plugin;
+  }
+  display() {
+    const { containerEl } = this;
+    const settingsStore = this.plugin.settings;
+    containerEl.empty();
+    containerEl.createEl("h2", { text: lang.settings_tab_title });
+    new import_obsidian45.Setting(containerEl).setName(lang.settings_section_editing).setHeading();
+    new import_obsidian45.Setting(containerEl).setName(lang.settings_general_edit_card_on).setDesc(lang.settings_general_edit_card_on_desc).addDropdown((dropdown) => {
+      dropdown.addOptions({
+        single: lang.settings_general_edit_card_single_click,
+        double: lang.settings_general_edit_card_double_click
+      }).setValue(
+        getCardEditTrigger(
+          settingsStore.getValue().view.singleClickToEdit
+        )
+      ).onChange((value) => {
+        settingsStore.dispatch({
+          type: "settings/view/set-single-click-to-edit",
+          payload: {
+            enabled: isSingleClickEditTrigger(
+              value
+            )
+          }
+        });
+      });
+    });
+    new import_obsidian45.Setting(containerEl).setName(lang.settings_general_maintain_edit_mode).setDesc(lang.settings_general_maintain_edit_mode_desc).addToggle((toggle) => {
+      toggle.setValue(
+        settingsStore.getValue().view.maintainEditMode
+      ).onChange((maintain) => {
+        settingsStore.dispatch({
+          type: "settings/view/set-maintain-edit-mode",
+          payload: { maintain }
+        });
+      });
+    });
+    new import_obsidian45.Setting(containerEl).setName(lang.settings_always_show_card_buttons).setDesc(lang.settings_always_show_card_buttons_desc).addToggle((toggle) => {
+      toggle.setValue(
+        settingsStore.getValue().view.alwaysShowCardButtons
+      ).onChange((show) => {
+        settingsStore.dispatch({
+          type: "settings/view/set-always-show-card-buttons",
+          payload: { show }
+        });
+      });
+    });
+    new import_obsidian45.Setting(containerEl).setName(lang.settings_section_documents).setHeading();
+    new import_obsidian45.Setting(containerEl).setName(lang.settings_general_default_format).addDropdown((dropdown) => {
+      dropdown.addOptions({
+        outline: lang.settings_format_outline,
+        "html-element": lang.settings_format_html_elements,
+        sections: lang.settings_format_html_comments
+      }).setValue(
+        settingsStore.getValue().general.defaultDocumentFormat
+      ).onChange((value) => {
+        settingsStore.dispatch({
+          type: "settings/general/set-default-document-format",
+          payload: {
+            format: value
+          }
+        });
+      });
+    });
+    new import_obsidian45.Setting(containerEl).setName(lang.settings_general_link_behavior).addDropdown((dropdown) => {
+      dropdown.addOptions({
+        tab: lang.settings_general_link_tab,
+        split: lang.settings_general_link_split
+      }).setValue(
+        settingsStore.getValue().general.linkPaneType
+      ).onChange((value) => {
+        settingsStore.dispatch({
+          type: "settings/general/set-link-pane-type",
+          payload: {
+            position: value
+          }
+        });
+      });
+    });
+    new import_obsidian45.Setting(containerEl).setName(lang.settings_section_view).setHeading();
+    new import_obsidian45.Setting(containerEl).setName(lang.settings_view_outline_mode).addToggle((toggle) => {
+      toggle.setValue(settingsStore.getValue().view.outlineMode).onChange(() => {
+        settingsStore.dispatch({
+          type: "settings/view/modes/toggle-outline-mode"
+        });
+      });
+    });
+    new import_obsidian45.Setting(containerEl).setName(lang.settings_view_focus_mode).addToggle((toggle) => {
+      toggle.setValue(settingsStore.getValue().view.focusMode).onChange(() => {
+        settingsStore.dispatch({
+          type: "settings/view/toggle-focus-mode"
+        });
+      });
+    });
+  }
+};
+
 // src/main.ts
-var Lineage = class extends import_obsidian45.Plugin {
+var Lineage = class extends import_obsidian46.Plugin {
   constructor() {
     super(...arguments);
     this.timeoutReferences = /* @__PURE__ */ new Set();
@@ -44173,6 +43617,7 @@ var Lineage = class extends import_obsidian45.Plugin {
       onPluginError
     );
     loadCustomIcons();
+    this.addSettingTab(new LineageSettingsTab(this.app, this));
     this.registerView(
       LINEAGE_VIEW_TYPE,
       (leaf) => new LineageView(leaf, this)
@@ -44219,7 +43664,7 @@ var Lineage = class extends import_obsidian45.Plugin {
   registerPatches() {
     this.register(around(this.app.workspace, { setActiveLeaf }));
     const setViewState = createSetViewState(this);
-    this.register(around(import_obsidian45.WorkspaceLeaf.prototype, { setViewState }));
+    this.register(around(import_obsidian46.WorkspaceLeaf.prototype, { setViewState }));
   }
   loadRibbonIcon() {
     this.addRibbonIcon(
@@ -44517,14 +43962,6 @@ lucide-svelte/dist/icons/pen.svelte:
    * See the LICENSE file in the root directory of this source tree.
    *)
 
-lucide-svelte/dist/icons/pencil.svelte:
-  (**
-   * @license lucide-svelte v0.344.0 - ISC
-   *
-   * This source code is licensed under the ISC license.
-   * See the LICENSE file in the root directory of this source tree.
-   *)
-
 lucide-svelte/dist/icons/pin.svelte:
   (**
    * @license lucide-svelte v0.344.0 - ISC
@@ -44558,14 +43995,6 @@ lucide-svelte/dist/icons/rotate-ccw.svelte:
    *)
 
 lucide-svelte/dist/icons/rotate-cw.svelte:
-  (**
-   * @license lucide-svelte v0.344.0 - ISC
-   *
-   * This source code is licensed under the ISC license.
-   * See the LICENSE file in the root directory of this source tree.
-   *)
-
-lucide-svelte/dist/icons/save.svelte:
   (**
    * @license lucide-svelte v0.344.0 - ISC
    *

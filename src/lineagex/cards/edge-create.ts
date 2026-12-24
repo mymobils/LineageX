@@ -1,6 +1,6 @@
 export type CardCreateEdge = 'right' | 'bottom';
 
-export const CARD_EDGE_CREATE_THRESHOLD = 16;
+export const CARD_EDGE_CREATE_THRESHOLD = 10;
 
 export const getCardCreateEdge = (
     rect: { right: number; bottom: number },

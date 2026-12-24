@@ -39,6 +39,7 @@ import {
     LINEAGE_CARD_PAGE_VIEW_TYPE,
     LineageCardPageView,
 } from 'src/lineagex/editor/card-page-view';
+import { LineageSettingsTab } from 'src/lineagex/settings/settings-tab';
 
 export type SettingsStore = Store<Settings, SettingsActions>;
 export type PluginStore = Store<PluginState, PluginStoreActions>;
@@ -58,6 +59,7 @@ export default class Lineage extends Plugin {
             onPluginError,
         );
         loadCustomIcons();
+        this.addSettingTab(new LineageSettingsTab(this.app, this));
         this.registerView(
             LINEAGE_VIEW_TYPE,
             (leaf) => new LineageView(leaf, this),

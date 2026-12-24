@@ -21,7 +21,7 @@
     } from 'src/view/actions/keyboard-shortcuts/helpers/commands/commands/helpers/save-node-content';
     import { PendingConfirmationStore } from 'src/stores/view/derived/pending-confirmation';
     import { NodeStylesStore } from 'src/stores/view/derived/style-rules';
-    import { onMount } from 'svelte';
+    import { onDestroy, onMount } from 'svelte';
     import { focusContainer } from 'src/stores/view/subscriptions/effects/focus-container';
     import { zoomLevelStore } from 'src/stores/view/derived/zoom-level-store';
     import { getAllChildren } from 'src/lib/tree-utils/get/get-all-children';
@@ -94,10 +94,28 @@
     };
 
     let containerRef: HTMLElement | null = null;
+    const saveOnOutsidePointerDown = (event: PointerEvent) => {
+        const target = event.target as Node | null;
+        if (!target || !containerRef || containerRef.contains(target)) return;
+        if (!view.viewStore.getValue().document.editing.activeNodeId) return;
+        saveNodeContent(view);
+    };
     onMount(() => {
         view.container = containerRef;
         view.alignBranch.align({ type: 'view/life-cycle/mount' });
         focusContainer(view);
+        document.addEventListener(
+            'pointerdown',
+            saveOnOutsidePointerDown,
+            true,
+        );
+    });
+    onDestroy(() => {
+        document.removeEventListener(
+            'pointerdown',
+            saveOnOutsidePointerDown,
+            true,
+        );
     });
 </script>
 

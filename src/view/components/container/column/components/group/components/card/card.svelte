@@ -51,16 +51,33 @@
 
     const view = getView();
     let createEdge: CardCreateEdge | null = null;
+    $: if (editing) createEdge = null;
+
     const isEdgeBlockedTarget = (target: EventTarget | null) => {
         if (!(target instanceof HTMLElement)) return false;
         return Boolean(
             target.closest(
-                'button, a, input, label, .lineage-floating-button, .tree-index, .collapse-button',
+                'button, a, input, textarea, select, label, .task-list-item-checkbox, .lineage-floating-button, .tree-index, .collapse-button, .lineage-inline-editor, .editor-container, .cm-editor, .cm-scroller, .cm-content, .modal',
             ),
         );
     };
+    const isOverScrollbar = (target: EventTarget | null, e: MouseEvent) => {
+        if (!(target instanceof HTMLElement)) return false;
+        const scroller = target.closest('.lng-prev');
+        if (!(scroller instanceof HTMLElement)) return false;
+        if (scroller.scrollHeight <= scroller.clientHeight) return false;
+        const rect = scroller.getBoundingClientRect();
+        return e.clientX >= rect.left + scroller.clientWidth;
+    };
     const getEdgeForEvent = (e: MouseEvent) => {
-        if (isInSidebar || isEdgeBlockedTarget(e.target)) return null;
+        if (
+            editing ||
+            isInSidebar ||
+            isEdgeBlockedTarget(e.target) ||
+            isOverScrollbar(e.target, e)
+        ) {
+            return null;
+        }
         const card = e.currentTarget as HTMLElement;
         return getCardCreateEdge(
             card.getBoundingClientRect(),
@@ -76,7 +93,15 @@
         createEdge = null;
     };
     const handleCardClickCapture = (e: MouseEvent) => {
-        if (isInSidebar || isEdgeBlockedTarget(e.target)) return;
+        if (e.button !== 0) return;
+        if (
+            editing ||
+            isInSidebar ||
+            isEdgeBlockedTarget(e.target) ||
+            isOverScrollbar(e.target, e)
+        ) {
+            return;
+        }
         const edge = getEdgeForEvent(e);
         if (!edge) return;
         e.preventDefault();

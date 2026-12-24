@@ -13,6 +13,7 @@ import {
     normalizeCustomThemeRadius,
     type CustomThemeConfig,
 } from 'src/lineagex/themes/theme-config';
+import { applySingleClickToEdit } from 'src/lineagex/settings/edit-mode';
 
 const updateState = (store: Settings, action: SettingsActions) => {
     if (action.type === 'settings/documents/delete-document-preferences') {
@@ -167,7 +168,9 @@ const updateState = (store: Settings, action: SettingsActions) => {
     } else if (action.type === 'settings/view/custom-theme/reset') {
         store.view.customTheme = { ...LINEAGE_CUSTOM_THEME_DEFAULTS };
     } else if (action.type === 'settings/view/toggle-single-click-to-edit') {
-        store.view.singleClickToEdit = !store.view.singleClickToEdit;
+        applySingleClickToEdit(store, !store.view.singleClickToEdit);
+    } else if (action.type === 'settings/view/set-single-click-to-edit') {
+        applySingleClickToEdit(store, action.payload.enabled);
     } else if (action.type === 'settings/view/toggle-document-outline') {
         store.view.showDocumentOutline = !store.view.showDocumentOutline;
     } else if (action.type === 'settings/view/set-node-indentation-width') {

@@ -11,7 +11,7 @@ import { ChangeZoomLevelAction } from 'src/stores/settings/reducers/change-zoom-
 import { StyleRulesAction } from 'src/stores/settings/reducers/update-style-rules/update-style-rules';
 import { ToolbarButton } from 'src/view/modals/vertical-toolbar-buttons/vertical-toolbar-buttons';
 import { CommandName } from 'src/lang/hotkey-groups';
-import { Hotkey } from 'obsidian';
+import type { Hotkey } from 'obsidian';
 import type { CustomThemeConfig } from 'src/lineagex/themes/theme-config';
 
 export type SettingsActions =
@@ -153,6 +153,10 @@ export type SettingsActions =
       }
     | { type: 'settings/view/custom-theme/reset' }
     | { type: 'settings/view/toggle-single-click-to-edit' }
+    | {
+          type: 'settings/view/set-single-click-to-edit';
+          payload: { enabled: boolean };
+      }
     | { type: 'settings/view/toggle-document-outline' }
     | {
           type: 'settings/style-rules/set-active-tab';
