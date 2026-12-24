@@ -15774,6 +15774,21 @@ var Card_style = class extends SvelteComponent {
 };
 var card_style_default = Card_style;
 
+// src/lineagex/cards/edge-create.ts
+var CARD_EDGE_CREATE_THRESHOLD = 16;
+var getCardCreateEdge = (rect, clientX, clientY, threshold = CARD_EDGE_CREATE_THRESHOLD) => {
+  const rightDistance = rect.right - clientX;
+  const bottomDistance = rect.bottom - clientY;
+  const nearRight = rightDistance >= 0 && rightDistance <= threshold;
+  const nearBottom = bottomDistance >= 0 && bottomDistance <= threshold;
+  if (!nearRight && !nearBottom)
+    return null;
+  if (nearRight && nearBottom) {
+    return rightDistance < bottomDistance ? "right" : "bottom";
+  }
+  return nearRight ? "right" : "bottom";
+};
+
 // src/view/components/container/column/components/group/components/card/card.svelte
 function add_css9(target) {
   append_styles(target, "svelte-1nruoli", ":root{--node-width:400px;--min-node-height:100px}.lineage-card.svelte-1nruoli{width:var(--node-width);height:fit-content;display:flex;position:relative;font-size:16px;--scrollbar-thumb-bg:var(--color-base-30);--scrollbar-active-thumb-bg:var(--color-base-40)}.lineage-card.svelte-1nruoli:hover{z-index:10}.lineage-card.svelte-1nruoli::-webkit-scrollbar{display:initial}");
@@ -15852,7 +15867,7 @@ function create_else_block6(ctx) {
         draggable_changes.isInSidebar = /*isInSidebar*/
         ctx2[11];
       if (dirty & /*$$scope, node, isInSidebar, active*/
-      1050629) {
+      134219781) {
         draggable_changes.$$scope = { dirty, ctx: ctx2 };
       }
       draggable2.$set(draggable_changes);
@@ -16118,7 +16133,7 @@ function create_fragment67(ctx) {
         /*active*/
         ctx[2] ? (
           /*activeStatusClasses*/
-          ctx[19][
+          ctx[20][
             /*active*/
             ctx[2]
           ]
@@ -16150,6 +16165,18 @@ function create_fragment67(ctx) {
         /*node*/
         ctx[0]
       );
+      toggle_class(
+        div,
+        "lineage-edge-create-right",
+        /*createEdge*/
+        ctx[19] === "right"
+      );
+      toggle_class(
+        div,
+        "lineage-edge-create-bottom",
+        /*createEdge*/
+        ctx[19] === "bottom"
+      );
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -16165,7 +16192,28 @@ function create_fragment67(ctx) {
       mount_component(bridges, div, null);
       current = true;
       if (!mounted) {
-        dispose = action_destroyer(droppable_action = droppable.call(null, div));
+        dispose = [
+          action_destroyer(droppable_action = droppable.call(null, div)),
+          listen(
+            div,
+            "mousemove",
+            /*handleCardMouseMove*/
+            ctx[21]
+          ),
+          listen(
+            div,
+            "mouseleave",
+            /*clearCreateEdge*/
+            ctx[22]
+          ),
+          listen(
+            div,
+            "click",
+            /*handleCardClickCapture*/
+            ctx[23],
+            true
+          )
+        ];
         mounted = true;
       }
     },
@@ -16302,7 +16350,7 @@ function create_fragment67(ctx) {
         /*active*/
         ctx2[2] ? (
           /*activeStatusClasses*/
-          ctx2[19][
+          ctx2[20][
             /*active*/
             ctx2[2]
           ]
@@ -16339,6 +16387,24 @@ function create_fragment67(ctx) {
           ctx2[0]
         );
       }
+      if (!current || dirty & /*hidden, active, outlineMode, confirmDelete, confirmDisableEdit, editing, selected, isSearchMatch, createEdge*/
+      611014) {
+        toggle_class(
+          div,
+          "lineage-edge-create-right",
+          /*createEdge*/
+          ctx2[19] === "right"
+        );
+      }
+      if (!current || dirty & /*hidden, active, outlineMode, confirmDelete, confirmDisableEdit, editing, selected, isSearchMatch, createEdge*/
+      611014) {
+        toggle_class(
+          div,
+          "lineage-edge-create-bottom",
+          /*createEdge*/
+          ctx2[19] === "bottom"
+        );
+      }
     },
     i(local) {
       if (current)
@@ -16369,7 +16435,7 @@ function create_fragment67(ctx) {
       destroy_component(treeindex);
       destroy_component(bridges);
       mounted = false;
-      dispose();
+      run_all(dispose);
     }
   };
 }
@@ -16399,6 +16465,39 @@ function instance66($$self, $$props, $$invalidate) {
     ["sibling" /* sibling */]: "active-sibling"
   };
   let depth = 0;
+  const view = getView();
+  let createEdge = null;
+  const isEdgeBlockedTarget = (target) => {
+    if (!(target instanceof HTMLElement))
+      return false;
+    return Boolean(target.closest("button, a, input, label, .lineage-floating-button, .tree-index, .collapse-button"));
+  };
+  const getEdgeForEvent = (e) => {
+    if (isInSidebar || isEdgeBlockedTarget(e.target))
+      return null;
+    const card = e.currentTarget;
+    return getCardCreateEdge(card.getBoundingClientRect(), e.clientX, e.clientY);
+  };
+  const handleCardMouseMove = (e) => {
+    const nextEdge = getEdgeForEvent(e);
+    if (nextEdge !== createEdge)
+      $$invalidate(19, createEdge = nextEdge);
+  };
+  const clearCreateEdge = () => {
+    $$invalidate(19, createEdge = null);
+  };
+  const handleCardClickCapture = (e) => {
+    if (isInSidebar || isEdgeBlockedTarget(e.target))
+      return;
+    const edge = getEdgeForEvent(e);
+    if (!edge)
+      return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    $$invalidate(19, createEdge = null);
+    saveNodeAndInsertNode(view, edge === "right" ? "right" : "down", void 0, node);
+  };
   $$self.$$set = ($$props2) => {
     if ("node" in $$props2)
       $$invalidate(0, node = $$props2.node);
@@ -16464,7 +16563,11 @@ function instance66($$self, $$props, $$invalidate) {
     hidden,
     alwaysShowCardButtons,
     depth,
-    activeStatusClasses
+    createEdge,
+    activeStatusClasses,
+    handleCardMouseMove,
+    clearCreateEdge,
+    handleCardClickCapture
   ];
 }
 var Card = class extends SvelteComponent {

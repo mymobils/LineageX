@@ -1,6 +1,6 @@
 {
     "name": "lineagex",
-    "version": "0.10.2",
+    "version": "0.10.3",
     "description": "LineageX — custom fork of Lineage 0.8.5 with themes, branch navigation and a right-side card editor.",
     "scripts": {
         "dev": "node esbuild.config.mjs",

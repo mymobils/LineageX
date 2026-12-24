@@ -1810,5 +1810,24 @@ span[data-section]::before {
 .lineage-view #columns-container:not(.outline-mode) .lineage-card.active-node.node-border--editing {
   border-left-color: var(--lineage-accent) !important;
 }
+.lineage-card.lineage-edge-create-right,
+.lineage-card.lineage-edge-create-bottom {
+  cursor: pointer;
+  z-index: 20;
+  opacity: 1 !important;
+  filter: brightness(1.06);
+}
+.lineage-card.lineage-edge-create-right {
+  box-shadow:
+    inset -7px 0 0 0 var(--lineage-accent),
+    0 0 0 2px color-mix(in srgb, var(--lineage-accent) 68%, transparent),
+    0 0 18px 4px color-mix(in srgb, var(--lineage-accent) 28%, transparent) !important;
+}
+.lineage-card.lineage-edge-create-bottom {
+  box-shadow:
+    inset 0 -7px 0 0 var(--lineage-accent),
+    0 0 0 2px color-mix(in srgb, var(--lineage-accent) 68%, transparent),
+    0 0 18px 4px color-mix(in srgb, var(--lineage-accent) 28%, transparent) !important;
+}
 
 /* src/styles/styles.css */

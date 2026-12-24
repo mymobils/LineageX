@@ -14,6 +14,12 @@
     import TreeIndex
         from 'src/view/components/container/column/components/group/components/card/components/card-buttons/tree-index-button.svelte';
     import CardStyle from './components/card-style.svelte';
+    import { getView } from 'src/view/components/container/context';
+    import { saveNodeAndInsertNode } from 'src/view/actions/keyboard-shortcuts/helpers/commands/commands/helpers/save-node-and-insert-node';
+    import {
+        getCardCreateEdge,
+        type CardCreateEdge,
+    } from 'src/lineagex/cards/edge-create';
 
     export let node: NodeId;
     export let editing: boolean;
@@ -42,6 +48,48 @@
 
     let depth = 0;
     $: depth = section ? section.split('.').length - 1 : 0;
+
+    const view = getView();
+    let createEdge: CardCreateEdge | null = null;
+    const isEdgeBlockedTarget = (target: EventTarget | null) => {
+        if (!(target instanceof HTMLElement)) return false;
+        return Boolean(
+            target.closest(
+                'button, a, input, label, .lineage-floating-button, .tree-index, .collapse-button',
+            ),
+        );
+    };
+    const getEdgeForEvent = (e: MouseEvent) => {
+        if (isInSidebar || isEdgeBlockedTarget(e.target)) return null;
+        const card = e.currentTarget as HTMLElement;
+        return getCardCreateEdge(
+            card.getBoundingClientRect(),
+            e.clientX,
+            e.clientY,
+        );
+    };
+    const handleCardMouseMove = (e: MouseEvent) => {
+        const nextEdge = getEdgeForEvent(e);
+        if (nextEdge !== createEdge) createEdge = nextEdge;
+    };
+    const clearCreateEdge = () => {
+        createEdge = null;
+    };
+    const handleCardClickCapture = (e: MouseEvent) => {
+        if (isInSidebar || isEdgeBlockedTarget(e.target)) return;
+        const edge = getEdgeForEvent(e);
+        if (!edge) return;
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        createEdge = null;
+        saveNodeAndInsertNode(
+            view,
+            edge === 'right' ? 'right' : 'down',
+            undefined,
+            node,
+        );
+    };
 </script>
 
 <div
@@ -72,6 +120,11 @@
     )}
     id={node}
     use:droppable
+    on:mousemove={handleCardMouseMove}
+    on:mouseleave={clearCreateEdge}
+    on:click|capture={handleCardClickCapture}
+    class:lineage-edge-create-right={createEdge === 'right'}
+    class:lineage-edge-create-bottom={createEdge === 'bottom'}
 >
     {#if style}
         <CardStyle {style} />
