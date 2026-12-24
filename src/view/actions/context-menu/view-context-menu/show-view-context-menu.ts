@@ -39,6 +39,14 @@ export const showViewContextMenu = (event: MouseEvent, view: LineageView) => {
             icon: 'file-cog',
             submenu: [
                 {
+                    title: lang.settings_format_outline,
+                    icon: 'file-cog',
+                    action: () => {
+                        setDocumentFormat(view.plugin, file.path, 'outline');
+                    },
+                    checked: isOutline,
+                },
+                {
                     title: lang.settings_format_html_elements,
                     icon: 'file-cog',
                     action: () => {
@@ -57,14 +65,6 @@ export const showViewContextMenu = (event: MouseEvent, view: LineageView) => {
                         setDocumentFormat(view.plugin, file.path, 'sections');
                     },
                     checked: isHtmlComments,
-                },
-                {
-                    title: lang.settings_format_outline,
-                    icon: 'file-cog',
-                    action: () => {
-                        setDocumentFormat(view.plugin, file.path, 'outline');
-                    },
-                    checked: isOutline,
                 },
             ],
         },

@@ -21367,7 +21367,7 @@ var DEFAULT_SETTINGS = () => ({
     hiddenVerticalToolbarButtons: []
   },
   general: {
-    defaultDocumentFormat: "sections",
+    defaultDocumentFormat: "outline",
     linkPaneType: "tab"
   },
   styleRules: {
@@ -21429,9 +21429,9 @@ var DefaultDocumentFormat = (element2, settingsStore) => {
   setting.addDropdown((cb) => {
     const value = settingsState.general.defaultDocumentFormat;
     cb.addOptions({
+      outline: lang.settings_format_outline,
       "html-element": lang.settings_format_html_elements,
-      sections: lang.settings_format_html_comments,
-      outline: lang.settings_format_outline
+      sections: lang.settings_format_html_comments
     }).setValue(value).onChange((value2) => {
       settingsStore.dispatch({
         type: "settings/general/set-default-document-format",
@@ -32644,6 +32644,14 @@ var showViewContextMenu = (event, view) => {
       icon: "file-cog",
       submenu: [
         {
+          title: lang.settings_format_outline,
+          icon: "file-cog",
+          action: () => {
+            setDocumentFormat(view.plugin, file.path, "outline");
+          },
+          checked: isOutline2
+        },
+        {
           title: lang.settings_format_html_elements,
           icon: "file-cog",
           action: () => {
@@ -32662,14 +32670,6 @@ var showViewContextMenu = (event, view) => {
             setDocumentFormat(view.plugin, file.path, "sections");
           },
           checked: isHtmlComments
-        },
-        {
-          title: lang.settings_format_outline,
-          icon: "file-cog",
-          action: () => {
-            setDocumentFormat(view.plugin, file.path, "outline");
-          },
-          checked: isOutline2
         }
       ]
     },

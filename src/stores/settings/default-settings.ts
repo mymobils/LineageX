@@ -42,7 +42,7 @@ export const DEFAULT_SETTINGS = (): Settings => ({
         hiddenVerticalToolbarButtons: [],
     },
     general: {
-        defaultDocumentFormat: 'sections',
+        defaultDocumentFormat: 'outline',
         linkPaneType: 'tab',
     },
     styleRules: {

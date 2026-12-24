@@ -15,9 +15,9 @@ export const DefaultDocumentFormat = (
         const value = settingsState.general.defaultDocumentFormat;
 
         cb.addOptions({
+            outline: lang.settings_format_outline,
             'html-element': lang.settings_format_html_elements,
             sections: lang.settings_format_html_comments,
-            outline: lang.settings_format_outline,
         } satisfies Record<LineageDocumentFormat, string>)
             .setValue(value)
             .onChange((value) => {
