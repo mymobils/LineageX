@@ -35716,6 +35716,15 @@ var watchViewSize = (view) => {
   const make = (cls, tag="div", parent=root) => {
     const el=doc.createElement(tag); el.className=cls; parent.appendChild(el); return el;
   };
+  // Keep the responsive controls available if the host loads an outdated stylesheet.
+  let fallbackStyle;
+  if(win.getComputedStyle(root).getPropertyValue("--lx-build").trim()!=="113" &&
+     !doc.querySelector("style[data-lineagex-mobile='113']")){
+    fallbackStyle=doc.createElement("style");
+    fallbackStyle.dataset.lineagexMobile="113";
+    fallbackStyle.textContent="/* src/styles/layout/columns.css */\n.lineage-view {\n  --node-gap: 2px;\n}\n.lineage-view .columns-container {\n  position: relative;\n  flex: 1;\n  height: 100%;\n  width: 100%;\n  display: flex;\n  align-items: center;\n  justify-content: start;\n  overflow-y: hidden;\n  overflow-x: auto;\n}\n.lineage-view .columns {\n  display: flex;\n  align-items: center;\n  transform: scale(var(--zoom-level));\n  height: calc(1 / var(--zoom-level) * 100vh);\n  width: calc(1 / var(--zoom-level) * 100vw);\n}\n.lineage-view .column {\n  min-width: fit-content;\n  height: calc(1 / var(--zoom-level) * 100vh);\n  overflow-y: scroll;\n  overflow-x: hidden;\n}\n.lineage-view .group {\n  display: flex;\n  flex-direction: column;\n  width: fit-content;\n  gap: var(--node-gap);\n  padding: 6px;\n}\n.lineage-view .group-has-active-child {\n  margin-bottom: 2px;\n}\n.lineage-view .group-has-active-child:last-child {\n  margin-bottom: 0;\n}\n\n" + "/* Match the preview to the inline editor, retaining one empty line for input. */\n.lineage-view #columns-container .lineage-card .lng-prev {\n  box-sizing: border-box;\n  min-height: calc(1lh + 16px);\n  overflow-wrap: anywhere;\n}\n\n/* Size the canvas from its own pane. Never write fitted widths to settings. */\n.lineage-view .lineage-main { min-width:0; min-height:0; }\n.lineage-main.lx-fit {\n  --lx-pref:var(--node-width);\n  --lx-indent:var(--node-indentation-width,60px);\n  --lx-space:90px;\n}\n.lx-fit #columns-container {\n  --node-width:min(var(--lx-pref),max(1px,calc((var(--lx-w) - var(--lx-space)) / var(--zoom-level))));\n  --node-indentation-width:min(var(--lx-indent),14px);\n}\n.lx-fit #columns-container .columns,.lx-fit #columns-container .column {\n  height:calc(var(--lx-h) / var(--zoom-level));\n}\n.lx-fit #columns-container .columns { width:calc(var(--lx-w) / var(--zoom-level)); }\n.lx-fit #columns-container [aria-label=\"horizontal buffer\"] { min-width:calc(var(--lx-w) / var(--zoom-level)) !important; }\n.lx-fit #columns-container.outline-mode .column { padding-inline:calc(16px / var(--zoom-level)); }\n.lx-fit #columns-container.outline-mode .lineage-card {\n  --lx-inset:min(calc(var(--node-indentation-width) * var(--lx-depth,0)),42px,calc(var(--node-width) * .2));\n  margin-left:var(--lx-inset) !important;\n  width:calc(var(--node-width) - var(--lx-inset));\n}\n.lx-fit #columns-container :is(.draggable,.content,.lng-prev,.editor-container,.cm-editor,.cm-scroller,.cm-contentContainer) {\n  min-width:0; max-width:100%; overflow-wrap:anywhere; box-sizing:border-box;\n}\n.lx-fit #columns-container .lng-prev :is(img,video,iframe,svg) { max-width:100%; }\n.lx-fit #columns-container .lng-prev img { height:auto; }\n.lx-fit #columns-container .lng-prev :is(pre,table,.table-wrapper) {\n  display:block; max-width:100%; overflow-x:auto; overscroll-behavior-x:contain;\n}\n.lx-fit #columns-container .lng-prev :is(a,p,li) { overflow-wrap:anywhere; }\n.lx-fit #columns-container :is(.editor-container,.lng-prev) { max-height:calc(var(--lx-h) * .78 / var(--zoom-level)); overflow-y:auto; }\n.lx-fit #columns-container .lineagex-preview-folded .lng-prev { max-height:4.8em; }\n.lx-dock,.lx-more,.lx-shade,.lx-close {display:none!important}\n.lineage-view.lx-narrow {\n  position:relative; isolation:isolate; overflow:hidden;\n  --lx-foot:calc(52px + env(safe-area-inset-bottom,0px));\n  --lx-top:calc(48px + env(safe-area-inset-top,0px));\n  --lx-usable:max(60px,calc(var(--lx-height) - var(--lx-foot) - var(--lx-top)));\n}\n.lx-narrow .lineage-main.lx-fit {\n  --lx-space:48px; margin-top:var(--lx-top); height:var(--lx-usable);\n  margin-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px);\n}\n.lx-narrow #columns-container {scroll-behavior:auto; overscroll-behavior-x:contain;}\n.lx-narrow .lineage-main .navigation-history-container {\n  top:-46px; left:3px; max-width:calc(100% - 54px); flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none;\n}\n.lx-narrow .lineage-main .controls-container {\n  top:-46px;right:3px;max-height:calc(var(--lx-usable) + 46px); overflow:auto;z-index:30;\n}\n.lx-narrow .controls-container .controls-toggle { display:block !important; }\n.lx-narrow .controls-container [data-visible=false] {display:none!important}\n.lx-narrow .lineage-main :is(.controls-container,.navigation-history-container) button {min-width:44px;min-height:44px;}\n.lx-narrow .lineage-main .zoom-buttons-container,\n.lx-narrow #columns-container .lineage-card .lineagex-create-arrow {display:none!important}\n.lx-narrow #columns-container .lineage-card .drag-handle {width:22px;left:-9px;}\n.lx-narrow #columns-container .lineage-card .lng-prev {padding-inline:16px 30px;}\n.lx-narrow #columns-container .lineage-card .cm-content {font-size:max(16px,var(--font-text-size,16px));}\n.lx-narrow > :is(.lx-dock,.lx-more:not([hidden])) {\n  display:flex!important;position:absolute;z-index:60;align-items:center;\n  left:0;right:0;top:calc(var(--lx-height) - var(--lx-foot));\n  box-sizing:border-box; background:var(--background-primary);color:var(--text-normal);\n  border-top:1px solid var(--background-modifier-border);height:var(--lx-foot);\n  padding:3px max(4px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px,env(safe-area-inset-left));\n  overflow:auto;scrollbar-width:none;\n}\n.lx-narrow .lx-action {\n  flex:1 0 44px;min-width:44px;height:44px;padding:0 3px;box-shadow:none;\n  font-size:18px;border:0;border-radius:9px;background:transparent;color:inherit;touch-action:manipulation;\n}\n.lx-narrow .lx-action:active,.lx-narrow .lx-action[aria-expanded=true] {background:var(--background-secondary);}\n.lx-narrow > .lx-more:not([hidden]) {\n  top:auto;bottom:calc(100% - var(--lx-height) + var(--lx-foot) + 4px);\n  height:auto; max-height:calc(var(--lx-height) - var(--lx-foot) - 12px);\n  left:auto;right:6px; width:min(340px,96%);padding:5px;flex-wrap:wrap;\n  border-radius:12px;box-shadow:0 6px 24px #0003;\n}\n.lx-narrow .lx-more .lx-action {font-size:13px;flex-basis:48%;white-space:normal;}\n.lx-narrow .lx-action[hidden] {display:none!important}\n.lineage-view.lx-narrow > :is(.sidebar,.lineage-right-sidebar) {\n  position:absolute;top:0;bottom:auto;height:var(--lx-height);z-index:82;\n  max-width:calc(100% - 52px);box-sizing:border-box;visibility:hidden;\n  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);\n}\n.lineage-view.lx-narrow > .sidebar {left:0; --sidebar-width:min(400px,100%)}\n.lineage-view.lx-narrow > .lineage-right-sidebar {right:0;}\n.lineage-view.lx-left > .sidebar,.lineage-view.lx-map > .lineage-right-sidebar { visibility:visible; }\n.lx-narrow .sidebar .resizer { display:none; }\n.lx-narrow .sidebar .sidebar-tabs-header .clickable-icon,.lx-narrow .sidebar .lineage-document-outline-row { min-width:44px;min-height:44px; }\n.lx-narrow .sidebar .lineage-document-outline-toggle {min-height:36px;min-width:28px;}\n.lx-narrow > button.lx-shade:not([hidden]) {\n  display:block!important;position:absolute;inset:0;z-index:80;width:100%;height:100%;\n  background:#10182966;border:0;border-radius:0;\n}\n.lx-narrow > button.lx-close:not([hidden]) {\n  display:block!important;position:absolute;z-index:84;top:calc(6px + env(safe-area-inset-top));\n  right:4px;width:44px;height:44px;padding:0;font-size:24px;\n  background:var(--background-primary);color:var(--text-normal);\n}\n.lx-map > button.lx-close {left:4px;right:auto;}\n.lx-narrow .controls-container .buttons-group { flex-shrink:0; }\n.lx-narrow .controls-container .lineage-view-button,\n.lx-narrow .navigation-history-container .lineage-view-button {\n  min-height:44px;min-width:44px;\n}\n.lx-narrow .lineage-main .lineage-modal {max-width:calc(var(--lx-w) - 16px);max-height:var(--lx-h);}\n.lx-narrow .lineage-main .column {overscroll-behavior-y:contain;}\n.lx-narrow .sidebar .lineage-document-outline-children {margin-inline-start:8px;padding-inline-start:2px;}\n.lx-narrow .sidebar .lineage-document-outline-toggle {min-height:44px;}\n.lx-narrow .sidebar .lineage-document-outline-toggle.is-empty {min-height:24px;}\n.lx-narrow .sidebar .lineage-document-outline-row {padding-block:0!important;}\n@media (pointer:coarse) {\n  .lineage-theme-modal button.lx-tone,.lineage-theme-modal .lineage-theme-option { min-height:44px; }\n  .lineage-theme-modal .lineage-theme-swatches {flex-wrap:wrap;max-width:48px;}\n}\n\n.lineage-view {  min-width:0; max-width:100%; }\n.lineage-view.lx-narrow { width:100%; box-sizing:border-box; }\n.lx-narrow .lx-more::after {\n  content:\"LineageX 0.11.3\"; flex:1 0 100%; text-align:center;\n  font-size:11px; opacity:.7; padding:4px 0;\n}\n@media (max-width:700px) {\n  .lineage-view .lineage-main:not(.lx-fit) #columns-container {\n    --node-width:calc((100vw - 100px) / var(--zoom-level,1));\n  }\n}\n";
+    doc.head.appendChild(fallbackStyle);
+  }
   const bar=make("lx-dock"), menu=make("lx-more"), shade=make("lx-shade","button");
   shade.type="button"; shade.setAttribute("aria-label","Закрыть панель");
   const close=make("lx-close","button");
@@ -35800,7 +35809,8 @@ var watchViewSize = (view) => {
     const rect=root.getBoundingClientRect();
     if(!rect.width) return;
     const touch=win.matchMedia("(pointer: coarse)").matches || doc.body.classList.contains("is-mobile");
-    const compact=rect.width<=700 || (touch && rect.width<=1100);
+    const pane=Math.min(rect.width,view.contentEl.clientWidth || rect.width,win.innerWidth || rect.width);
+    const compact=pane<=700 || (touch && pane<=1100) || doc.body.classList.contains("is-phone");
     const changed=narrow!==compact;
     narrow=compact;
     root.classList.toggle("lx-narrow",compact);
@@ -35809,7 +35819,11 @@ var watchViewSize = (view) => {
     const available=viewport && viewport.scale===1 ? viewport.height+viewport.offsetTop-rect.top : rect.height;
     const h=Math.min(rect.height,Math.max(120,available));
     root.style.setProperty("--lx-height",h+"px");
-    const w=main.clientWidth, height=main.clientHeight;
+    const w=Math.min(main.clientWidth,pane), height=main.clientHeight;
+    if(compact && w>0){
+      const limit=Math.floor((w-48)/(prefs().zoomLevel||1));
+      board.style.setProperty("--node-width",Math.max(1,Math.min(limit,(prefs().cardWidth||550)-5))+"px","important");
+    } else board.style.removeProperty("--node-width");
     const fit=w<=(prefs().cardWidth||550)*(prefs().zoomLevel||1)+90 || compact;
     main.classList.toggle("lx-fit",fit);
     main.style.setProperty("--lx-w",w+"px");
@@ -35871,6 +35885,7 @@ var watchViewSize = (view) => {
     if(e.cancelable) e.preventDefault();
     realign();
   },{passive:false});
+  layout();
   const unsub=settings.subscribe((_s,action)=>{
     if(narrow && action?.type==="settings/view/toggle-minimap" && prefs().showMinimap && prefs().showLeftSidebar)
       win.queueMicrotask(()=>{if(!disposed && narrow && prefs().showLeftSidebar && prefs().showMinimap) settings.dispatch({type:"view/left-sidebar/toggle"});});
@@ -35888,7 +35903,9 @@ var watchViewSize = (view) => {
   return ()=>{
     disposed=true; observer.disconnect(); controller.abort(); unsub(); off();
     win.cancelAnimationFrame(frame); win.clearTimeout(timer);
+    board.style.removeProperty("--node-width");
     for(const el of [bar,menu,shade,close]) el.remove();
+    if(!doc.querySelector(".lineage-view .lx-dock")) doc.querySelector("style[data-lineagex-mobile='113']")?.remove();
     root.classList.remove("lx-left","lx-map","lx-narrow"); main.classList.remove("lx-fit");
   };
 };
@@ -36250,7 +36267,7 @@ var onViewMount = (view) => {
   attachCloseModalsListener(view);
   view.rulesProcessor.onRulesUpdate();
   view.zoomFactor = view.plugin.settings.getValue().view.zoomLevel;
-  subscriptions.add(watchViewSize(view));
+
   subscriptions.add(attachDocumentOutlinePanel(view));
   return subscriptions;
 };
@@ -39436,6 +39453,7 @@ var LineageView = class _LineageView extends import_obsidian40.TextFileView {
         }
       });
       invariant(this.container);
+      this.onDestroyCallbacks.add(watchViewSize(this));
       this.onDestroyCallbacks.add(initLineageHoverHighlight(this));
       this.onDestroyCallbacks.add(viewSubscriptions(this));
     };

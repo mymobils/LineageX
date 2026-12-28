@@ -2210,3 +2210,15 @@ button.lx-tone:focus-visible { outline:2px solid var(--interactive-accent); }
   .lineage-theme-modal button.lx-tone,.lineage-theme-modal .lineage-theme-option { min-height:44px; }
   .lineage-theme-modal .lineage-theme-swatches {flex-wrap:wrap;max-width:48px;}
 }
+
+.lineage-view { --lx-build:113; min-width:0; max-width:100%; }
+.lineage-view.lx-narrow { width:100%; box-sizing:border-box; }
+.lx-narrow .lx-more::after {
+  content:"LineageX 0.11.3"; flex:1 0 100%; text-align:center;
+  font-size:11px; opacity:.7; padding:4px 0;
+}
+@media (max-width:700px) {
+  .lineage-view .lineage-main:not(.lx-fit) #columns-container {
+    --node-width:calc((100vw - 100px) / var(--zoom-level,1));
+  }
+}
