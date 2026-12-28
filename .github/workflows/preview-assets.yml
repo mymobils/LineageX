@@ -1,7 +1,7 @@
-name: Attach LineageX 0.11.2 files for BRAT
+name: Attach LineageX 0.11.3 files for BRAT
 on:
   push:
-    branches: ['preview/0.11.2']
+    branches: ['preview/0.11.3']
     paths: ['.github/workflows/preview-assets.yml']
 permissions:
   contents: write
@@ -11,18 +11,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 815b816da53850946af329594c4cfe44dddde6f9
+          ref: cdcac45d98aac34f0480fdf0c9ebe27552433420
           persist-credentials: false
       - name: Verify and attach existing preview files
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          test "$(jq -r '.id + ":" + .version + ":" + (.isDesktopOnly|tostring)' manifest.json)" = "lineagex:0.11.2:false"
+          test "$(jq -r '.id + ":" + .version + ":" + (.isDesktopOnly|tostring)' manifest.json)" = "lineagex:0.11.3:false"
           node --check main.js
-          test "$(gh release view 0.11.2 --json isPrerelease --jq .isPrerelease)" = true
+          test "$(gh release view 0.11.3 --json isPrerelease --jq .isPrerelease)" = true
           for file in main.js styles.css manifest.json; do
-            if ! gh release view 0.11.2 --json assets --jq '.assets[].name' | grep -Fxq "$file"; then
-              gh release upload 0.11.2 "$file"
+            if ! gh release view 0.11.3 --json assets --jq '.assets[].name' | grep -Fxq "$file"; then
+              gh release upload 0.11.3 "$file"
             fi
           done
