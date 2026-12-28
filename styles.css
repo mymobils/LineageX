@@ -2214,7 +2214,7 @@ button.lx-tone:focus-visible { outline:2px solid var(--interactive-accent); }
 .lineage-view { --lx-build:113; min-width:0; max-width:100%; }
 .lineage-view.lx-narrow { width:100%; box-sizing:border-box; }
 .lx-narrow .lx-more::after {
-  content:"LineageX 0.11.3"; flex:1 0 100%; text-align:center;
+  content:"LineageX 0.11.5"; flex:1 0 100%; text-align:center;
   font-size:11px; opacity:.7; padding:4px 0;
 }
 @media (max-width:700px) {
@@ -2222,3 +2222,437 @@ button.lx-tone:focus-visible { outline:2px solid var(--interactive-accent); }
     --node-width:calc((100vw - 100px) / var(--zoom-level,1));
   }
 }
+
+.theme-light .lineage-theme-default .lineage-view {
+  --background-container: var(--lineage-legacy-container-light, #edf1f6);
+  --background-active-node: #ffffff;
+  --background-active-parent: var(--lineage-legacy-branch-light, #dce6f2);
+  --color-active-parent: var(--lineage-legacy-text-light, #293846);
+  --background-primary: #ffffff;
+  --background-secondary: #edf1f6;
+  --background-modifier-border: #b6c1ce;
+  --text-normal: #25313d;
+  --text-muted: #495869;
+  --text-faint: #526276;
+  --lineage-accent: #176b70;
+  --lineage-accent-faint: #518a8d;
+  --lineage-color-selection: #315fa2;
+  --lineage-color-selection-faint: #5e83b2;
+  --link-color: #155889;
+  --link-color-hover: #123e69;
+  background-image: none;
+}
+.theme-dark .lineage-theme-default .lineage-view {
+  --background-container: var(--lineage-legacy-container-dark, #373d4c);
+  --background-active-parent: var(--lineage-legacy-branch-dark, #5b637a);
+  --color-active-parent: var(--lineage-legacy-text-dark, #ececec);
+}
+.theme-light .lineage-theme-graphite .lineage-view {
+  --background-container: #edeef1;
+  --background-active-node: #ffffff;
+  --background-active-parent: #dce0e6;
+  --color-active-parent: #29313e;
+  --text-normal: #202630;
+  --text-muted: #414e60;
+  --text-faint: #536176;
+  --background-primary: #ffffff;
+  --background-secondary: #edeef1;
+  --background-modifier-border: #bcc4cf;
+  --lineage-accent: #315fa2;
+  --lineage-accent-faint: #6889b5;
+  --lineage-color-selection: #315fa2;
+  --lineage-color-selection-faint: #6889b5;
+  --link-color: #25528f;
+  --link-color-hover: #1d416c;
+  --lineage-theme-shadow: 0 4px 14px rgba(34, 43, 61, 0.13);
+  --lineage-sibling-surface: color-mix(in srgb, var(--background-active-parent) 90%, var(--background-container));
+  background-image:
+    linear-gradient(
+      135deg,
+      #f8f9fa,
+      #edeef1);
+}
+.theme-light .lineage-theme-nord .lineage-view {
+  --background-container: #e5e9f0;
+  --background-active-node: #f8fafc;
+  --background-active-parent: #d6e0e9;
+  --color-active-parent: #263648;
+  --text-normal: #263648;
+  --text-muted: #42566b;
+  --text-faint: #506478;
+  --background-primary: #f8fafc;
+  --background-secondary: #e5e9f0;
+  --background-modifier-border: #aebdcb;
+  --lineage-accent: #386b7b;
+  --lineage-accent-faint: #6490a0;
+  --lineage-color-selection: #386b7b;
+  --lineage-color-selection-faint: #6490a0;
+  --link-color: #24566f;
+  --link-color-hover: #174458;
+  --lineage-theme-shadow: 0 4px 14px rgba(35, 54, 72, 0.14);
+  background-image:
+    linear-gradient(
+      135deg,
+      #f0f3f8,
+      #e5e9f0);
+}
+.theme-light .lineage-theme-paper .lineage-view {
+  --background-container: #eee5d7;
+  --background-active-node: #fbf5e8;
+  --background-active-parent: #e5d7c2;
+  --color-active-parent: #3d3328;
+  --text-normal: #2d261e;
+  --text-muted: #615346;
+  --text-faint: #68594c;
+  --background-secondary: #eee5d7;
+  --lineage-accent: #815024;
+  --lineage-accent-faint: #af8053;
+  --link-color: #73401e;
+  --link-color-hover: #623017;
+  background-image:
+    radial-gradient(
+      circle at top left,
+      #fbf5e8,
+      #eee5d7);
+}
+.theme-light .lineage-theme-sage .lineage-view {
+  --background-container: #eaf1e9;
+  --background-active-node: #f8fcf8;
+  --background-active-parent: #d7e7d8;
+  --color-active-parent: #264636;
+  --text-normal: #203d2c;
+  --text-muted: #425e4b;
+  --text-faint: #506b56;
+  --background-primary: #f8fcf8;
+  --background-secondary: #eaf1e9;
+  --background-modifier-border: #a8c0ab;
+  --lineage-accent: #39724f;
+  --lineage-accent-faint: #6b9778;
+  --lineage-color-selection: #39724f;
+  --lineage-color-selection-faint: #6b9778;
+  --link-color: #2c5e40;
+  --link-color-hover: #214e34;
+  --lineage-theme-shadow: 0 4px 14px rgba(32, 61, 44, 0.13);
+  background-image:
+    linear-gradient(
+      135deg,
+      #f3f8f2,
+      #eaf1e9);
+}
+.theme-light .lineage-theme-contrast .lineage-view {
+  --background-container: #f3f3f3;
+  --background-active-node: #ffffff;
+  --background-active-parent: #e3e3e3;
+  --color-active-parent: #101010;
+  --text-normal: #101010;
+  --text-muted: #363636;
+  --text-faint: #454545;
+  --background-primary: #ffffff;
+  --background-secondary: #f3f3f3;
+  --background-modifier-border: #6c6c6c;
+  --lineage-accent: #765300;
+  --lineage-accent-faint: #a58a43;
+  --lineage-color-selection: #765300;
+  --lineage-color-selection-faint: #a58a43;
+  --link-color: #6b4900;
+  --link-color-hover: #4a3300;
+  --lineage-theme-shadow: 0 0 0 1px #6c6c6c;
+  background-image: none;
+}
+.theme-light .lineage-theme-gingko .lineage-view {
+  --background-container: #e7f2f9;
+  --background-active-node: #f7fbff;
+  --background-active-parent: #cee5f3;
+  --color-active-parent: #14324a;
+  --text-normal: #17364b;
+  --text-muted: #385970;
+  --text-faint: #47677e;
+  --background-primary: #f7fbff;
+  --background-secondary: #e7f2f9;
+  --background-modifier-border: #a4c5da;
+  --lineage-accent: #397525;
+  --lineage-accent-faint: #749d63;
+  --lineage-color-selection: #985515;
+  --lineage-color-selection-faint: #b78a5c;
+  --link-color: #0b5c99;
+  --link-color-hover: #083d66;
+  --lineage-theme-shadow: 0 3px 8px rgba(20, 54, 75, 0.15);
+  background-image: none;
+}
+.theme-dark .lineage-theme-paper .lineage-view {
+  --background-container: #302820;
+  --background-active-node: #43382d;
+  --background-active-parent: #504234;
+  --color-active-parent: #f1e8dc;
+  --text-normal: #f8efe2;
+  --text-muted: #ddcdbb;
+  --text-faint: #bca990;
+  --background-primary: #43382d;
+  --background-secondary: #302820;
+  --background-modifier-border: #685642;
+  --lineage-accent: #dda873;
+  --lineage-accent-faint: #a87d54;
+  --lineage-color-selection: #e4b27f;
+  --lineage-color-selection-faint: #a87d54;
+  --link-color: #edb887;
+  --link-color-hover: #ffd1a4;
+  --lineage-theme-shadow: 0 4px 12px rgba(0,0,0,0.28);
+  background-image:
+    radial-gradient(
+      circle at top left,
+      #44382c,
+      #302820);
+}
+.theme-dark .lineage-theme-gingko .lineage-view {
+  --background-container: #173047;
+  --background-active-node: #304d61;
+  --background-active-parent: #244761;
+  --color-active-parent: #e3eff7;
+  --text-normal: #f1f7fa;
+  --text-muted: #c1d6e3;
+  --text-faint: #a2bdce;
+  --background-primary: #304d61;
+  --background-secondary: #173047;
+  --background-modifier-border: #526e82;
+  --lineage-accent: #a8d769;
+  --lineage-accent-faint: #779c4d;
+  --lineage-color-selection: #ffc078;
+  --lineage-color-selection-faint: #a87540;
+  --link-color: #a2d4f8;
+  --link-color-hover: #cff0ff;
+  --lineage-theme-shadow: 0 4px 12px rgba(0,0,0,0.28);
+  background-image: none;
+}
+.lineage-view {
+  color: var(--text-normal);
+  --lineage-control-bg: color-mix(in srgb, var(--background-primary) 90%, var(--background-container));
+  --lineage-control-hover: color-mix(in srgb, var(--background-primary) 78%, var(--background-active-parent));
+  --lineage-control-active: color-mix(in srgb, var(--background-primary) 86%, var(--lineage-accent));
+  --lineage-control-fg: var(--text-normal);
+  --interactive-normal: var(--lineage-control-bg);
+  --interactive-hover: var(--lineage-control-hover);
+  --icon-color: var(--lineage-control-fg);
+  --icon-color-hover: var(--lineage-control-fg);
+  --icon-color-active: var(--lineage-control-fg);
+}
+.theme-light .lineage-view {
+  color-scheme: light;
+  --lineage-branch-surface: color-mix(in srgb, var(--background-active-node) 94%, var(--lineage-accent) 6%);
+  --lineage-sibling-opacity: 0.92;
+}
+.theme-dark .lineage-view {
+  color-scheme: dark;
+  --lineage-branch-surface: color-mix(in srgb, var(--background-active-node) 94%, var(--lineage-accent) 6%);
+}
+.theme-light .lineage-theme-graphite .lineage-view {
+  --lineage-sibling-opacity: 0.92;
+}
+.lineage-view .lineage-card {
+  color: var(--text-normal);
+}
+.lineage-view .buttons-group {
+  background: var(--lineage-control-bg);
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: none;
+}
+.lineage-view .lineage-view-button {
+  background-color: var(--lineage-control-bg) !important;
+  color: var(--lineage-control-fg) !important;
+}
+.lineage-view .lineage-view-button svg {
+  opacity: 1;
+}
+.lineage-view .lineage-view-button:not(:disabled):hover,
+.lineage-view .sidebar-tabs-header .clickable-icon:hover {
+  background-color: var(--lineage-control-hover) !important;
+}
+.lineage-view .lineage-view-button[data-active=true],
+.lineage-view .sidebar-tabs-header .clickable-icon--active {
+  background-color: var(--lineage-control-active) !important;
+  color: var(--lineage-control-fg) !important;
+  box-shadow: inset 0 -2px 0 var(--lineage-accent) !important;
+}
+.lineage-view .lineage-view-button:disabled {
+  color: var(--lineage-control-fg) !important;
+  opacity: 0.45;
+}
+.lineage-view .lineage-view-button:focus-visible,
+.lineage-view .sidebar-tabs-header .clickable-icon:focus-visible {
+  outline: 2px solid var(--lineage-accent);
+  outline-offset: -2px;
+}
+.lineage-view .sidebar,
+.lineage-view .lineage-right-sidebar,
+.lineage-view .minimap-container {
+  background-color: var(--background-secondary);
+  background-blend-mode: normal;
+  color: var(--lineage-control-fg);
+}
+.theme-light .lineage-view .sidebar-tabs-header .clickable-icon,
+.theme-dark .lineage-view .sidebar-tabs-header .clickable-icon {
+  color: var(--lineage-control-fg) !important;
+}
+.lineage-view .lineage-branch-nav {
+  background: var(--lineage-control-bg);
+}
+.lineage-view .lineage-floating-button {
+  color: var(--control-fg, var(--text-normal)) !important;
+  background: var(--lineage-control-bg) !important;
+  border: 1px solid var(--background-modifier-border) !important;
+}
+.lineage-view .lineage-card:hover .lineage-floating-button,
+.lineage-view .lineage-floating-button:focus-visible {
+  opacity: 1;
+}
+.lineage-view .lineage-floating-button:hover {
+  opacity: 1;
+  background-color: var(--lineage-control-hover) !important;
+}
+.lineage-view .lineage-connection-path {
+  stroke: var(--lineage-accent-faint);
+}
+.lineage-view .lineage-connection-path.is-active {
+  stroke: var(--lineage-accent);
+}
+.lineage-view .lineage-connection-dot {
+  fill: var(--lineage-accent-faint);
+}
+.lineage-view .lineage-connection-dot.is-active {
+  fill: var(--lineage-accent);
+}
+.theme-light .lineage-view .scroll-indicator {
+  background-color: var(--text-muted);
+}
+.theme-dark .lineage-view,
+.theme-dark .lineage-theme-graphite .lineage-view {
+  --lineage-sibling-opacity: 0.96;
+}
+
+/* src/styles/layout/compact.css */
+/* Two palettes introduced by the 0.11.3 preview remain available in both appearances. */
+body.theme-dark .lineage-theme-mist .lineage-view {
+  --background-container:#233341; --background-active-node:#304758;
+  --background-active-parent:#3b5365; --background-primary:#304758;
+  --background-secondary:#233341; --background-modifier-border:#657e92;
+  --color-active-parent:#e7f2fc; --text-normal:#edf5fc; --text-muted:#c6d9eb;
+  --text-faint:#b5ccdf; --lineage-accent:#a5cfff; --lineage-accent-faint:#7ca6d0;
+  --link-color:#a5cfff; --link-color-hover:#d3eaff;
+  --lineage-color-selection:#a5cfff; --lineage-color-selection-faint:#7ca6d0;
+  --lineage-sibling-surface:#3b5365; --lineage-branch-surface:#304758;
+  --lx-shadow:0 3px 8px #0004; background-image:none;
+}
+body.theme-dark .lineage-theme-mint .lineage-view {
+  --background-container:#20362e; --background-active-node:#304a3e;
+  --background-active-parent:#3c584a; --background-primary:#304a3e;
+  --background-secondary:#20362e; --background-modifier-border:#6a8c7c;
+  --color-active-parent:#e1f3ea; --text-normal:#edf9f2; --text-muted:#c8e3d4;
+  --text-faint:#b4d2c2; --lineage-accent:#a1e2c2; --lineage-accent-faint:#7db69b;
+  --link-color:#a1e2c2; --link-color-hover:#d2f6e2;
+  --lineage-color-selection:#a1e2c2; --lineage-color-selection-faint:#7db69b;
+  --lineage-sibling-surface:#3c584a; --lineage-branch-surface:#304a3e;
+  --lx-shadow:0 3px 8px #0004; background-image:none;
+}
+body.theme-light .lineage-theme-mist .lineage-view { --background-secondary:#d3dfea; }
+body.theme-light .lineage-theme-mint .lineage-view { --background-secondary:#d3e4dc; }
+body.theme-dark .lineage-theme-paper .lineage-view { --lx-shadow:0 3px 8px #0004; }
+.lineage-view { --lx-frame:var(--lineage-accent); }
+body.theme-dark .lineage-theme-gingko .lineage-view { --lx-frame:var(--lineage-accent); }
+body.theme-light .lineage-theme-gingko .lineage-view { --lx-frame:var(--lineage-accent); }
+.lineage-view .sidebar .sidebar-tabs-header .clickable-icon {
+  color:var(--lineage-control-fg) !important;
+}
+.lineage-view .lx-dock,.lineage-view .lx-more {
+  background:var(--lineage-control-bg); color:var(--lineage-control-fg);
+}
+
+/* 0.11.5: a stable reading column on phones and narrow mobile panes.
+   Desktop and wide tablet retain the 0.11.3 board, features and saved zoom. */
+.lineage-view { --lx-build:115; }
+.workspace-leaf-content[data-type="lineagex"] > .lx-reading-host, .lx-reading-host {
+  box-sizing:border-box; padding-inline:0!important; padding-top:0!important;
+  border-radius:0!important; overflow:hidden!important;
+}
+.lineage-view.lx-reading {
+  --zoom-level:1; --lx-top:48px; --lx-foot:48px; min-height:0;
+  border-radius:0!important;
+}
+.lineage-view.lx-reading .lineage-main.lx-fit {
+  --lx-space:12px; margin-inline:0; min-width:0;
+}
+.lineage-view.lx-reading #columns-container {
+  width:100%; overflow:hidden!important; touch-action:pan-x pan-y;
+  scroll-behavior:auto!important;
+}
+.lineage-view.lx-reading #columns-container .columns {
+  transform:none!important; display:block; width:100%; height:100%; min-width:0;
+}
+.lineage-view.lx-reading #columns-container [aria-label="horizontal buffer"] {
+  display:none!important;
+}
+.lineage-view.lx-reading #columns-container .column {
+  box-sizing:border-box; width:100%; min-width:0; max-width:100%; height:100%;
+  padding:4px 6px 12px!important; overflow-x:hidden; overflow-y:auto;
+  scroll-behavior:auto!important; overflow-anchor:none;
+}
+.lineage-view.lx-reading #columns-container .column:not(.lx-reading-current) {
+  display:none!important;
+}
+.lineage-view.lx-reading #columns-container .column-buffer {
+  height:0!important; min-width:0!important;
+}
+.lineage-view.lx-reading #columns-container .group {
+  box-sizing:border-box; width:100%; max-width:100%; padding:0!important;
+  margin:0 0 8px!important; gap:12px!important; box-shadow:none!important;
+}
+.lineage-view.lx-reading #columns-container:not(.outline-mode) .column .group::before { display:none!important; }
+.lineage-view.lx-reading #columns-container:not(.outline-mode) .column .group .lineage-card {
+  width:100%; max-width:100%; border-radius:8px!important;
+}
+.lineage-view.lx-reading #columns-container .lineage-card {
+  box-sizing:border-box; min-height:0; transform:none!important; outline-offset:-2px;
+}
+.lineage-view.lx-reading #columns-container .lineage-card .lng-prev {
+  min-height:0; max-height:none; overflow-y:visible; padding-inline:12px 12px;
+}
+.lineage-view.lx-reading #columns-container .lineagex-preview-folded .lng-prev {max-height:4.8em; overflow-y:hidden;}
+.lineage-view.lx-reading #columns-container .lineage-card .editor-container {
+  max-height:calc(var(--lx-h) * .78);
+}
+.lineage-view.lx-reading #columns-container .lineage-card :is(.active-node-bridge,.active-parent-bridge-right,.active-parent-bridge-left,.lineagex-branch-link) {display:none!important;}
+/* Keep the newest drag handle available, but entirely inside the card. */
+.lineage-view.lx-reading #columns-container .lineage-card .drag-handle { left:0; width:12px; }
+.lineage-view.lx-reading #columns-container.outline-mode .lineage-card {
+  --lx-inset:min(calc(var(--node-indentation-width) * var(--lx-depth,0)),36px);
+  margin-left:var(--lx-inset)!important; width:calc(100% - var(--lx-inset));
+}
+.lineage-view.lx-reading .navigation-history-container button,
+.lineage-view.lx-reading .controls-container button { width:44px!important;height:44px!important; }
+.lineage-view.lx-reading .breadcrumbs-container {display:none!important;}
+.lineage-view .lx-reading-step,.lineage-view .lx-reading-add {display:none!important;}
+.lineage-view.lx-reading .lx-reading-step,.lineage-view.lx-reading .lx-reading-add {display:inline-flex!important;align-items:center;justify-content:center;}
+.lineage-view.lx-reading .lx-quick-add,.lineage-view.lx-reading .lx-board-zoom {display:none!important;}
+.lineage-view.lx-reading .lx-dock .lx-action { flex:1 1 44px; }
+.lineage-view.lx-reading .lx-action:disabled {opacity:.35;cursor:default;}
+.lineage-view.lx-reading .lx-more::after {content:"LineageX 0.11.5";}
+
+.lineage-view.lx-reading #columns-container:not(.outline-mode) .column .group {gap:12px!important;}
+
+.lineage-view.lx-mobile-modes {--lx-top:48px;--lx-foot:48px}
+.lineage-view.lx-mobile-modes .navigation-history-container {max-width:calc(100% - 194px)!important}
+.lineage-view.lx-mobile-modes .breadcrumbs-container {display:none!important}
+.lineage-view button.lx-mode {
+ position:absolute;z-index:45;right:51px;top:2px;height:44px;width:139px;
+ display:flex;align-items:center;padding:3px;gap:2px;border-radius:12px;
+ background:var(--background-secondary,#334155);color:var(--text-muted,#ddd);
+ font-size:13px;font-weight:500;box-shadow:none;touch-action:manipulation;
+}
+.lineage-view button.lx-mode span {flex:1;padding:9px 5px;border-radius:9px}
+.lx-mode[aria-checked=false] span:first-child,.lx-mode[aria-checked=true] span:last-child {
+ background:var(--interactive-accent,#3066ae);color:var(--text-on-accent,white)
+}
+.lineage-view.lx-free #columns-container {align-items:flex-start;overscroll-behavior:none;overflow:hidden!important}
+.lineage-view.lx-free #columns-container .columns {transform-origin:top left;flex-shrink:0}
+.lineage-view.lx-free:not(.lx-typing) #columns-container {touch-action:none}
+.lineage-view.lx-free #columns-container .column {scroll-behavior:auto!important}
+.lineage-view.lx-free #columns-container .column-buffer {min-height:calc(var(--lx-h) / var(--zoom-level) / 2)}
+.lineage-view.lx-mobile-modes .lx-more::after {content:"LineageX 0.11.5"}

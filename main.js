@@ -10633,28 +10633,79 @@ var normalizeCustomThemeConfig = (raw) => {
     radius: normalizeCustomThemeRadius(value.radius, d.radius)
   };
 };
-var buildCustomThemeCss = (config) => `body .lineage-theme-custom .lineage-view {
-  --background-container: ${config.containerBg};
-  --background-active-node: ${config.activeNodeBg};
-  --background-active-parent: ${config.activeBranchBg};
-  --color-active-parent: ${config.activeBranchText};
-  --text-normal: ${config.activeNodeText};
-  --background-primary: ${config.activeNodeBg};
-  --background-secondary: ${config.containerBg};
-  --background-modifier-border: color-mix(in srgb, ${config.activeBranchText} 28%, transparent);
-  --text-muted: color-mix(in srgb, ${config.activeBranchText} 72%, transparent);
-  --text-faint: color-mix(in srgb, ${config.activeBranchText} 50%, transparent);
-  --lineage-accent: ${config.accentColor};
-  --lineage-accent-faint: color-mix(in srgb, ${config.accentColor} 65%, transparent);
-  --lineage-color-selection: ${config.accentColor};
-  --lineage-color-selection-faint: color-mix(in srgb, ${config.accentColor} 65%, transparent);
-  --link-color: ${config.accentColor};
-  --link-color-hover: color-mix(in srgb, ${config.accentColor} 80%, white);
+var channels = (color) => [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16));
+var luminance = (color) => {
+  const [r, g, b] = channels(color).map((channel) => {
+    const c = channel / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+var contrastRatio = (a, b) => {
+  const values = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (values[0] + 0.05) / (values[1] + 0.05);
+};
+var mix = (a, b, amount) => "#" + channels(a).map((value, i) => Math.round(value * (1 - amount) + channels(b)[i] * amount).toString(16).padStart(2, "0")).join("");
+var minimumMix = (color, target, accepts) => {
+  if (accepts(color))
+    return color;
+  for (let step = 1; step <= 100; step++) {
+    const candidate = mix(color, target, step / 100);
+    if (accepts(candidate))
+      return candidate;
+  }
+  return target;
+};
+var adaptSurface = (color, appearance) => appearance === "light" ? minimumMix(color, "#ffffff", (candidate) => luminance(candidate) >= 0.58) : minimumMix(color, "#000000", (candidate) => luminance(candidate) <= 0.14);
+var readableColor = (color, surfaces, appearance, minimum = 4.5) => minimumMix(
+  color,
+  appearance === "light" ? "#000000" : "#ffffff",
+  (candidate) => surfaces.every((surface) => contrastRatio(candidate, surface) >= minimum)
+);
+
+var adaptCustomTheme = (config, appearance) => {
+  const containerBg = adaptSurface(config.containerBg, appearance);
+  const activeNodeBg = adaptSurface(config.activeNodeBg, appearance);
+  const activeBranchBg = adaptSurface(config.activeBranchBg, appearance);
+  const surfaces = [containerBg, activeNodeBg, activeBranchBg];
+  return {
+    ...config,
+    containerBg,
+    activeNodeBg,
+    activeBranchBg,
+    activeNodeText: readableColor(config.activeNodeText, surfaces, appearance, 7),
+    activeBranchText: readableColor(config.activeBranchText, surfaces, appearance, 7),
+    accentColor: readableColor(config.accentColor, surfaces, appearance, 3)
+  };
+};
+var customPaletteCss = (config, appearance) => {
+  const palette = adaptCustomTheme(config, appearance);
+  const surfaces = [palette.containerBg, palette.activeNodeBg, palette.activeBranchBg];
+  const link = readableColor(config.accentColor, surfaces, appearance, 4.5);
+  return `body.theme-${appearance} .lineage-theme-custom .lineage-view {
+  --background-container: ${palette.containerBg};
+  --background-active-node: ${palette.activeNodeBg};
+  --background-active-parent: ${palette.activeBranchBg};
+  --color-active-parent: ${palette.activeBranchText};
+  --text-normal: ${palette.activeNodeText};
+  --background-primary: ${palette.activeNodeBg};
+  --background-secondary: ${palette.containerBg};
+  --background-modifier-border: color-mix(in srgb, ${palette.activeBranchText} 28%, ${palette.containerBg});
+  --text-muted: color-mix(in srgb, ${palette.activeBranchText} 85%, ${palette.containerBg});
+  --text-faint: color-mix(in srgb, ${palette.activeBranchText} 75%, ${palette.containerBg});
+  --lineage-accent: ${palette.accentColor};
+  --lineage-accent-faint: color-mix(in srgb, ${palette.accentColor} 65%, ${palette.containerBg});
+  --lineage-color-selection: ${palette.accentColor};
+  --lineage-color-selection-faint: color-mix(in srgb, ${palette.accentColor} 65%, ${palette.containerBg});
+  --link-color: ${link};
+  --link-color-hover: ${link};
   --lineage-theme-radius: ${config.radius}px;
-  --lineage-theme-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  --lineage-theme-shadow: 0 6px 16px rgba(0, 0, 0, ${appearance === "light" ? "0.12" : "0.24"});
   background-image: none;
 }
 `;
+};
+var buildCustomThemeCss = (config) => customPaletteCss(config, "light") + customPaletteCss(config, "dark");
 var LINEAGE_THEMES = [
   { id: "mist", name: "Дымка", description: "Серо-голубой холст, белые карточки и синие связи.", swatches: ["#d3dfea", "#ffffff", "#22599b"] },
   { id: "mint", name: "Мята", description: "Светлый зелёный фон с глубоким бирюзовым акцентом.", swatches: ["#d3e4dc", "#fbfffc", "#096452"] },
@@ -10765,7 +10816,7 @@ var ThemePickerModal = class extends import_obsidian4.Modal {
     const toggle = this.contentEl.createEl("button", {cls:"lx-tone"});
     toggle.type = "button";
     toggle.setAttribute("role","switch");
-    toggle.setAttribute("aria-label","Тёмная тема LineageX");
+    toggle.setAttribute("aria-label","Тёмные палитры LineageX");
     toggle.setAttribute("aria-checked",String(currentTone === "dark"));
     toggle.createEl("span",{text:"Светлая"});
     toggle.createEl("span",{cls:"lx-track"});
@@ -10782,6 +10833,7 @@ var ThemePickerModal = class extends import_obsidian4.Modal {
       this.render();
       this.contentEl.querySelector(".lx-tone").focus({preventScroll:true});
     };
+    this.contentEl.createDiv({cls:"lineage-custom-theme-hint",text:"Палитра сохраняется, светлый или тёмный вид автоматически следует теме Obsidian."});
     const matches = id => isLight(id) === (currentTone === "light");
     const list2 = this.contentEl.createDiv({ cls: "lineage-theme-list" });
     for (const theme of LINEAGE_THEMES) {
@@ -14085,7 +14137,7 @@ var focusContainer = (view) => {
         if (isEditing2)
           view.inlineEditor.focus();
         else
-          view.container.focus();
+          view.container.focus({preventScroll:true});
       }
     }
   }, 16);
@@ -35362,6 +35414,28 @@ var applyCssColor = (view, name) => {
   } else {
     target.style.removeProperty(cssVariables.colors[name]);
   }
+  const theme = settings.view.theme;
+  const valid = (value) => normalizeCustomThemeColor(value, "");
+  for (const appearance of ["light", "dark"]) {
+    const container = valid(theme.containerBg);
+    const branch = valid(theme.activeBranchBg);
+    const text2 = valid(theme.activeBranchColor);
+    const fallbackContainer = appearance === "light" ? "#edf1f6" : "#373d4c";
+    const fallbackBranch = appearance === "light" ? "#dce6f2" : "#5b637a";
+    const containerColor = container ? adaptSurface(container, appearance) : fallbackContainer;
+    const branchColor = branch ? adaptSurface(branch, appearance) : fallbackBranch;
+    const props = {
+      ["--lineage-legacy-container-" + appearance]: containerColor,
+      ["--lineage-legacy-branch-" + appearance]: branchColor,
+      ["--lineage-legacy-text-" + appearance]: text2 ? readableColor(text2, [containerColor, branchColor], appearance) : appearance === "light" ? "#293846" : ""
+    };
+    for (const [key, value] of Object.entries(props)) {
+      if (value)
+        target.style.setProperty(key, value);
+      else
+        target.style.removeProperty(key);
+    }
+  }
 };
 
 // src/stores/view/subscriptions/effects/css-variables/apply-card-width.ts
@@ -35696,7 +35770,7 @@ var applyViewSize = (view) => {
   const rect = viewElement.getBoundingClientRect();
   view.containerEl.style.setProperty(
     cssVariables.viewWidth,
-    `${Math.max(1,rect.width - PADDING_H)}px`
+    `${Math.max(1,rect.width - (view.contentEl.querySelector(".lx-reading") ? 12 : PADDING_H))}px`
   );
   view.containerEl.style.setProperty(
     cssVariables.viewHeight,
@@ -35707,50 +35781,114 @@ var applyViewSize = (view) => {
 // src/stores/view/subscriptions/effects/view-size/watch-view-size.ts
 var watchViewSize = (view) => {
   const main = view.contentEl.querySelector(".lineage-main");
-  const root = main.closest(".lineage-view"), board = main.querySelector("#columns-container");
+  const root = main?.closest(".lineage-view");
+  if (!root || !main) return () => {};
+  let board = main.querySelector("#columns-container");
   const doc = root.ownerDocument, win = doc.defaultView, viewport = win.visualViewport;
   const settings = view.plugin.settings, prefs = () => settings.getValue().view;
   const controller = new win.AbortController(), signal = controller.signal;
   const on = (el, name, fn, options={}) => el?.addEventListener(name,fn,{...options,signal});
-  let narrow=false, frame=0, timer=0, disposed=false, gesture=null, previous="", menuOpen=false;
+  let narrow=false, reading=false, frame=0, timer=0, focusFrame=0, restoreFrame=0;
+  let disposed=false, gesture=null, previous="", menuOpen=false, currentColumn=null;
   const make = (cls, tag="div", parent=root) => {
     const el=doc.createElement(tag); el.className=cls; parent.appendChild(el); return el;
   };
-  // Keep the responsive controls available if the host loads an outdated stylesheet.
-  let fallbackStyle;
-  if(win.getComputedStyle(root).getPropertyValue("--lx-build").trim()!=="113" &&
-     !doc.querySelector("style[data-lineagex-mobile='113']")){
-    fallbackStyle=doc.createElement("style");
-    fallbackStyle.dataset.lineagexMobile="113";
-    fallbackStyle.textContent="/* src/styles/layout/columns.css */\n.lineage-view {\n  --node-gap: 2px;\n}\n.lineage-view .columns-container {\n  position: relative;\n  flex: 1;\n  height: 100%;\n  width: 100%;\n  display: flex;\n  align-items: center;\n  justify-content: start;\n  overflow-y: hidden;\n  overflow-x: auto;\n}\n.lineage-view .columns {\n  display: flex;\n  align-items: center;\n  transform: scale(var(--zoom-level));\n  height: calc(1 / var(--zoom-level) * 100vh);\n  width: calc(1 / var(--zoom-level) * 100vw);\n}\n.lineage-view .column {\n  min-width: fit-content;\n  height: calc(1 / var(--zoom-level) * 100vh);\n  overflow-y: scroll;\n  overflow-x: hidden;\n}\n.lineage-view .group {\n  display: flex;\n  flex-direction: column;\n  width: fit-content;\n  gap: var(--node-gap);\n  padding: 6px;\n}\n.lineage-view .group-has-active-child {\n  margin-bottom: 2px;\n}\n.lineage-view .group-has-active-child:last-child {\n  margin-bottom: 0;\n}\n\n" + "/* Match the preview to the inline editor, retaining one empty line for input. */\n.lineage-view #columns-container .lineage-card .lng-prev {\n  box-sizing: border-box;\n  min-height: calc(1lh + 16px);\n  overflow-wrap: anywhere;\n}\n\n/* Size the canvas from its own pane. Never write fitted widths to settings. */\n.lineage-view .lineage-main { min-width:0; min-height:0; }\n.lineage-main.lx-fit {\n  --lx-pref:var(--node-width);\n  --lx-indent:var(--node-indentation-width,60px);\n  --lx-space:90px;\n}\n.lx-fit #columns-container {\n  --node-width:min(var(--lx-pref),max(1px,calc((var(--lx-w) - var(--lx-space)) / var(--zoom-level))));\n  --node-indentation-width:min(var(--lx-indent),14px);\n}\n.lx-fit #columns-container .columns,.lx-fit #columns-container .column {\n  height:calc(var(--lx-h) / var(--zoom-level));\n}\n.lx-fit #columns-container .columns { width:calc(var(--lx-w) / var(--zoom-level)); }\n.lx-fit #columns-container [aria-label=\"horizontal buffer\"] { min-width:calc(var(--lx-w) / var(--zoom-level)) !important; }\n.lx-fit #columns-container.outline-mode .column { padding-inline:calc(16px / var(--zoom-level)); }\n.lx-fit #columns-container.outline-mode .lineage-card {\n  --lx-inset:min(calc(var(--node-indentation-width) * var(--lx-depth,0)),42px,calc(var(--node-width) * .2));\n  margin-left:var(--lx-inset) !important;\n  width:calc(var(--node-width) - var(--lx-inset));\n}\n.lx-fit #columns-container :is(.draggable,.content,.lng-prev,.editor-container,.cm-editor,.cm-scroller,.cm-contentContainer) {\n  min-width:0; max-width:100%; overflow-wrap:anywhere; box-sizing:border-box;\n}\n.lx-fit #columns-container .lng-prev :is(img,video,iframe,svg) { max-width:100%; }\n.lx-fit #columns-container .lng-prev img { height:auto; }\n.lx-fit #columns-container .lng-prev :is(pre,table,.table-wrapper) {\n  display:block; max-width:100%; overflow-x:auto; overscroll-behavior-x:contain;\n}\n.lx-fit #columns-container .lng-prev :is(a,p,li) { overflow-wrap:anywhere; }\n.lx-fit #columns-container :is(.editor-container,.lng-prev) { max-height:calc(var(--lx-h) * .78 / var(--zoom-level)); overflow-y:auto; }\n.lx-fit #columns-container .lineagex-preview-folded .lng-prev { max-height:4.8em; }\n.lx-dock,.lx-more,.lx-shade,.lx-close {display:none!important}\n.lineage-view.lx-narrow {\n  position:relative; isolation:isolate; overflow:hidden;\n  --lx-foot:calc(52px + env(safe-area-inset-bottom,0px));\n  --lx-top:calc(48px + env(safe-area-inset-top,0px));\n  --lx-usable:max(60px,calc(var(--lx-height) - var(--lx-foot) - var(--lx-top)));\n}\n.lx-narrow .lineage-main.lx-fit {\n  --lx-space:48px; margin-top:var(--lx-top); height:var(--lx-usable);\n  margin-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px);\n}\n.lx-narrow #columns-container {scroll-behavior:auto; overscroll-behavior-x:contain;}\n.lx-narrow .lineage-main .navigation-history-container {\n  top:-46px; left:3px; max-width:calc(100% - 54px); flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none;\n}\n.lx-narrow .lineage-main .controls-container {\n  top:-46px;right:3px;max-height:calc(var(--lx-usable) + 46px); overflow:auto;z-index:30;\n}\n.lx-narrow .controls-container .controls-toggle { display:block !important; }\n.lx-narrow .controls-container [data-visible=false] {display:none!important}\n.lx-narrow .lineage-main :is(.controls-container,.navigation-history-container) button {min-width:44px;min-height:44px;}\n.lx-narrow .lineage-main .zoom-buttons-container,\n.lx-narrow #columns-container .lineage-card .lineagex-create-arrow {display:none!important}\n.lx-narrow #columns-container .lineage-card .drag-handle {width:22px;left:-9px;}\n.lx-narrow #columns-container .lineage-card .lng-prev {padding-inline:16px 30px;}\n.lx-narrow #columns-container .lineage-card .cm-content {font-size:max(16px,var(--font-text-size,16px));}\n.lx-narrow > :is(.lx-dock,.lx-more:not([hidden])) {\n  display:flex!important;position:absolute;z-index:60;align-items:center;\n  left:0;right:0;top:calc(var(--lx-height) - var(--lx-foot));\n  box-sizing:border-box; background:var(--background-primary);color:var(--text-normal);\n  border-top:1px solid var(--background-modifier-border);height:var(--lx-foot);\n  padding:3px max(4px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px,env(safe-area-inset-left));\n  overflow:auto;scrollbar-width:none;\n}\n.lx-narrow .lx-action {\n  flex:1 0 44px;min-width:44px;height:44px;padding:0 3px;box-shadow:none;\n  font-size:18px;border:0;border-radius:9px;background:transparent;color:inherit;touch-action:manipulation;\n}\n.lx-narrow .lx-action:active,.lx-narrow .lx-action[aria-expanded=true] {background:var(--background-secondary);}\n.lx-narrow > .lx-more:not([hidden]) {\n  top:auto;bottom:calc(100% - var(--lx-height) + var(--lx-foot) + 4px);\n  height:auto; max-height:calc(var(--lx-height) - var(--lx-foot) - 12px);\n  left:auto;right:6px; width:min(340px,96%);padding:5px;flex-wrap:wrap;\n  border-radius:12px;box-shadow:0 6px 24px #0003;\n}\n.lx-narrow .lx-more .lx-action {font-size:13px;flex-basis:48%;white-space:normal;}\n.lx-narrow .lx-action[hidden] {display:none!important}\n.lineage-view.lx-narrow > :is(.sidebar,.lineage-right-sidebar) {\n  position:absolute;top:0;bottom:auto;height:var(--lx-height);z-index:82;\n  max-width:calc(100% - 52px);box-sizing:border-box;visibility:hidden;\n  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);\n}\n.lineage-view.lx-narrow > .sidebar {left:0; --sidebar-width:min(400px,100%)}\n.lineage-view.lx-narrow > .lineage-right-sidebar {right:0;}\n.lineage-view.lx-left > .sidebar,.lineage-view.lx-map > .lineage-right-sidebar { visibility:visible; }\n.lx-narrow .sidebar .resizer { display:none; }\n.lx-narrow .sidebar .sidebar-tabs-header .clickable-icon,.lx-narrow .sidebar .lineage-document-outline-row { min-width:44px;min-height:44px; }\n.lx-narrow .sidebar .lineage-document-outline-toggle {min-height:36px;min-width:28px;}\n.lx-narrow > button.lx-shade:not([hidden]) {\n  display:block!important;position:absolute;inset:0;z-index:80;width:100%;height:100%;\n  background:#10182966;border:0;border-radius:0;\n}\n.lx-narrow > button.lx-close:not([hidden]) {\n  display:block!important;position:absolute;z-index:84;top:calc(6px + env(safe-area-inset-top));\n  right:4px;width:44px;height:44px;padding:0;font-size:24px;\n  background:var(--background-primary);color:var(--text-normal);\n}\n.lx-map > button.lx-close {left:4px;right:auto;}\n.lx-narrow .controls-container .buttons-group { flex-shrink:0; }\n.lx-narrow .controls-container .lineage-view-button,\n.lx-narrow .navigation-history-container .lineage-view-button {\n  min-height:44px;min-width:44px;\n}\n.lx-narrow .lineage-main .lineage-modal {max-width:calc(var(--lx-w) - 16px);max-height:var(--lx-h);}\n.lx-narrow .lineage-main .column {overscroll-behavior-y:contain;}\n.lx-narrow .sidebar .lineage-document-outline-children {margin-inline-start:8px;padding-inline-start:2px;}\n.lx-narrow .sidebar .lineage-document-outline-toggle {min-height:44px;}\n.lx-narrow .sidebar .lineage-document-outline-toggle.is-empty {min-height:24px;}\n.lx-narrow .sidebar .lineage-document-outline-row {padding-block:0!important;}\n@media (pointer:coarse) {\n  .lineage-theme-modal button.lx-tone,.lineage-theme-modal .lineage-theme-option { min-height:44px; }\n  .lineage-theme-modal .lineage-theme-swatches {flex-wrap:wrap;max-width:48px;}\n}\n\n.lineage-view {  min-width:0; max-width:100%; }\n.lineage-view.lx-narrow { width:100%; box-sizing:border-box; }\n.lx-narrow .lx-more::after {\n  content:\"LineageX 0.11.3\"; flex:1 0 100%; text-align:center;\n  font-size:11px; opacity:.7; padding:4px 0;\n}\n@media (max-width:700px) {\n  .lineage-view .lineage-main:not(.lx-fit) #columns-container {\n    --node-width:calc((100vw - 100px) / var(--zoom-level,1));\n  }\n}\n";
+  // Preserve the preview's fallback styles for stale host CSS.
+  if(win.getComputedStyle(root).getPropertyValue("--lx-build").trim()!=="115" &&
+     !doc.querySelector("style[data-lineagex-mobile='115']")){
+    const fallbackStyle=doc.createElement("style");
+    fallbackStyle.dataset.lineagexMobile="115";
+    fallbackStyle.textContent="\n.lineage-view.lx-mobile-modes {--lx-top:48px;--lx-foot:48px}\n.lineage-view.lx-mobile-modes .navigation-history-container {max-width:calc(100% - 194px)!important}\n.lineage-view.lx-mobile-modes .breadcrumbs-container {display:none!important}\n.lineage-view button.lx-mode {\n position:absolute;z-index:45;right:51px;top:2px;height:44px;width:139px;\n display:flex;align-items:center;padding:3px;gap:2px;border-radius:12px;\n background:var(--background-secondary,#334155);color:var(--text-muted,#ddd);\n font-size:13px;font-weight:500;box-shadow:none;touch-action:manipulation;\n}\n.lineage-view button.lx-mode span {flex:1;padding:9px 5px;border-radius:9px}\n.lx-mode[aria-checked=false] span:first-child,.lx-mode[aria-checked=true] span:last-child {\n background:var(--interactive-accent,#3066ae);color:var(--text-on-accent,white)\n}\n.lineage-view.lx-free #columns-container {align-items:flex-start;overscroll-behavior:none;overflow:hidden!important}\n.lineage-view.lx-free #columns-container .columns {transform-origin:top left;flex-shrink:0}\n.lineage-view.lx-free:not(.lx-typing) #columns-container {touch-action:none}\n.lineage-view.lx-free #columns-container .column {scroll-behavior:auto!important}\n.lineage-view.lx-free #columns-container .column-buffer {min-height:calc(var(--lx-h) / var(--zoom-level) / 2)}\n.lineage-view.lx-mobile-modes .lx-more::after {content:\"LineageX 0.11.5\"}\n" + "/* src/styles/layout/columns.css */\n.lineage-view {\n  --node-gap: 2px;\n}\n.lineage-view .columns-container {\n  position: relative;\n  flex: 1;\n  height: 100%;\n  width: 100%;\n  display: flex;\n  align-items: center;\n  justify-content: start;\n  overflow-y: hidden;\n  overflow-x: auto;\n}\n.lineage-view .columns {\n  display: flex;\n  align-items: center;\n  transform: scale(var(--zoom-level));\n  height: calc(1 / var(--zoom-level) * 100vh);\n  width: calc(1 / var(--zoom-level) * 100vw);\n}\n.lineage-view .column {\n  min-width: fit-content;\n  height: calc(1 / var(--zoom-level) * 100vh);\n  overflow-y: scroll;\n  overflow-x: hidden;\n}\n.lineage-view .group {\n  display: flex;\n  flex-direction: column;\n  width: fit-content;\n  gap: var(--node-gap);\n  padding: 6px;\n}\n.lineage-view .group-has-active-child {\n  margin-bottom: 2px;\n}\n.lineage-view .group-has-active-child:last-child {\n  margin-bottom: 0;\n}\n\n/* Match the preview to the inline editor, retaining one empty line for input. */\n.lineage-view #columns-container .lineage-card .lng-prev {\n  box-sizing: border-box;\n  min-height: calc(1lh + 16px);\n  overflow-wrap: anywhere;\n}\n\n/* Size the canvas from its own pane. Never write fitted widths to settings. */\n.lineage-view .lineage-main { min-width:0; min-height:0; }\n.lineage-main.lx-fit {\n  --lx-pref:var(--node-width);\n  --lx-indent:var(--node-indentation-width,60px);\n  --lx-space:90px;\n}\n.lx-fit #columns-container {\n  --node-width:min(var(--lx-pref),max(1px,calc((var(--lx-w) - var(--lx-space)) / var(--zoom-level))));\n  --node-indentation-width:min(var(--lx-indent),14px);\n}\n.lx-fit #columns-container .columns,.lx-fit #columns-container .column {\n  height:calc(var(--lx-h) / var(--zoom-level));\n}\n.lx-fit #columns-container .columns { width:calc(var(--lx-w) / var(--zoom-level)); }\n.lx-fit #columns-container [aria-label=\"horizontal buffer\"] { min-width:calc(var(--lx-w) / var(--zoom-level)) !important; }\n.lx-fit #columns-container.outline-mode .column { padding-inline:calc(16px / var(--zoom-level)); }\n.lx-fit #columns-container.outline-mode .lineage-card {\n  --lx-inset:min(calc(var(--node-indentation-width) * var(--lx-depth,0)),42px,calc(var(--node-width) * .2));\n  margin-left:var(--lx-inset) !important;\n  width:calc(var(--node-width) - var(--lx-inset));\n}\n.lx-fit #columns-container :is(.draggable,.content,.lng-prev,.editor-container,.cm-editor,.cm-scroller,.cm-contentContainer) {\n  min-width:0; max-width:100%; overflow-wrap:anywhere; box-sizing:border-box;\n}\n.lx-fit #columns-container .lng-prev :is(img,video,iframe,svg) { max-width:100%; }\n.lx-fit #columns-container .lng-prev img { height:auto; }\n.lx-fit #columns-container .lng-prev :is(pre,table,.table-wrapper) {\n  display:block; max-width:100%; overflow-x:auto; overscroll-behavior-x:contain;\n}\n.lx-fit #columns-container .lng-prev :is(a,p,li) { overflow-wrap:anywhere; }\n.lx-fit #columns-container :is(.editor-container,.lng-prev) { max-height:calc(var(--lx-h) * .78 / var(--zoom-level)); overflow-y:auto; }\n.lx-fit #columns-container .lineagex-preview-folded .lng-prev { max-height:4.8em; }\n.lx-dock,.lx-more,.lx-shade,.lx-close {display:none!important}\n.lineage-view.lx-narrow {\n  position:relative; isolation:isolate; overflow:hidden;\n  --lx-foot:calc(52px + env(safe-area-inset-bottom,0px));\n  --lx-top:calc(48px + env(safe-area-inset-top,0px));\n  --lx-usable:max(60px,calc(var(--lx-height) - var(--lx-foot) - var(--lx-top)));\n}\n.lx-narrow .lineage-main.lx-fit {\n  --lx-space:48px; margin-top:var(--lx-top); height:var(--lx-usable);\n  margin-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px);\n}\n.lx-narrow #columns-container {scroll-behavior:auto; overscroll-behavior-x:contain;}\n.lx-narrow .lineage-main .navigation-history-container {\n  top:-46px; left:3px; max-width:calc(100% - 54px); flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none;\n}\n.lx-narrow .lineage-main .controls-container {\n  top:-46px;right:3px;max-height:calc(var(--lx-usable) + 46px); overflow:auto;z-index:30;\n}\n.lx-narrow .controls-container .controls-toggle { display:block !important; }\n.lx-narrow .controls-container [data-visible=false] {display:none!important}\n.lx-narrow .lineage-main :is(.controls-container,.navigation-history-container) button {min-width:44px;min-height:44px;}\n.lx-narrow .lineage-main .zoom-buttons-container,\n.lx-narrow #columns-container .lineage-card .lineagex-create-arrow {display:none!important}\n.lx-narrow #columns-container .lineage-card .drag-handle {width:22px;left:-9px;}\n.lx-narrow #columns-container .lineage-card .lng-prev {padding-inline:16px 30px;}\n.lx-narrow #columns-container .lineage-card .cm-content {font-size:max(16px,var(--font-text-size,16px));}\n.lx-narrow > :is(.lx-dock,.lx-more:not([hidden])) {\n  display:flex!important;position:absolute;z-index:60;align-items:center;\n  left:0;right:0;top:calc(var(--lx-height) - var(--lx-foot));\n  box-sizing:border-box; background:var(--background-primary);color:var(--text-normal);\n  border-top:1px solid var(--background-modifier-border);height:var(--lx-foot);\n  padding:3px max(4px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px,env(safe-area-inset-left));\n  overflow:auto;scrollbar-width:none;\n}\n.lx-narrow .lx-action {\n  flex:1 0 44px;min-width:44px;height:44px;padding:0 3px;box-shadow:none;\n  font-size:18px;border:0;border-radius:9px;background:transparent;color:inherit;touch-action:manipulation;\n}\n.lx-narrow .lx-action:active,.lx-narrow .lx-action[aria-expanded=true] {background:var(--background-secondary);}\n.lx-narrow > .lx-more:not([hidden]) {\n  top:auto;bottom:calc(100% - var(--lx-height) + var(--lx-foot) + 4px);\n  height:auto; max-height:calc(var(--lx-height) - var(--lx-foot) - 12px);\n  left:auto;right:6px; width:min(340px,96%);padding:5px;flex-wrap:wrap;\n  border-radius:12px;box-shadow:0 6px 24px #0003;\n}\n.lx-narrow .lx-more .lx-action {font-size:13px;flex-basis:48%;white-space:normal;}\n.lx-narrow .lx-action[hidden] {display:none!important}\n.lineage-view.lx-narrow > :is(.sidebar,.lineage-right-sidebar) {\n  position:absolute;top:0;bottom:auto;height:var(--lx-height);z-index:82;\n  max-width:calc(100% - 52px);box-sizing:border-box;visibility:hidden;\n  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);\n}\n.lineage-view.lx-narrow > .sidebar {left:0; --sidebar-width:min(400px,100%)}\n.lineage-view.lx-narrow > .lineage-right-sidebar {right:0;}\n.lineage-view.lx-left > .sidebar,.lineage-view.lx-map > .lineage-right-sidebar { visibility:visible; }\n.lx-narrow .sidebar .resizer { display:none; }\n.lx-narrow .sidebar .sidebar-tabs-header .clickable-icon,.lx-narrow .sidebar .lineage-document-outline-row { min-width:44px;min-height:44px; }\n.lx-narrow .sidebar .lineage-document-outline-toggle {min-height:36px;min-width:28px;}\n.lx-narrow > button.lx-shade:not([hidden]) {\n  display:block!important;position:absolute;inset:0;z-index:80;width:100%;height:100%;\n  background:#10182966;border:0;border-radius:0;\n}\n.lx-narrow > button.lx-close:not([hidden]) {\n  display:block!important;position:absolute;z-index:84;top:calc(6px + env(safe-area-inset-top));\n  right:4px;width:44px;height:44px;padding:0;font-size:24px;\n  background:var(--background-primary);color:var(--text-normal);\n}\n.lx-map > button.lx-close {left:4px;right:auto;}\n.lx-narrow .controls-container .buttons-group { flex-shrink:0; }\n.lx-narrow .controls-container .lineage-view-button,\n.lx-narrow .navigation-history-container .lineage-view-button {\n  min-height:44px;min-width:44px;\n}\n.lx-narrow .lineage-main .lineage-modal {max-width:calc(var(--lx-w) - 16px);max-height:var(--lx-h);}\n.lx-narrow .lineage-main .column {overscroll-behavior-y:contain;}\n.lx-narrow .sidebar .lineage-document-outline-children {margin-inline-start:8px;padding-inline-start:2px;}\n.lx-narrow .sidebar .lineage-document-outline-toggle {min-height:44px;}\n.lx-narrow .sidebar .lineage-document-outline-toggle.is-empty {min-height:24px;}\n.lx-narrow .sidebar .lineage-document-outline-row {padding-block:0!important;}\n@media (pointer:coarse) {\n  .lineage-theme-modal button.lx-tone,.lineage-theme-modal .lineage-theme-option { min-height:44px; }\n  .lineage-theme-modal .lineage-theme-swatches {flex-wrap:wrap;max-width:48px;}\n}\n\n.lineage-view {  min-width:0; max-width:100%; }\n.lineage-view.lx-narrow { width:100%; box-sizing:border-box; }\n.lx-narrow .lx-more::after {\n  content:\"LineageX 0.11.5\"; flex:1 0 100%; text-align:center;\n  font-size:11px; opacity:.7; padding:4px 0;\n}\n@media (max-width:700px) {\n  .lineage-view .lineage-main:not(.lx-fit) #columns-container {\n    --node-width:calc((100vw - 100px) / var(--zoom-level,1));\n  }\n}\n\n.theme-light .lineage-theme-default .lineage-view {\n  --background-container: var(--lineage-legacy-container-light, #edf1f6);\n  --background-active-node: #ffffff;\n  --background-active-parent: var(--lineage-legacy-branch-light, #dce6f2);\n  --color-active-parent: var(--lineage-legacy-text-light, #293846);\n  --background-primary: #ffffff;\n  --background-secondary: #edf1f6;\n  --background-modifier-border: #b6c1ce;\n  --text-normal: #25313d;\n  --text-muted: #495869;\n  --text-faint: #526276;\n  --lineage-accent: #176b70;\n  --lineage-accent-faint: #518a8d;\n  --lineage-color-selection: #315fa2;\n  --lineage-color-selection-faint: #5e83b2;\n  --link-color: #155889;\n  --link-color-hover: #123e69;\n  background-image: none;\n}\n.theme-dark .lineage-theme-default .lineage-view {\n  --background-container: var(--lineage-legacy-container-dark, #373d4c);\n  --background-active-parent: var(--lineage-legacy-branch-dark, #5b637a);\n  --color-active-parent: var(--lineage-legacy-text-dark, #ececec);\n}\n.theme-light .lineage-theme-graphite .lineage-view {\n  --background-container: #edeef1;\n  --background-active-node: #ffffff;\n  --background-active-parent: #dce0e6;\n  --color-active-parent: #29313e;\n  --text-normal: #202630;\n  --text-muted: #414e60;\n  --text-faint: #536176;\n  --background-primary: #ffffff;\n  --background-secondary: #edeef1;\n  --background-modifier-border: #bcc4cf;\n  --lineage-accent: #315fa2;\n  --lineage-accent-faint: #6889b5;\n  --lineage-color-selection: #315fa2;\n  --lineage-color-selection-faint: #6889b5;\n  --link-color: #25528f;\n  --link-color-hover: #1d416c;\n  --lineage-theme-shadow: 0 4px 14px rgba(34, 43, 61, 0.13);\n  --lineage-sibling-surface: color-mix(in srgb, var(--background-active-parent) 90%, var(--background-container));\n  background-image:\n    linear-gradient(\n      135deg,\n      #f8f9fa,\n      #edeef1);\n}\n.theme-light .lineage-theme-nord .lineage-view {\n  --background-container: #e5e9f0;\n  --background-active-node: #f8fafc;\n  --background-active-parent: #d6e0e9;\n  --color-active-parent: #263648;\n  --text-normal: #263648;\n  --text-muted: #42566b;\n  --text-faint: #506478;\n  --background-primary: #f8fafc;\n  --background-secondary: #e5e9f0;\n  --background-modifier-border: #aebdcb;\n  --lineage-accent: #386b7b;\n  --lineage-accent-faint: #6490a0;\n  --lineage-color-selection: #386b7b;\n  --lineage-color-selection-faint: #6490a0;\n  --link-color: #24566f;\n  --link-color-hover: #174458;\n  --lineage-theme-shadow: 0 4px 14px rgba(35, 54, 72, 0.14);\n  background-image:\n    linear-gradient(\n      135deg,\n      #f0f3f8,\n      #e5e9f0);\n}\n.theme-light .lineage-theme-paper .lineage-view {\n  --background-container: #eee5d7;\n  --background-active-node: #fbf5e8;\n  --background-active-parent: #e5d7c2;\n  --color-active-parent: #3d3328;\n  --text-normal: #2d261e;\n  --text-muted: #615346;\n  --text-faint: #68594c;\n  --background-secondary: #eee5d7;\n  --lineage-accent: #815024;\n  --lineage-accent-faint: #af8053;\n  --link-color: #73401e;\n  --link-color-hover: #623017;\n  background-image:\n    radial-gradient(\n      circle at top left,\n      #fbf5e8,\n      #eee5d7);\n}\n.theme-light .lineage-theme-sage .lineage-view {\n  --background-container: #eaf1e9;\n  --background-active-node: #f8fcf8;\n  --background-active-parent: #d7e7d8;\n  --color-active-parent: #264636;\n  --text-normal: #203d2c;\n  --text-muted: #425e4b;\n  --text-faint: #506b56;\n  --background-primary: #f8fcf8;\n  --background-secondary: #eaf1e9;\n  --background-modifier-border: #a8c0ab;\n  --lineage-accent: #39724f;\n  --lineage-accent-faint: #6b9778;\n  --lineage-color-selection: #39724f;\n  --lineage-color-selection-faint: #6b9778;\n  --link-color: #2c5e40;\n  --link-color-hover: #214e34;\n  --lineage-theme-shadow: 0 4px 14px rgba(32, 61, 44, 0.13);\n  background-image:\n    linear-gradient(\n      135deg,\n      #f3f8f2,\n      #eaf1e9);\n}\n.theme-light .lineage-theme-contrast .lineage-view {\n  --background-container: #f3f3f3;\n  --background-active-node: #ffffff;\n  --background-active-parent: #e3e3e3;\n  --color-active-parent: #101010;\n  --text-normal: #101010;\n  --text-muted: #363636;\n  --text-faint: #454545;\n  --background-primary: #ffffff;\n  --background-secondary: #f3f3f3;\n  --background-modifier-border: #6c6c6c;\n  --lineage-accent: #765300;\n  --lineage-accent-faint: #a58a43;\n  --lineage-color-selection: #765300;\n  --lineage-color-selection-faint: #a58a43;\n  --link-color: #6b4900;\n  --link-color-hover: #4a3300;\n  --lineage-theme-shadow: 0 0 0 1px #6c6c6c;\n  background-image: none;\n}\n.theme-light .lineage-theme-gingko .lineage-view {\n  --background-container: #e7f2f9;\n  --background-active-node: #f7fbff;\n  --background-active-parent: #cee5f3;\n  --color-active-parent: #14324a;\n  --text-normal: #17364b;\n  --text-muted: #385970;\n  --text-faint: #47677e;\n  --background-primary: #f7fbff;\n  --background-secondary: #e7f2f9;\n  --background-modifier-border: #a4c5da;\n  --lineage-accent: #397525;\n  --lineage-accent-faint: #749d63;\n  --lineage-color-selection: #985515;\n  --lineage-color-selection-faint: #b78a5c;\n  --link-color: #0b5c99;\n  --link-color-hover: #083d66;\n  --lineage-theme-shadow: 0 3px 8px rgba(20, 54, 75, 0.15);\n  background-image: none;\n}\n.theme-dark .lineage-theme-paper .lineage-view {\n  --background-container: #302820;\n  --background-active-node: #43382d;\n  --background-active-parent: #504234;\n  --color-active-parent: #f1e8dc;\n  --text-normal: #f8efe2;\n  --text-muted: #ddcdbb;\n  --text-faint: #bca990;\n  --background-primary: #43382d;\n  --background-secondary: #302820;\n  --background-modifier-border: #685642;\n  --lineage-accent: #dda873;\n  --lineage-accent-faint: #a87d54;\n  --lineage-color-selection: #e4b27f;\n  --lineage-color-selection-faint: #a87d54;\n  --link-color: #edb887;\n  --link-color-hover: #ffd1a4;\n  --lineage-theme-shadow: 0 4px 12px rgba(0,0,0,0.28);\n  background-image:\n    radial-gradient(\n      circle at top left,\n      #44382c,\n      #302820);\n}\n.theme-dark .lineage-theme-gingko .lineage-view {\n  --background-container: #173047;\n  --background-active-node: #304d61;\n  --background-active-parent: #244761;\n  --color-active-parent: #e3eff7;\n  --text-normal: #f1f7fa;\n  --text-muted: #c1d6e3;\n  --text-faint: #a2bdce;\n  --background-primary: #304d61;\n  --background-secondary: #173047;\n  --background-modifier-border: #526e82;\n  --lineage-accent: #a8d769;\n  --lineage-accent-faint: #779c4d;\n  --lineage-color-selection: #ffc078;\n  --lineage-color-selection-faint: #a87540;\n  --link-color: #a2d4f8;\n  --link-color-hover: #cff0ff;\n  --lineage-theme-shadow: 0 4px 12px rgba(0,0,0,0.28);\n  background-image: none;\n}\n.lineage-view {\n  color: var(--text-normal);\n  --lineage-control-bg: color-mix(in srgb, var(--background-primary) 90%, var(--background-container));\n  --lineage-control-hover: color-mix(in srgb, var(--background-primary) 78%, var(--background-active-parent));\n  --lineage-control-active: color-mix(in srgb, var(--background-primary) 86%, var(--lineage-accent));\n  --lineage-control-fg: var(--text-normal);\n  --interactive-normal: var(--lineage-control-bg);\n  --interactive-hover: var(--lineage-control-hover);\n  --icon-color: var(--lineage-control-fg);\n  --icon-color-hover: var(--lineage-control-fg);\n  --icon-color-active: var(--lineage-control-fg);\n}\n.theme-light .lineage-view {\n  color-scheme: light;\n  --lineage-branch-surface: color-mix(in srgb, var(--background-active-node) 94%, var(--lineage-accent) 6%);\n  --lineage-sibling-opacity: 0.92;\n}\n.theme-dark .lineage-view {\n  color-scheme: dark;\n  --lineage-branch-surface: color-mix(in srgb, var(--background-active-node) 94%, var(--lineage-accent) 6%);\n}\n.theme-light .lineage-theme-graphite .lineage-view {\n  --lineage-sibling-opacity: 0.92;\n}\n.lineage-view .lineage-card {\n  color: var(--text-normal);\n}\n.lineage-view .buttons-group {\n  background: var(--lineage-control-bg);\n  border: 1px solid var(--background-modifier-border);\n  box-shadow: none;\n}\n.lineage-view .lineage-view-button {\n  background-color: var(--lineage-control-bg) !important;\n  color: var(--lineage-control-fg) !important;\n}\n.lineage-view .lineage-view-button svg {\n  opacity: 1;\n}\n.lineage-view .lineage-view-button:not(:disabled):hover,\n.lineage-view .sidebar-tabs-header .clickable-icon:hover {\n  background-color: var(--lineage-control-hover) !important;\n}\n.lineage-view .lineage-view-button[data-active=true],\n.lineage-view .sidebar-tabs-header .clickable-icon--active {\n  background-color: var(--lineage-control-active) !important;\n  color: var(--lineage-control-fg) !important;\n  box-shadow: inset 0 -2px 0 var(--lineage-accent) !important;\n}\n.lineage-view .lineage-view-button:disabled {\n  color: var(--lineage-control-fg) !important;\n  opacity: 0.45;\n}\n.lineage-view .lineage-view-button:focus-visible,\n.lineage-view .sidebar-tabs-header .clickable-icon:focus-visible {\n  outline: 2px solid var(--lineage-accent);\n  outline-offset: -2px;\n}\n.lineage-view .sidebar,\n.lineage-view .lineage-right-sidebar,\n.lineage-view .minimap-container {\n  background-color: var(--background-secondary);\n  background-blend-mode: normal;\n  color: var(--lineage-control-fg);\n}\n.theme-light .lineage-view .sidebar-tabs-header .clickable-icon,\n.theme-dark .lineage-view .sidebar-tabs-header .clickable-icon {\n  color: var(--lineage-control-fg) !important;\n}\n.lineage-view .lineage-branch-nav {\n  background: var(--lineage-control-bg);\n}\n.lineage-view .lineage-floating-button {\n  color: var(--control-fg, var(--text-normal)) !important;\n  background: var(--lineage-control-bg) !important;\n  border: 1px solid var(--background-modifier-border) !important;\n}\n.lineage-view .lineage-card:hover .lineage-floating-button,\n.lineage-view .lineage-floating-button:focus-visible {\n  opacity: 1;\n}\n.lineage-view .lineage-floating-button:hover {\n  opacity: 1;\n  background-color: var(--lineage-control-hover) !important;\n}\n.lineage-view .lineage-connection-path {\n  stroke: var(--lineage-accent-faint);\n}\n.lineage-view .lineage-connection-path.is-active {\n  stroke: var(--lineage-accent);\n}\n.lineage-view .lineage-connection-dot {\n  fill: var(--lineage-accent-faint);\n}\n.lineage-view .lineage-connection-dot.is-active {\n  fill: var(--lineage-accent);\n}\n.theme-light .lineage-view .scroll-indicator {\n  background-color: var(--text-muted);\n}\n.theme-dark .lineage-view,\n.theme-dark .lineage-theme-graphite .lineage-view {\n  --lineage-sibling-opacity: 0.96;\n}\n\n/* src/styles/layout/compact.css */\n/* Two palettes introduced by the 0.11.3 preview remain available in both appearances. */\nbody.theme-dark .lineage-theme-mist .lineage-view {\n  --background-container:#233341; --background-active-node:#304758;\n  --background-active-parent:#3b5365; --background-primary:#304758;\n  --background-secondary:#233341; --background-modifier-border:#657e92;\n  --color-active-parent:#e7f2fc; --text-normal:#edf5fc; --text-muted:#c6d9eb;\n  --text-faint:#b5ccdf; --lineage-accent:#a5cfff; --lineage-accent-faint:#7ca6d0;\n  --link-color:#a5cfff; --link-color-hover:#d3eaff;\n  --lineage-color-selection:#a5cfff; --lineage-color-selection-faint:#7ca6d0;\n  --lineage-sibling-surface:#3b5365; --lineage-branch-surface:#304758;\n  --lx-shadow:0 3px 8px #0004; background-image:none;\n}\nbody.theme-dark .lineage-theme-mint .lineage-view {\n  --background-container:#20362e; --background-active-node:#304a3e;\n  --background-active-parent:#3c584a; --background-primary:#304a3e;\n  --background-secondary:#20362e; --background-modifier-border:#6a8c7c;\n  --color-active-parent:#e1f3ea; --text-normal:#edf9f2; --text-muted:#c8e3d4;\n  --text-faint:#b4d2c2; --lineage-accent:#a1e2c2; --lineage-accent-faint:#7db69b;\n  --link-color:#a1e2c2; --link-color-hover:#d2f6e2;\n  --lineage-color-selection:#a1e2c2; --lineage-color-selection-faint:#7db69b;\n  --lineage-sibling-surface:#3c584a; --lineage-branch-surface:#304a3e;\n  --lx-shadow:0 3px 8px #0004; background-image:none;\n}\nbody.theme-light .lineage-theme-mist .lineage-view { --background-secondary:#d3dfea; }\nbody.theme-light .lineage-theme-mint .lineage-view { --background-secondary:#d3e4dc; }\nbody.theme-dark .lineage-theme-paper .lineage-view { --lx-shadow:0 3px 8px #0004; }\n.lineage-view { --lx-frame:var(--lineage-accent); }\nbody.theme-dark .lineage-theme-gingko .lineage-view { --lx-frame:var(--lineage-accent); }\nbody.theme-light .lineage-theme-gingko .lineage-view { --lx-frame:var(--lineage-accent); }\n.lineage-view .sidebar .sidebar-tabs-header .clickable-icon {\n  color:var(--lineage-control-fg) !important;\n}\n.lineage-view .lx-dock,.lineage-view .lx-more {\n  background:var(--lineage-control-bg); color:var(--lineage-control-fg);\n}\n\n/* 0.11.5: a stable reading column on phones and narrow mobile panes.\n   Desktop and wide tablet retain the 0.11.3 board, features and saved zoom. */\n.lineage-view { --lx-build:114; }\n.workspace-leaf-content[data-type=\"lineagex\"] > .lx-reading-host, .lx-reading-host {\n  box-sizing:border-box; padding-inline:0!important; padding-top:0!important;\n  border-radius:0!important; overflow:hidden!important;\n}\n.lineage-view.lx-reading {\n  --zoom-level:1; --lx-top:48px; --lx-foot:48px; min-height:0;\n  border-radius:0!important;\n}\n.lineage-view.lx-reading .lineage-main.lx-fit {\n  --lx-space:12px; margin-inline:0; min-width:0;\n}\n.lineage-view.lx-reading #columns-container {\n  width:100%; overflow:hidden!important; touch-action:pan-x pan-y;\n  scroll-behavior:auto!important;\n}\n.lineage-view.lx-reading #columns-container .columns {\n  transform:none!important; display:block; width:100%; height:100%; min-width:0;\n}\n.lineage-view.lx-reading #columns-container [aria-label=\"horizontal buffer\"] {\n  display:none!important;\n}\n.lineage-view.lx-reading #columns-container .column {\n  box-sizing:border-box; width:100%; min-width:0; max-width:100%; height:100%;\n  padding:4px 6px 12px!important; overflow-x:hidden; overflow-y:auto;\n  scroll-behavior:auto!important; overflow-anchor:none;\n}\n.lineage-view.lx-reading #columns-container .column:not(.lx-reading-current) {\n  display:none!important;\n}\n.lineage-view.lx-reading #columns-container .column-buffer {\n  height:0!important; min-width:0!important;\n}\n.lineage-view.lx-reading #columns-container .group {\n  box-sizing:border-box; width:100%; max-width:100%; padding:0!important;\n  margin:0 0 8px!important; gap:12px!important; box-shadow:none!important;\n}\n.lineage-view.lx-reading #columns-container:not(.outline-mode) .column .group::before { display:none!important; }\n.lineage-view.lx-reading #columns-container:not(.outline-mode) .column .group .lineage-card {\n  width:100%; max-width:100%; border-radius:8px!important;\n}\n.lineage-view.lx-reading #columns-container .lineage-card {\n  box-sizing:border-box; min-height:0; transform:none!important; outline-offset:-2px;\n}\n.lineage-view.lx-reading #columns-container .lineage-card .lng-prev {\n  min-height:0; max-height:none; overflow-y:visible; padding-inline:12px 12px;\n}\n.lineage-view.lx-reading #columns-container .lineagex-preview-folded .lng-prev {max-height:4.8em; overflow-y:hidden;}\n.lineage-view.lx-reading #columns-container .lineage-card .editor-container {\n  max-height:calc(var(--lx-h) * .78);\n}\n.lineage-view.lx-reading #columns-container .lineage-card :is(.active-node-bridge,.active-parent-bridge-right,.active-parent-bridge-left,.lineagex-branch-link) {display:none!important;}\n/* Keep the newest drag handle available, but entirely inside the card. */\n.lineage-view.lx-reading #columns-container .lineage-card .drag-handle { left:0; width:12px; }\n.lineage-view.lx-reading #columns-container.outline-mode .lineage-card {\n  --lx-inset:min(calc(var(--node-indentation-width) * var(--lx-depth,0)),36px);\n  margin-left:var(--lx-inset)!important; width:calc(100% - var(--lx-inset));\n}\n.lineage-view.lx-reading .navigation-history-container button,\n.lineage-view.lx-reading .controls-container button { width:44px!important;height:44px!important; }\n.lineage-view.lx-reading .breadcrumbs-container {display:none!important;}\n.lineage-view .lx-reading-step,.lineage-view .lx-reading-add {display:none!important;}\n.lineage-view.lx-reading .lx-reading-step,.lineage-view.lx-reading .lx-reading-add {display:inline-flex!important;align-items:center;justify-content:center;}\n.lineage-view.lx-reading .lx-quick-add,.lineage-view.lx-reading .lx-board-zoom {display:none!important;}\n.lineage-view.lx-reading .lx-dock .lx-action { flex:1 1 44px; }\n.lineage-view.lx-reading .lx-action:disabled {opacity:.35;cursor:default;}\n.lineage-view.lx-reading .lx-more::after {content:\"LineageX 0.11.5\";}\n\n.lineage-view.lx-reading #columns-container:not(.outline-mode) .column .group {gap:12px!important;}\n";
     doc.head.appendChild(fallbackStyle);
   }
   const bar=make("lx-dock"), menu=make("lx-more"), shade=make("lx-shade","button");
   shade.type="button"; shade.setAttribute("aria-label","Закрыть панель");
   const close=make("lx-close","button");
   close.type="button"; close.textContent="×"; close.setAttribute("aria-label","Закрыть панель");
+
+  const cancelRestore=()=>{if(restoreFrame)win.cancelAnimationFrame(restoreFrame);restoreFrame=0;};
+  const keyMode="lineagex.phone.mode",keyZoom="lineagex.phone.zoom";
+  const read=k=>{try{return win.localStorage.getItem(k)}catch{return null}};
+  const save=(k,v)=>{try{win.localStorage.setItem(k,v)}catch{}};
+  const clamp=z=>Math.min(2,Math.max(.35,z));
+  let free=false, wantsMap=read(keyMode)==="map", scale=clamp(Number(read(keyZoom))||.75);
+  const mode=doc.createElement("button");
+  mode.type="button";mode.className="lx-mode";mode.setAttribute("role","switch");
+  mode.setAttribute("aria-label","Режим карты");
+  for(const name of ["Чтение","Карта"])make("","span",mode).textContent=name;
+  on(mode,"click",e=>{
+    e.stopPropagation();
+    if(isEditing(view))saveNodeContent(view);
+    wantsMap=!wantsMap;save(keyMode,wantsMap?"map":"read");
+    gesture=null;setMenu(false);resizeNow();realign();
+  });
+  const getTargets=()=>{
+    if(prefs().outlineMode) return {parent:null,child:null};
+    const state=view.viewStore.getValue();
+    const columns=view.documentStore.getValue().document.columns;
+    const active=state.document.activeNode;
+    const group=findGroupByNodeId(columns,active);
+    const parent=group && findGroupByNodeId(columns,group.parentId) ? group.parentId : null;
+    const child=findGroupByParentId(columns,active)?.group.nodes[0] ?? null;
+    const usable=id=>id && (!state.search.query || state.search.showAllNodes || state.search.results.has(id)) ? id : null;
+    return {parent:usable(parent),child:usable(child)};
+  };
+  const navigateReading=direction=>{
+    if(!reading || isEditing(view))return false;
+    const id=getTargets()[direction];
+    if(!id)return false;
+    view.viewStore.dispatch({type:"view/set-active-node/mouse",payload:{id}});
+    return true;
+  };
+  const selectColumn=()=>{
+    if(!board || !reading)return null;
+    const state=view.viewStore.getValue().document;
+    const active=board.querySelector(".lineage-card.active-node");
+    const columns=Array.from(board.querySelectorAll(".columns > .column"));
+    const column=active?.closest(".column") || columns.find(c=>c.id===state.activeBranch.column) || columns[0] || null;
+    for(const c of columns)c.classList.toggle("lx-reading-current",c===column);
+    currentColumn=column;
+    if(board.scrollLeft)board.scrollLeft=0;
+    return column;
+  };
   const focusCard=()=>{
-    if(!narrow || disposed) return;
+    if(!narrow || disposed || !board?.isConnected) return;
+    if(reading)selectColumn();
     const card=board.querySelector(".lineage-card.active-node");
-    if(!card) return;
+    if(!card || !card.getClientRects().length) return;
     const r=card.getBoundingClientRect(), box=board.getBoundingClientRect();
-    const dx=(r.left+r.right-box.left-box.right)/2;
-    if(Math.abs(dx)>1) board.scrollBy({left:dx,behavior:"instant"});
-    if(isEditing(view)){
-      const caret=card.querySelector(".cm-cursor") || card.querySelector(".editor-container");
-      if(caret){
-        const bounds=caret.getBoundingClientRect();
-        if(bounds.bottom>box.bottom || bounds.top<box.top)
-          caret.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
-      }
+    if(!reading){
+      const dx=(r.left+r.right-box.left-box.right)/2;
+      if(Math.abs(dx)>1)board.scrollBy({left:dx,behavior:"instant"});
     }
     const col=card.closest(".column");
-    if(col && !isEditing(view) && (r.top<box.top || r.bottom>box.bottom))
-      col.scrollTop+=r.top-box.top-Math.max(8,(box.height-r.height)/2);
+    if(isEditing(view)){
+      const caret=card.querySelector(".cm-cursor") || card.querySelector(".editor-container");
+      if(caret && col){
+        const bounds=caret.getBoundingClientRect();
+        if(reading){
+          if(bounds.top<box.top)col.scrollTop+=bounds.top-box.top-4;
+          else if(bounds.bottom>box.bottom)col.scrollTop+=bounds.bottom-box.bottom+4;
+        }else if(bounds.bottom>box.bottom || bounds.top<box.top)
+          caret.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
+      }
+    }else if(col){
+      if(reading){
+        // Long notes are not forced back to the beginning if already visible.
+        if(r.height>=box.height-8 && r.top<box.bottom && r.bottom>box.top)return;
+        if(r.top<box.top+4)col.scrollTop+=r.top-box.top-4;
+        else if(r.bottom>box.bottom-4)col.scrollTop+=Math.min(r.top-box.top-4,r.bottom-box.bottom+4);
+      }else if(free){
+        col.scrollTop+=(r.top-box.top-Math.max(8,(box.height-r.height)/2))/scale;
+      }else if(r.top<box.top || r.bottom>box.bottom)
+        col.scrollTop+=r.top-box.top-Math.max(8,(box.height-r.height)/2);
+    }
   };
   const realign=()=>{
     win.clearTimeout(timer);
-    timer=win.setTimeout(focusCard,180);
+    if(focusFrame)win.cancelAnimationFrame(focusFrame);
+    if(reading){focusFrame=win.requestAnimationFrame(()=>{focusFrame=0;focusCard();});}
+    else timer=win.setTimeout(focusCard,180);
   };
   const panels=()=>{
     const s=prefs();
@@ -35759,156 +35897,256 @@ var watchViewSize = (view) => {
     shade.hidden=close.hidden=!narrow || !(s.showLeftSidebar || s.showMinimap);
   };
   const dismiss=()=>{
-    if(!narrow) return;
-    if(prefs().showLeftSidebar) settings.dispatch({type:"view/left-sidebar/toggle"});
-    if(prefs().showMinimap) settings.dispatch({type:"settings/view/toggle-minimap"});
-    realign();
+    if(!narrow)return;
+    if(prefs().showLeftSidebar)settings.dispatch({type:"view/left-sidebar/toggle"});
+    if(prefs().showMinimap)settings.dispatch({type:"settings/view/toggle-minimap"});
+    if(!reading)realign();
   };
-  for(const el of [shade,close]) on(el,"click",dismiss);
+  for(const el of [shade,close])on(el,"click",dismiss);
   const action=(parent,text,label,fn)=>{
     const b=make("lx-action","button",parent);
     b.type="button"; b.textContent=text; b.title=label; b.setAttribute("aria-label",label);
     on(b,"mousedown",e=>e.preventDefault());
-    on(b,"click",e=>{
-      e.stopPropagation();
-      if(b!==more) setMenu(false);
-      fn();
-    });
+    on(b,"click",e=>{e.stopPropagation();if(b!==more)setMenu(false);fn();});
     return b;
   };
-  const setMenu=open=>{ menuOpen=open; menu.hidden=!open; more.setAttribute("aria-expanded",String(open)); };
-  action(bar,"☷","Структура",()=>{if(isEditing(view)) saveNodeContent(view); toggleDocumentStructure(view);});
+  const setMenu=open=>{menuOpen=open;menu.hidden=!open;more.setAttribute("aria-expanded",String(open));};
+  const parentStep=action(bar,"‹","Родительская карточка",()=>navigateReading("parent"));
+  parentStep.classList.add("lx-reading-step");
+  action(bar,"☷","Структура",()=>{if(isEditing(view))saveNodeContent(view);toggleDocumentStructure(view);});
   const edit=action(bar,"✎","Редактировать",()=>{
-    if(isEditing(view)) saveNodeContent(view);
+    if(isEditing(view))saveNodeContent(view);
     else {
       const id=view.viewStore.getValue().document.activeNode;
-      if(id) enableEditModeInMainSplit(view,id);
+      if(id)enableEditModeInMainSplit(view,id);
     }
   });
-  for(const [direction,text,label] of [["up","+↑","Добавить выше"],["down","+↓","Добавить ниже"],["right","+→","Добавить дочернюю"]])
-    action(bar,text,label,()=>saveNodeAndInsertNode(view,direction));
+  const addEntries=[["up","+↑","Добавить выше"],["down","+↓","Добавить ниже"],["right","+→","Добавить дочернюю"]];
+  for(const [direction,text,label] of addEntries)
+    action(bar,text,label,()=>saveNodeAndInsertNode(view,direction)).classList.add("lx-quick-add");
+  const childStep=action(bar,"›","Дочерние карточки",()=>navigateReading("child"));
+  childStep.classList.add("lx-reading-step");
   const more=action(bar,"•••","Другие действия",()=>setMenu(!menuOpen));
   setMenu(false);
+  for(const [direction,text,label] of addEntries)
+    action(menu,label,label,()=>saveNodeAndInsertNode(view,direction)).classList.add("lx-reading-add");
   for(const [direction,label] of [["up","Переместить выше"],["down","Переместить ниже"],["right","Вложить"],["left","На уровень выше"]])
     action(menu,label,label,()=>moveNode(view,direction));
-  action(menu,"Мини-карта","Мини-карта",()=>{if(isEditing(view)) saveNodeContent(view); settings.dispatch({type:"settings/view/toggle-minimap"});});
+  action(menu,"Мини-карта","Мини-карта",()=>{if(isEditing(view))saveNodeContent(view);settings.dispatch({type:"settings/view/toggle-minimap"});});
   action(menu,"Темы","Темы",()=>openThemePickerModal(view.plugin));
-  action(menu,"Масштаб 100%","Сбросить масштаб",()=>settings.dispatch({type:"settings/view/set-zoom-level",payload:{value:1}}));
-  const cancel=action(menu,"Отменить правки","Отменить правки",()=>{ if(isEditing(view)){ cancelChanges(view); if(isEditing(view)) setMenu(true); } });
+  action(menu,"Масштаб 100%","Сбросить масштаб",()=>{if(free){scale=1;save(keyZoom,scale);resizeNow();realign()}else settings.dispatch({type:"settings/view/set-zoom-level",payload:{value:1}})}).classList.add("lx-board-zoom");
+  const cancel=action(menu,"Отменить правки","Отменить правки",()=>{if(isEditing(view)){cancelChanges(view);if(isEditing(view))setMenu(true);}});
   const syncEditor=()=>{
     const state=view.viewStore.getValue().document;
     const editing=!!state.editing.activeNodeId;
-    edit.textContent=editing?"✓":"✎"; edit.title=editing?"Сохранить":"Редактировать";
+    edit.textContent=editing?"✓":"✎";edit.title=editing?"Сохранить":"Редактировать";
     edit.setAttribute("aria-label",edit.title);
     cancel.hidden=!editing;
     cancel.textContent=state.pendingConfirmation?.disableEdit?"Подтвердить отмену":"Отменить правки";
     cancel.setAttribute("aria-label",cancel.textContent);
+    const targets=getTargets();
+    parentStep.disabled=editing||!targets.parent;childStep.disabled=editing||!targets.child;
   };
   const layout=()=>{
     frame=0;
+    if(disposed)return;
+    const nextBoard=main.querySelector("#columns-container");
+    const boardChanged=board!==nextBoard;
+    if(boardChanged){
+      board?.style.removeProperty("--node-width");
+      board=nextBoard;currentColumn=null;
+    }
+    if(!board)return;
+    const previousColumn=currentColumn, previousTop=currentColumn?.scrollTop||0;
     const rect=root.getBoundingClientRect();
-    if(!rect.width) return;
-    const touch=win.matchMedia("(pointer: coarse)").matches || doc.body.classList.contains("is-mobile");
-    const pane=Math.min(rect.width,view.contentEl.clientWidth || rect.width,win.innerWidth || rect.width);
-    const compact=pane<=700 || (touch && pane<=1100) || doc.body.classList.contains("is-phone");
-    const changed=narrow!==compact;
-    narrow=compact;
+    if(!rect.width)return;
+    const phone=doc.body.classList.contains("is-phone") || !!import_obsidian8.Platform.isPhone;
+    const mobile=phone || doc.body.classList.contains("is-mobile") || !!import_obsidian8.Platform.isMobile;
+    const touch=win.matchMedia("(pointer: coarse)").matches || mobile;
+    const pane=Math.min(view.contentEl.clientWidth||rect.width,win.innerWidth||rect.width);
+    const eligible=phone || (mobile && pane<=720);
+    const compact=eligible || pane<=700 || (touch && pane<=1100) || phone;
+    const reader=eligible&&!wantsMap;
+    free=eligible&&wantsMap;
+    if(eligible&&!mode.isConnected)root.appendChild(mode);
+    if(!eligible)mode.remove();
+    mode.setAttribute("aria-checked",String(free));
+    root.classList.toggle("lx-mobile-modes",eligible);
+    root.classList.toggle("lx-free",free);
+    root.classList.toggle("lx-typing",free&&isEditing(view));
+    if(free)root.style.setProperty("--zoom-level",String(scale));
+    else root.style.removeProperty("--zoom-level");
+    const changed=narrow!==compact, readingChanged=reading!==reader;
+    narrow=compact;reading=reader;
     root.classList.toggle("lx-narrow",compact);
-    if(!compact) setMenu(false);
+    root.classList.toggle("lx-reading",reader);
+    view.contentEl.classList.toggle("lx-reading-host",eligible);
+    if(!compact)setMenu(false);
     panels();
-    const available=viewport && viewport.scale===1 ? viewport.height+viewport.offsetTop-rect.top : rect.height;
-    const h=Math.min(rect.height,Math.max(120,available));
+    const actual=root.getBoundingClientRect();
+    const available=viewport && Math.abs(viewport.scale-1)<.01 ? viewport.height+viewport.offsetTop-actual.top:actual.height;
+    const h=Math.min(actual.height,Math.max(120,available));
     root.style.setProperty("--lx-height",h+"px");
-    const w=Math.min(main.clientWidth,pane), height=main.clientHeight;
+    const w=Math.min(main.clientWidth,pane),height=main.clientHeight;
     if(compact && w>0){
-      const limit=Math.floor((w-48)/(prefs().zoomLevel||1));
-      board.style.setProperty("--node-width",Math.max(1,Math.min(limit,(prefs().cardWidth||550)-5))+"px","important");
-    } else board.style.removeProperty("--node-width");
+      const limit=Math.floor((w-(reader?12:48))/(reader||free?1:(prefs().zoomLevel||1)));
+      board.style.setProperty("--node-width",Math.max(1,reader?limit:Math.min(limit,(prefs().cardWidth||550)-5))+"px","important");
+    }else board.style.removeProperty("--node-width");
+    view.zoomFactor=reader?1:free?scale:prefs().zoomLevel;
     const fit=w<=(prefs().cardWidth||550)*(prefs().zoomLevel||1)+90 || compact;
     main.classList.toggle("lx-fit",fit);
-    main.style.setProperty("--lx-w",w+"px");
-    main.style.setProperty("--lx-h",height+"px");
+    main.style.setProperty("--lx-w",w+"px");main.style.setProperty("--lx-h",height+"px");
     applyViewSize(view);
-    const key=[w,height,prefs().zoomLevel,prefs().cardWidth,prefs().outlineMode,compact].join("/");
-    if(key!==previous){
+    if(reader)selectColumn();
+    else {
+      for(const col of board.querySelectorAll(".lx-reading-current"))col.classList.remove("lx-reading-current");
+      currentColumn=null;
+    }
+    syncEditor();
+    const key=[w,height,prefs().zoomLevel,prefs().cardWidth,prefs().outlineMode,compact,reader].join("/");
+    if(key!==previous||boardChanged){
       previous=key;
-      if(compact) realign();
-      if(!compact && (changed || fit)) view.alignBranch?.align({type:"plugin/echo/workspace/resize"});
+      if(reader){
+        if(readingChanged||boardChanged)realign();
+        else if(isEditing(view))realign();
+        else if(previousColumn && previousColumn===currentColumn && previousTop>1){
+          // WebKit can reset a scrolling layer during visual viewport changes.
+          cancelRestore();
+          const col=previousColumn;
+          restoreFrame=win.requestAnimationFrame(()=>{
+            restoreFrame=win.requestAnimationFrame(()=>{
+              restoreFrame=0;
+              if(!disposed&&reading&&col===currentColumn&&col.isConnected&&col.scrollTop<=1&&!isEditing(view))
+                col.scrollTop=Math.min(previousTop,Math.max(0,col.scrollHeight-col.clientHeight));
+            });
+          });
+        }
+      }else if(compact)realign();
+      else if(changed||fit)view.alignBranch?.align({type:"plugin/echo/workspace/resize"});
     }
   };
-  const schedule=()=>{ if(!disposed && !frame) frame=win.requestAnimationFrame(layout); };
+  const schedule=()=>{if(!disposed&&!frame)frame=win.requestAnimationFrame(layout);};
+  const resizeNow=()=>{if(frame)win.cancelAnimationFrame(frame);frame=0;layout();};
   const observer=new win.ResizeObserver(schedule);
-  observer.observe(root); observer.observe(main);
-  on(viewport,"resize",schedule); on(viewport,"scroll",schedule);
-  on(win,"resize",schedule);
+  observer.observe(root);observer.observe(main);
+  // Svelte replaces the columns node on outline/canvas mode changes.
+  const mutation=new win.MutationObserver(schedule);
+  mutation.observe(main,{childList:true});
+  on(viewport,"resize",resizeNow);on(viewport,"scroll",()=>{if(!reading)schedule();});
+  on(win,"resize",resizeNow);
   on(root,"pointerdown",e=>{
-    if(menuOpen && !menu.contains(e.target) && !bar.contains(e.target)) setMenu(false);
+    cancelRestore();
+    if(reading && focusFrame){win.cancelAnimationFrame(focusFrame);focusFrame=0;}
+    if(menuOpen&&!menu.contains(e.target)&&!bar.contains(e.target))setMenu(false);
   },{capture:true});
+  on(root,"wheel",cancelRestore,{passive:true});
   on(root,"keydown",e=>{
-    if(!narrow || e.key!=="Escape" || (!menuOpen && shade.hidden)) return;
-    e.stopPropagation(); e.preventDefault();
-    if(menuOpen) setMenu(false); else dismiss();
+    if(!narrow||e.key!=="Escape"||(!menuOpen&&shade.hidden))return;
+    e.stopPropagation();e.preventDefault();
+    if(menuOpen)setMenu(false);else dismiss();
   },{capture:true});
   on(root,"click",e=>{
-    if(narrow && e.target.closest(".lineage-document-outline-row, .minimap-container canvas") && !e.target.closest("button")) dismiss();
+    if(narrow&&e.target.closest(".lineage-document-outline-row, .minimap-container canvas")&&!e.target.closest("button"))dismiss();
   });
   const distance=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-  on(board,"touchstart",e=>{
-    if(!narrow || isEditing(view) || e.target.closest("button,a,input,pre,table,.table-wrapper,.drag-handle,.cm-editor,.lineage-floating-button")) {gesture=null;return;}
+  const point=t=>({x:t.length>1?(t[0].clientX+t[1].clientX)/2:t[0].clientX,
+    y:t.length>1?(t[0].clientY+t[1].clientY)/2:t[0].clientY,
+    span:t.length>1?distance(t):0,pan:true});
+  on(main,"touchstart",e=>{
+    gesture=null;
+    if(free&&!isEditing(view)&&e.target.closest("#columns-container")===board){
+      win.clearTimeout(timer);gesture=point(e.touches);return;
+    }
+    if(!narrow||isEditing(view)||e.target.closest("#columns-container")!==board||
+       e.target.closest("button,a,input,pre,table,.table-wrapper,.drag-handle,.cm-editor,.lineage-floating-button"))return;
     const t=e.touches;
-    if(t.length===2){
-      gesture={span:distance(t),zoom:prefs().zoomLevel};
-    } else gesture=t.length===1 ? {x:t[0].clientX,y:t[0].clientY}:null;
+    if(reading){
+      if(t.length!==1||prefs().outlineMode)return;
+      const bounds=board.getBoundingClientRect();
+      if(t[0].clientX<bounds.left+20||t[0].clientX>bounds.right-20)return;
+      gesture={x:t[0].clientX,y:t[0].clientY,id:t[0].identifier};
+    }else if(t.length===2)gesture={span:distance(t),zoom:prefs().zoomLevel};
+    else if(t.length===1)gesture={x:t[0].clientX,y:t[0].clientY};
   },{passive:true});
-  on(board,"touchmove",e=>{
-    if(!gesture) return;
-    if(gesture.span && e.touches.length===2){
+  on(main,"touchmove",e=>{
+    if(!gesture)return;
+    if(gesture.pan){
+      if(e.cancelable)e.preventDefault();
+      const p=point(e.touches),g=gesture,box=board.getBoundingClientRect();
+      gesture=p;
+      const before=scale;
+      if(p.span&&g.span){
+        scale=clamp(scale*p.span/g.span);
+        root.style.setProperty("--zoom-level",String(scale));view.zoomFactor=scale;
+      }
+      board.scrollLeft=(board.scrollLeft+g.x-box.left)*scale/before-(p.x-box.left);
+      for(const col of board.querySelectorAll(".columns > .column"))
+        col.scrollTop+=(g.y-box.top)/before-(p.y-box.top)/scale;
+      return;
+    }
+    if(gesture.span&&e.touches.length===2){
       gesture.next=Math.min(2,Math.max(.5,gesture.zoom*distance(e.touches)/gesture.span));
-      if(e.cancelable) e.preventDefault();
-    } else if(!gesture.span && e.touches.length===1){
-      const dx=Math.abs(e.touches[0].clientX-gesture.x), dy=Math.abs(e.touches[0].clientY-gesture.y);
-      if(dy>12 && dy>dx) gesture=null;
-      else if(dx>dy && e.cancelable && !board.classList.contains("outline-mode")) e.preventDefault();
-    }
+      if(e.cancelable)e.preventDefault();
+    }else if(!gesture.span&&e.touches.length===1){
+      const dx=Math.abs(e.touches[0].clientX-gesture.x),dy=Math.abs(e.touches[0].clientY-gesture.y);
+      if(dy>12&&dy>dx)gesture=null;
+      else if(dx>(reading?1.7:1)*dy&&dx>12&&e.cancelable&&!board.classList.contains("outline-mode"))e.preventDefault();
+    }else gesture=null;
   },{passive:false});
-  on(board,"touchcancel",()=>{gesture=null;});
-  on(board,"touchend",e=>{
-    const g=gesture; gesture=null;
-    if(!g || !narrow || isEditing(view)) return;
-    if(g.span){
-      if(g.next && Math.abs(g.next-g.zoom)>.04) settings.dispatch({type:"settings/view/set-zoom-level",payload:{value:g.next}});
-    } else {
-      const dx=e.changedTouches[0].clientX-g.x;
-      if(Math.abs(dx)<48 || board.classList.contains("outline-mode")) return;
-      spatialNavigation(view,dx<0?"right":"left");
+  on(main,"touchcancel",()=>{gesture=null;});
+  on(main,"touchend",e=>{
+    const g=gesture;gesture=null;
+    if(!g||!narrow||isEditing(view))return;
+    if(g.pan){
+      if(e.touches.length)gesture=point(e.touches);
+      else save(keyZoom,scale);
+      return;
     }
-    if(e.cancelable) e.preventDefault();
-    realign();
+    if(g.span){
+      if(g.next&&Math.abs(g.next-g.zoom)>.04)settings.dispatch({type:"settings/view/set-zoom-level",payload:{value:g.next}});
+    }else{
+      const t=reading?Array.from(e.changedTouches).find(t=>t.identifier===g.id):e.changedTouches[0];
+      if(!t||e.touches.length)return;
+      const dx=t.clientX-g.x,dy=t.clientY-g.y;
+      if(reading){
+        if(Math.abs(dx)<70||Math.abs(dx)<1.7*Math.abs(dy)||doc.getSelection()?.toString()||!navigateReading(dx<0?"child":"parent"))return;
+      }else{
+        if(Math.abs(dx)<48||board.classList.contains("outline-mode"))return;
+        spatialNavigation(view,dx<0?"right":"left");
+      }
+    }
+    if(e.cancelable)e.preventDefault();
+    if(!reading)realign();
   },{passive:false});
   layout();
   const unsub=settings.subscribe((_s,action)=>{
-    if(narrow && action?.type==="settings/view/toggle-minimap" && prefs().showMinimap && prefs().showLeftSidebar)
-      win.queueMicrotask(()=>{if(!disposed && narrow && prefs().showLeftSidebar && prefs().showMinimap) settings.dispatch({type:"view/left-sidebar/toggle"});});
+    if(narrow&&action?.type==="settings/view/toggle-minimap"&&prefs().showMinimap&&prefs().showLeftSidebar)
+      win.queueMicrotask(()=>{if(!disposed&&narrow&&prefs().showLeftSidebar&&prefs().showMinimap)settings.dispatch({type:"view/left-sidebar/toggle"});});
     schedule();
   });
   let selected,wasEditing;
   const off=view.viewStore.subscribe(()=>{
     syncEditor();
     const id=view.viewStore.getValue().document.activeNode;
-    if((selected!==id || wasEditing!==isEditing(view)) && narrow) realign();
-    wasEditing=isEditing(view);
-    selected=id;
+    if((selected!==id||wasEditing!==isEditing(view))&&narrow)realign();
+    wasEditing=isEditing(view);selected=id;
+    schedule();
   });
-  syncEditor(); layout();
+  syncEditor();layout();
   return ()=>{
-    disposed=true; observer.disconnect(); controller.abort(); unsub(); off();
-    win.cancelAnimationFrame(frame); win.clearTimeout(timer);
-    board.style.removeProperty("--node-width");
-    for(const el of [bar,menu,shade,close]) el.remove();
-    if(!doc.querySelector(".lineage-view .lx-dock")) doc.querySelector("style[data-lineagex-mobile='113']")?.remove();
-    root.classList.remove("lx-left","lx-map","lx-narrow"); main.classList.remove("lx-fit");
+    if(disposed)return;
+    disposed=true;observer.disconnect();mutation.disconnect();controller.abort();unsub();off();
+    win.cancelAnimationFrame(frame);win.cancelAnimationFrame(focusFrame);cancelRestore();win.clearTimeout(timer);
+    board?.style.removeProperty("--node-width");
+    root.classList.remove("lx-mobile-modes","lx-free","lx-typing");
+    root.style.removeProperty("--zoom-level");
+    for(const el of [mode,bar,menu,shade,close])el.remove();
+    if(!doc.querySelector(".lineage-view .lx-dock"))doc.querySelector("style[data-lineagex-mobile='115']")?.remove();
+    root.classList.remove("lx-left","lx-map","lx-narrow","lx-reading");main.classList.remove("lx-fit");
+    view.contentEl.classList.remove("lx-reading-host");
   };
 };
+
 
 // src/stores/view/subscriptions/effects/css-variables/apply-inactive-node-opacity.ts
 var applyInactiveNodeOpacity = (view, value) => {
@@ -36266,7 +36504,7 @@ var onViewMount = (view) => {
   documentStore.dispatch({ type: "document/meta/refresh-group-parent-ids" });
   attachCloseModalsListener(view);
   view.rulesProcessor.onRulesUpdate();
-  view.zoomFactor = view.plugin.settings.getValue().view.zoomLevel;
+  view.zoomFactor = view.contentEl.querySelector(".lx-reading") ? 1 : view.plugin.settings.getValue().view.zoomLevel;
 
   subscriptions.add(attachDocumentOutlinePanel(view));
   return subscriptions;
@@ -36722,7 +36960,7 @@ var onPluginSettingsUpdate = (view, state2, action) => {
     applyCardsGap(view, state2.view.cardsGap);
   } else if (action.type === "settings/view/set-zoom-level") {
     applyZoomLevel(view, state2.view.zoomLevel);
-    view.zoomFactor = state2.view.zoomLevel;
+    view.zoomFactor = view.contentEl.querySelector(".lx-reading") ? 1 : state2.view.zoomLevel;
   } else if (action.type === "settings/documents/set-document-format") {
     view.saveDocument();
   } else if (type === "settings/view/set-node-indentation-width") {
@@ -38770,6 +39008,7 @@ var forceCenterActiveNodeH = (context, action) => {
 
 // src/stores/view/subscriptions/effects/align-branch/create-align-branch-actions/create-align-branch-actions.ts
 var createAlignBranchActions = (context, action) => {
+  if (context.alignBranchSettings.reading) return action.type === "view/align-branch/center-node" ? [{action:"20/active-node/vertical/center"}] : [];
   const actions = [];
   if (action.type === "view/update-active-branch?source=document") {
     action = action.context.documentAction;
@@ -38845,6 +39084,7 @@ var calculateScrollLeft = (elementRect, containerRect, center, scrollToTheLeft =
 
 // src/lib/align-element/align-element-horizontally.ts
 var alignElementHorizontally = (context, id2, center, scrollToTheLeft = false) => {
+  if (context.container.closest(".lx-reading")) return;
   const element2 = getElementById(context.container, id2);
   if (!element2)
     return;
@@ -39062,6 +39302,13 @@ var alignInactiveColumns = (context) => {
 
 // src/stores/view/subscriptions/effects/align-branch/run-align-branch-actions/run-align-branch-actions.ts
 var runAlignBranchActions = (context, actions, signal) => {
+  if (context.container.closest(".lx-reading")) {
+    if (context.alignBranchSettings.reading && !signal.aborted && actions.some(a=>a.action==="20/active-node/vertical/center")) {
+      const card=context.container.querySelector(".lineage-card.active-node"), col=card?.closest(".column");
+      if(card&&col&&card.getClientRects().length){const r=card.getBoundingClientRect(),box=context.container.getBoundingClientRect();col.scrollTop+=r.top-box.top-Math.max(4,(box.height-r.height)/2);}
+    }
+    return;
+  }
   actions = actions.sort((a, b) => a.action.localeCompare(b.action));
   const activeNode = context.activeBranch.node;
   for (const action of actions) {
@@ -39101,6 +39348,7 @@ var runAlignBranchActions = (context, actions, signal) => {
 
 // src/stores/view/subscriptions/effects/align-branch/helpers/skip-align.ts
 var skipAlign = (view, action) => {
+  if (view.container?.closest(".lx-reading") && action.type !== "view/align-branch/center-node") return true;
   if (action.type === "document/update-node-content" && action.context.isInSidebar)
     return true;
   if (action.type === "view/set-active-node/mouse-silent")
@@ -39185,6 +39433,7 @@ var createContext = (view, action, previousActiveBranch) => {
       centerActiveNodeH: settings.view.scrolling.centerActiveNodeH,
       centerActiveNodeV: settings.view.scrolling.centerActiveNodeV,
       zoomLevel: settings.view.zoomLevel,
+      reading: Boolean(container.closest(".lx-reading")),
       behavior
     },
     state: {
